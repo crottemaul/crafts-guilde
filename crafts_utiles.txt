@@ -1,186 +1,223 @@
-﻿# Crafts affiches sur le Discord de la guilde.
+# Top crafts : affiches sur le site (bouton Top crafts) et sur Discord.
 #
 # Une recette par ligne : son nom exact (francais ou anglais), ou "ID ; nom".
 # Pour retirer une recette : efface la ligne, ou mets un # devant.
+# Une recette que personne ne connait reste cachee, et apparait des que quelqu'un l'apprend.
 # Les objets lies quand ramasses sont retires automatiquement.
-# L'ordre des lignes est celui de l'affichage. Les ID sont dans recettes_guilde.csv.
 
-# --- ALCHIMIE : flacons, elixirs et potions de raid ---
-9980 ; Flacon de pouvoir suprême
-9979 ; Flacon de sagesse distillée
-9978 ; Flacon des Titans
-9952 ; Elixir de la Mangouste
-9954 ; Elixir des arcanes supérieur
-54540 ; Élixir des clercs supérieur
-54548 ; Élixir magesang supérieur
-6017 ; Elixir de Puissance de l'ombre
-13417 ; Élixir de puissance sacrée
-54536 ; Élixir de la phalange
-54545 ; Élixir des sages
-9961 ; Potion de mana majeure
-54666 ; Potion de frénésie majeure
-9937 ; Potion de rage puissante
-54659 ; Potion d’explosion de sorts excellente
-11316 ; Potion d'invulnérabilité limitée
-9951 ; Potion de Bouclier de pierre supérieure
-4004 ; Potion de libre action
-6012 ; Don d'Arthas
-9955 ; Potion de Protection contre le Feu supérieure
-9958 ; Potion de protection contre les Arcanes supérieure
-9959 ; Potion de protection contre l'Ombre supérieure
+# --- CUISINE ---
+54478 ; Thé des sages
+Wicked Smoothie
+10252 ; Pain de saumon
+10250 ; Ragoût de homard
+13056 ; Boulettes fumées du désert
+Steaming Stag Steak
+54497 ; Steak de frappe rapide
+Flank au Poivre
+10249 ; Saumon solécaille poché
+10246 ; Calmar grillé
+Dirge's Kickin' Chimaerok Chops
+54493 ; Ragoût de tortue savoureux
+59518 ; Poisson cuirassé
+54492 ; Hachis de chauve-souris
 
-# --- ALCHIMIE : transmutations ---
-9840 ; Transmutation d'arcanite
-59405 ; Transmutation : légionite
-9948 ; Transmutation de l'Eau en Air
-9943 ; Transmutation de l'Air en Feu
-9946 ; Transmutation du Feu en Terre
-
-# --- ENCHANTEMENT : armes ---
+# --- ENCHANTEMENT ---
 11394 ; Ench. d'arme (Croisé)
-11390 ; Ench. d'arme (Arme impie)
-7670 ; Ench. d'arme (Arme flamboyante)
 12718 ; Ench. d'arme (Agilité)
-7672 ; Ench. d'arme (Tueur de démons)
+Enchant Weapon - Spell Power
+Enchant Weapon - Mighty Intellect
 54406 ; Enchantement d’arme (Clairvoyance)
-54407 ; Enchantement d’arme (Récupération)
 54408 ; Enchantement d’arme (Révélation)
-
-# --- ENCHANTEMENT : armes a deux mains ---
+54407 ; Enchantement d’arme (Récupération)
 13845 ; Ench. d'arme 2M (Agilité)
-11389 ; Ench. d'arme 2M (Impact excellent)
-59138 ; Enchant 2H Weapon - Strength
-11397 ; Ench. d'arme 2M (Esprit majeur)
+51804 ; Enchantement d’arme 2M (Explosion de sort)
 54442 ; Enchant 2H Weapon - Mighty Healing Power
 54441 ; Enchant 2H Weapon - Mighty Spell Power
-51804 ; Enchantement d’arme 2M (Explosion de sort)
-
-# --- ENCHANTEMENT : armure ---
-11395 ; Ench. de plastron (Caract. supérieures)
-11373 ; Ench. de bracelets (Intelligence supérieure)
-12720 ; Ench. de bracelets (Pouvoir de guérison)
-12719 ; Ench. de bracelets (Régénération de mana)
-51807 ; Enchantement de brassards (Puissance des sorts supérieure)
-54440 ; Enchantement de brassards (Agilité excellente)
-54449 ; Enchantement de brassards (Déviation excellente)
-11377 ; Ench. de bracelets (Esprit excellent)
-11393 ; Ench. de bracelets (Endurance excellente)
-11378 ; Ench. de gants (Agilité supérieure)
-11386 ; Ench. de gants (Force supérieure)
 54452 ; Enchantement de gants (Force excellente)
-58428 ; Enchantement de gants (Griffe du lotus)
+11378 ; Ench. de gants (Agilité supérieure)
+Enchant Gloves - Holy Power
+Enchant Gloves - Arcane Power
+Enchant Gloves - Natural Power
 7685 ; Ench. de gants (Hâte mineure)
-11387 ; Ench. de bottes (Agilité supérieure)
-11374 ; Ench. de bottes (Endurance supérieure)
-11379 ; Ench. de bottes (Esprit)
-59890 ; Enchantement de bottes – Vitesse
-7669 ; Ench. de bottes (Vitesse mineure)
+Enchant Bracer - Superior Strength
+54440 ; Enchantement de brassards (Agilité excellente)
+11393 ; Ench. de bracelets (Endurance excellente)
+54449 ; Enchantement de brassards (Déviation excellente)
+51807 ; Enchantement de brassards (Puissance des sorts supérieure)
+12720 ; Ench. de bracelets (Pouvoir de guérison)
+54418 ; Enchantement de collier (Force)
+54422 ; Enchantement de collier (Agilité)
+54419 ; Enchantement de collier (Puissance des sorts)
+54420 ; Enchantement de collier (Pouvoir de guérison)
+54423 ; Enchantement de collier (Déviation)
+11395 ; Ench. de plastron (Caract. supérieures)
+Enchant Chest - Major Intellect
 51809 ; Enchantement de cape (Agilité)
 11375 ; Ench. de cape (Résistance supérieure)
-13127 ; Ench. de cape (Résistance au Feu supérieure)
-11376 ; Ench. de bouclier (Endurance supérieure)
-7671 ; Ench. de bouclier (Esprit supérieur)
-51801 ; Enchantement d’objet en main gauche (Intelligence excellente)
+Enchant Cloak - Superior Defense
+11387 ; Ench. de bottes (Agilité supérieure)
+59890 ; Enchantement de bottes – Vitesse
+Enchant Off-Hand - Excellent Spirit
 51803 ; Enchantement d’objet en main gauche (Sagesse)
-
-# --- ENCHANTEMENT : colliers ---
-54422 ; Enchantement de collier (Agilité)
-54423 ; Enchantement de collier (Déviation)
-54420 ; Enchantement de collier (Pouvoir de guérison)
-54419 ; Enchantement de collier (Puissance des sorts)
-54418 ; Enchantement de collier (Force)
-
-# --- ENCHANTEMENT : metiers et huiles ---
-7663 ; Ench. de gants (Minage avancé)
-7499 ; Ench. de gants (Pêche)
-13141 ; Huile de sorcier
+Enchant Shield - Excellent Stamina
+Torch of Light
+Idol of Swiftness
+Idol of the Ursine Twins
+Libram of Infusion
+Steadfast Libram
+Totem of Urgency
 13140 ; Huile de mana inférieure
-
-# --- COUTURE : etoffe et sacs ---
-10487 ; Etoffe lunaire
-10431 ; Sac en étoffe lunaire
-10401 ; Sac en étoffe runique
-55550 ; Sac de composants sans fond
-55547 ; Sac de composants en étoffe lunaire
-13812 ; Sac enchanté en étoffe runique
-13813 ; Grand sac d'enchantement
-13398 ; Sac en gangrétoffe
-13397 ; Bourse d'âme
-
-# --- COUTURE : equipement ---
-10438 ; Diadème en étoffe lunaire
-10434 ; Epaulières en étoffe lunaire
-10433 ; Gilet en étoffe lunaire
-12341 ; Gants en gangrétoffe
-10440 ; Gants de maîtrise magique
-12344 ; Cape de sauvegarde
-
-# --- FORGE ---
-54811 ; Heaume infrangible
-54812 ; Cuissards de martyr
-12679 ; Ceinturon de l'Aube
-8217 ; Cotte de mailles en sombrefer
-8218 ; Pulvériseur en sombrefer
-11186 ; Passe-partout en arcanite
-11185 ; Passe-partout en vrai-argent
-11480 ; Bâtonnet en arcanite
-9168 ; Pointe de bouclier en thorium
-4205 ; Dragonne en acier
-5330 ; Eperons en mithril
-9156 ; Pierre à aiguiser dense
-9157 ; Caillou dense
+13141 ; Huile de sorcier
 
 # --- TRAVAIL DU CUIR ---
-55076 ; Armure de l’aube
-55073 ; Jambières en plumacier
-55029 ; Heaume en écailles de dragon noir
-10788 ; Cuirasse en écailles de dragon noir
-55031 ; Jambières en écailles de dragon rouge
-10793 ; Epaulières en écailles de dragon bleu
-12352 ; Bottes de la mangouste
-55026 ; Renfort d’armure robuste énergique
 55027 ; Renfort d’armure robuste mystique
-10757 ; Renfort d'armure robuste
-8056 ; Carquois de tir rapide
-8057 ; Giberne en cuir épais
-10756 ; Peau robuste traitée
-
-# --- INGENIERIE ---
-57011 ; Robot réparateur
-52650 ; Robot vendeur de composants
-6877 ; Lunette de sniper
-11239 ; Obus en thorium
-
-# --- MINAGE ---
-8016 ; Fonte du sombrefer
-59104 ; Fonte d’azerothium
-58875 ; Fonte de thorium lourd
-
-# --- CUISINE : nourriture de raid ---
-12304 ; Courante-surprise
-10248 ; Soupe de lutjan nagenuit
-10246 ; Calmar grillé
-8623 ; Chili de souffle de dragon
-13375 ; Délice de sagerelle
-8626 ; Omelette monstrueuse
-13056 ; Boulettes fumées du désert
-10251 ; Steak de barracuda
-
-# --- Pas encore connus dans la guilde : ils apparaitront des que quelqu'un les apprend ---
-Lionheart Helm
-Titanic Leggings
-Persuader
-Heartseeker
-Sageblade
+55026 ; Renfort d’armure robuste énergique
+Wild Leather Armor Kit
 Hide of the Wild
 Shifting Cloak
-Living Crown
+Chromatic Cloak
+55076 ; Armure de l’aube
+Timbermaw Tunic
 Devilsaur Gauntlets
 Devilsaur Leggings
-Stormshroud Shoulders
-Timbermaw Tunic
-Force Reactive Disk
+Warbear Woolies
+Stormshroud Gloves
+Might of the Timbermaw
+12352 ; Bottes de la mangouste
+Outlaw's Collar
+Living Crown
+55073 ; Jambières en plumacier
+Elderwild Pants
+Elderwild Waistcord
+55029 ; Heaume en écailles de dragon noir
+Blue Dragonscale Helm
+Pristine Scorpid Leggings
+Eternity Pauldrons
+Tranquil Wristguards
+Mourning Handguards
+Wildstalker's Spaulders
+Wildstalker's Gauntlets
+Wildstalker's Legguards
+Grimstitch Spaulders
+Grimstitch Gloves
+Grimstitch Pants
+Grimstitch Boots
+
+# --- COUTURE ---
+10487 ; Etoffe lunaire
 Belt of the Archmage
-Inferno Gloves
-Argent Shoulders
+10440 ; Gants de maîtrise magique
+10438 ; Diadème en étoffe lunaire
+10434 ; Epaulières en étoffe lunaire
 Mooncloth Gloves
+Wisdom of the Timbermaw
+Swarmtender's Footpads
+Mantle of the Timbermaw
+Argent Shoulders
+12341 ; Gants en gangrétoffe
+Inferno Gloves
+Ghostweave Pants
+Venomspew Footpads
+Fel Cape
+Cloak of Earth and Sky
+Robes of Fiery Devastation
+Mana-infused Cord
+Rime-encrusted Boots
+Pauldrons of Conviction
+Leggings of Conviction
+Treads of Conviction
+Manaflare Gloves
+Manaflare Mantle
+Manaflare Boots
+Demonheart Spaulders
+Bottomless Bag
+55550 ; Sac de composants sans fond
+10431 ; Sac en étoffe lunaire
+55547 ; Sac de composants en étoffe lunaire
+Shroud of Stars
+
+# --- ALCHIMIE ---
+9979 ; Flacon de sagesse distillée
+9980 ; Flacon de pouvoir suprême
+9978 ; Flacon des Titans
+Flask of Natural Accuracy
+Flask of Natural Aggression
+Flask of Natural Precision
+Flask of Natural Swiftness
+54540 ; Élixir des clercs supérieur
+54548 ; Élixir magesang supérieur
+54544 ; Élixir de la chouette
+54545 ; Élixir des sages
+9954 ; Elixir des arcanes supérieur
+6017 ; Elixir de Puissance de l'ombre
+Elixir of Nature Power
+4396 ; Élixir de puissance du feu
+Elixir of Frost Power
+9952 ; Elixir de la Mangouste
+54558 ; Élixir du grizzly
+6013 ; Elixir d'Agilité supérieure
+6015 ; Élixir de Force supérieure
+Elixir of Brute Force
+9939 ; Élixir de défense supérieure
+Elixir of Greater Fortitude
+54536 ; Élixir de la phalange
+9961 ; Potion de mana majeure
+Major Mender's Potion
+Major Spellblasting Potion
+54666 ; Potion de frénésie majeure
+9937 ; Potion de rage puissante
+9951 ; Potion de Bouclier de pierre supérieure
+Major Rejuvenation Potion
+11316 ; Potion d'invulnérabilité limitée
+4004 ; Potion de libre action
+9955 ; Potion de Protection contre le Feu supérieure
+Greater Frost Protection Potion
+Greater Nature Protection Potion
+9959 ; Potion de protection contre l'Ombre supérieure
+9958 ; Potion de protection contre les Arcanes supérieure
+9840 ; Transmutation d'arcanite
+59405 ; Transmutation : légionite
+
+# --- FORGE ---
+Elemental Sharpening Stone
+9156 ; Pierre à aiguiser dense
+9157 ; Caillou dense
+Lionheart Helm
+54811 ; Heaume infrangible
+Titanic Leggings
+Champion's Legplates
+Azerothium Legplates
+54812 ; Cuissards de martyr
+Breastplate of Salvation
+Whitesoul Helm
+Dawnbringer Shoulders
+Enchanted Thorium Helm
+Enchanted Thorium Breastplate
+Stronghold Gauntlets
+Heavy Thorium Gauntlets
+Depleted Thorium Sabatons
+Persuader
+Sageblade
+Stormcarver
+Arcanite Reaper
+Bagh Nakh
+Ironwood Blade
+Greenhammer
+Forest Defender's Axe
+Evergreen Shield
+Justice Legguards
+Justice Pauldrons
+Legplates of Glory
+
+# --- INGENIERIE ---
+Swiftfeather Arrow
+Swiftstrike Shot
+11239 ; Obus en thorium
+SAF-T Ultra Precision Scope
+6877 ; Lunette de sniper
+Hyper Deluxe Sniper Rifle Mk XVII
+Flawless Arcanite Rifle
+EZ-Thro Dark Bomb
+EZ-Thro Thorium Grenade
+EZ-Thro Mana Bomb
+SAF-T Clever Dynamite
