@@ -1,0 +1,67 @@
+﻿# Objets de campement : affiches sur le site avec le bouton Campement.
+#
+# Une recette par ligne : son nom exact (francais ou anglais), ou "ID ; nom".
+# Un objet que personne ne sait faire reste cache, et apparait des que quelqu'un l'apprend.
+# L'ordre des lignes est celui de l'affichage.
+
+# --- CUISINE ---
+52640 ; Feu de camp basique
+57200 ; Feu de camp de compagnon
+Expert Campfire Kit
+57021 ; Festin de Macaron
+57033 ; Four en fer
+
+# --- ALCHIMIE ---
+52646 ; Puits de mana
+Fermenter
+57031 ; Laboratoire d’alchimie
+
+# --- FORGE ---
+52645 ; Meule à aiguiser
+57020 ; Enclume
+57032 ; Forge magistrale
+
+# --- ENCHANTEMENT ---
+52649 ; Luth enchanté
+57022 ; Récupérateur arcanique
+57034 ; Forge arcanique
+
+# --- INGENIERIE ---
+52650 ; Robot vendeur de composants
+57011 ; Robot réparateur
+Anarchist's Workbench
+
+# --- TRAVAIL DU CUIR ---
+52647 ; Tente du camp
+57015 ; Râtelier de tannage
+Sewing Machine
+
+# --- COUTURE ---
+52648 ; Bannière de faction
+Spinning Wheel
+57042 ; Métier à tisser
+
+# --- HERBORISTERIE ---
+52642 ; Bougie d’encens
+57026 ; Serre
+Seed Hybridizer
+
+# --- MINAGE ---
+52643 ; Magnétite
+Rock Garden
+Molten Foundry
+
+# --- DEPECAGE ---
+52644 ; Chaise du camp
+57017 ; Guide de terrain
+57029 ; Établi de trappeur
+
+# --- SECOURISME ---
+52641 ; Trousse de premiers soins
+Toxin Study
+57036 ; Laboratoire de médecin de peste
+
+# --- PECHE ---
+52639 ; Bocal à poisson
+57025 ; Râtelier de pêche
+Fishing Hut

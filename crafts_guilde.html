@@ -155,9 +155,13 @@ const s = n => n > 1 ? 's' : '';
 const net = t => t.normalize('NFD').replace(/\p{Mn}/gu, '').toLowerCase().replace(/œ/g, 'oe').replace(/[’']/g, ' ');
 const slug = t => net(t).replace(/[^a-z0-9]+/g, '-');
 
+// Filtre « Campement » : la liste vient de crafts_campement.txt, dans son ordre
+const rangCamp = new Map((D.campement || []).map((id, i) => [id, i]));
+
 const crafts = D.crafts.map(([id, m, nom, en, place, utile, lie, p]) => {
   const metier = D.metiers[m], n = net(nom), e = net(en);
-  return {id, m, metier, nom, en, place, utile, lie, p, n, e, autre: net(metier + ' ' + place + (/^(Transmute|Smelt)/.test(en) ? ' barre lingot' : '')), gens: net(p.map(i => D.persos[i][0]).join(' | '))};
+  const camp = rangCamp.get(id) ?? -1;
+  return {id, m, metier, nom, en, place, utile, lie, p, n, e, camp, autre: net(metier + ' ' + place + (camp >= 0 ? ' campement' : '') + (/^(Transmute|Smelt)/.test(en) ? ' barre lingot' : '')), gens: net(p.map(i => D.persos[i][0]).join(' | '))};
 });
 const fiches = D.fiches || {};
 for (const c of crafts) {
@@ -174,7 +178,7 @@ function icone(id) {
   return `<span class="ico ${qualite(fiches[id])}" aria-hidden="true"${ok ? ` style="background-image:url(data:image/jpeg;base64,${img})"` : ''}>${ok ? '' : '?'}</span>`;
 }
 const PAGE = 50, MAXGENS = 8;
-const vide = {q: '', m: -1, place: '', perso: -1, utile: false, libre: false};
+const vide = {q: '', m: -1, place: '', perso: -1, utile: false, camp: false, libre: false};
 let etat = {...vide}, montre = PAGE;
 const etatActuel = () => etat;
 const ouverts = new Set();
@@ -200,12 +204,13 @@ function filtre(sauf, etat = etatActuel()) {
     if (sauf !== 'm' && sauf !== 'place' && etat.place && c.place !== etat.place) continue;
     if (etat.perso >= 0 && !c.p.includes(etat.perso)) continue;
     if (etat.utile && !c.utile) continue;
+    if (etat.camp && c.camp < 0) continue;
     if (etat.libre && c.lie === 1) continue;
     const v = mots.length ? note(c, mots, phrase) : 1;
     if (v) out.push([v, c]);
   }
   // A pertinence égale, le craft que le plus de monde sait faire passe devant
-  return out.sort((a, b) => b[0] - a[0] || (mots.length ? b[1].p.length - a[1].p.length : 0) || a[1].nom.localeCompare(b[1].nom, 'fr')).map(x => x[1]);
+  return out.sort((a, b) => b[0] - a[0] || (mots.length ? b[1].p.length - a[1].p.length : etat.camp ? a[1].camp - b[1].camp : 0) || a[1].nom.localeCompare(b[1].nom, 'fr')).map(x => x[1]);
 }
 // Distance entre deux mots, pour proposer une correction en cas de faute de frappe
 function ecart(a, b) {
@@ -261,7 +266,7 @@ function dessine() {
   const ordre = ['Armes', 'Armes à deux mains', 'Main gauche', 'Boucliers', 'Colliers', 'Capes', 'Plastrons', 'Brassards', 'Gants', 'Bottes', 'Huiles et autres'];
   const places = [...new Set(crafts.filter(c => c.m === etat.m).map(c => c.place))].filter(Boolean).sort((a, b) => ordre.indexOf(a) - ordre.indexOf(b));
   $('emplacements').innerHTML = places.map(p => bouton(`data-place="${ech(p)}"`, p, etat.place === p, parPlace.get(p) || 0)).join('');
-  $('options').innerHTML = bouton('data-o="utile"', 'Top crafts', etat.utile)
+  $('options').innerHTML = bouton('data-o="utile"', 'Top crafts', etat.utile) + (crafts.some(c => c.camp >= 0) ? bouton('data-o="camp"', 'Campement', etat.camp) : '')
     + (crafts.some(c => c.lie === 1) ? bouton('data-o="libre"', 'Masquer les objets liés', etat.libre) : '');
 
   $('fiche').hidden = etat.perso < 0;
@@ -270,7 +275,7 @@ function dessine() {
     $('fiche').innerHTML = `<div><h2>${ech(nom)}</h2><p>${Object.entries(niveaux).map(([m, n]) => ech(D.metiers[m]) + ' <b>' + ech(n) + '</b>').join(', ')}</p></div><button type="button" data-perso="-1">Voir toute la guilde</button>`;
   }
   // Prévient quand un filtre actif cache des résultats de la recherche
-  const actifs = [etat.m >= 0 && D.metiers[etat.m], etat.place, etat.perso >= 0 && D.persos[etat.perso][0], etat.utile && 'Top crafts', etat.libre && 'Objets liés masqués'].filter(Boolean);
+  const actifs = [etat.m >= 0 && D.metiers[etat.m], etat.place, etat.perso >= 0 && D.persos[etat.perso][0], etat.utile && 'Top crafts', etat.camp && 'Campement', etat.libre && 'Objets liés masqués'].filter(Boolean);
   const caches = etat.q.trim() && actifs.length ? filtre('', {...vide, q: etat.q}).length - res.length : 0;
   $('ailleurs').hidden = !caches;
   if (caches) $('ailleurs').innerHTML = `<span><b>${nb(caches)} autre${s(caches)} résultat${s(caches)}</b> caché${s(caches)} par le filtre ${ech(actifs.join(' + '))}</span><button type="button" data-zero>Chercher partout</button>`;
@@ -345,7 +350,7 @@ document.addEventListener('click', e => {
   let garde = '';
   if (d.m !== undefined) { change({m: +d.m, place: ''}, true); history.replaceState(null, '', '#' + (+d.m < 0 ? '' : slug(D.metiers[d.m]))); garde = `[data-m="${d.m}"]`; }
   else if (d.place !== undefined) { change({place: etat.place === d.place ? '' : d.place}, true); garde = `[data-place="${CSS.escape(d.place)}"]`; }
-  else if (d.o) { change({[d.o]: !etat[d.o]}, true); garde = `[data-o="${d.o}"]`; }
+  else if (d.o) { change({...(d.o === 'libre' ? {} : {utile: false, camp: false}), [d.o]: !etat[d.o]}, true); garde = `[data-o="${d.o}"]`; }
   else if (d.perso !== undefined) { $('q').value = ''; change({...vide, perso: +d.perso}, true); history.replaceState(null, '', '#'); }
   else if (d.plus) { ouverts.add(+d.plus); dessine(); }
   else if (d.q !== undefined) chercheur(d.q);

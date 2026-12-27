@@ -453,15 +453,24 @@ function Get-Emplacement($l) {
 $selection = New-Object Collections.Generic.List[object]
 $dejaVu = @{}
 $personne = @(); $lies = @(); $nonVerifies = @()
-$entrees = @(Get-Content $fichierListe -Encoding UTF8 | ForEach-Object { ($_ -replace '#.*$', '').Trim() } | Where-Object { $_ })
+function Read-Liste($chemin) {
+    # Une recette par ligne ; ce qui suit un # est un commentaire
+    return @(Get-Content $chemin -Encoding UTF8 | ForEach-Object { ($_ -replace '#.*$', '').Trim() } | Where-Object { $_ })
+}
+function Find-Recette($entree) {
+    # Une ligne est "ID ; nom", ou bien juste un nom (francais ou anglais).
+    # Renvoie l'ID, ou $null si personne ne connait cette recette.
+    if ($entree -match '^(\d+)\s*(;|$)') { if ($parRecette.ContainsKey($Matches[1])) { return $Matches[1] } else { return $null } }
+    $cle = Get-Cle $entree
+    if ($index[$cle]) { return $index[$cle] }
+    return $index[($cle -replace ' kit$', '')]   # l'objet "Basic Campfire Kit" vient de la recette "Basic Campfire"
+}
+$entrees = @(Read-Liste $fichierListe)
 $n = 0
 foreach ($entree in $entrees) {
     $n++
     Write-Progress -Activity 'Verification des crafts utiles' -Status $entree -PercentComplete (100 * $n / $entrees.Count)
-    # Une ligne est "ID ; nom", ou bien juste un nom (francais ou anglais)
-    $idRecette = $null
-    if ($entree -match '^(\d+)\s*(;|$)') { if ($parRecette.ContainsKey($Matches[1])) { $idRecette = $Matches[1] } }
-    else { $idRecette = $index[(Get-Cle $entree)] }
+    $idRecette = Find-Recette $entree
     if (-not $idRecette) { $personne += ($entree -replace '^\d+\s*;\s*', ''); continue }
     if ($dejaVu[$idRecette]) { continue }
     $dejaVu[$idRecette] = $true
@@ -545,8 +554,18 @@ if ($Site) {
     }
 
     $jsonMetiers = foreach ($idMetier in $idMetiers) { Get-Json (@($lignes | Where-Object { $_.IdMetier -eq $idMetier })[0].Metier) }
+    # Filtre "Campement" du site : les objets de crafts_campement.txt, dans l'ordre du fichier
+    $campement = @()
+    $fichierCamp = Join-Path $PSScriptRoot 'crafts_campement.txt'
+    if (Test-Path $fichierCamp) {
+        foreach ($entree in (Read-Liste $fichierCamp)) {
+            $idRecette = Find-Recette $entree
+            if ($idRecette -and $campement -notcontains $idRecette) { $campement += $idRecette }
+        }
+        Write-Host "Campement : $($campement.Count) objets connus."
+    }
     $quand = (Get-Date).ToString('dd/MM/yyyy HH:mm', [Globalization.CultureInfo]::InvariantCulture)
-    $json = "{`"maj`":`"$quand`",`"guilde`":$(Get-Json $Guilde),`"prives`":$($inaccessibles.Count),`n`"metiers`":[$(@($jsonMetiers) -join ',')],`n`"persos`":[`n$(@($jsonPersos) -join ",`n")],`n`"crafts`":[`n$(@($jsonCrafts) -join ",`n")],`n`"fiches`":{`n$($jsonFiches -join ",`n")},`n`"icones`":{$($jsonIcones -join ',')},`n`"images`":{`n$(@($jsonImages) -join ",`n")}}"
+    $json = "{`"maj`":`"$quand`",`"guilde`":$(Get-Json $Guilde),`"prives`":$($inaccessibles.Count),`n`"metiers`":[$(@($jsonMetiers) -join ',')],`n`"campement`":[$($campement -join ',')],`n`"persos`":[`n$(@($jsonPersos) -join ",`n")],`n`"crafts`":[`n$(@($jsonCrafts) -join ",`n")],`n`"fiches`":{`n$($jsonFiches -join ",`n")},`n`"icones`":{$($jsonIcones -join ',')},`n`"images`":{`n$(@($jsonImages) -join ",`n")}}"
 
     $html = [IO.File]::ReadAllText($fichierSite, $utf8)
     $balise = '<script type="application/json" id="donnees">'
