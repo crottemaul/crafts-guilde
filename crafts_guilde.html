@@ -385,8 +385,22 @@ if (m) {
   $('quand').textContent = `Dernière mise à jour : ${jour.toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'})} à ${+m[4]}\u00a0h\u00a0${m[5]} (${quand}).`;
 }
 
-// Un petit cœur s'envole de la crotte à chaque clic
+// Les sons viennent des fichiers prout*.mp3 du projet, rangés dans la page par le script.
+// S'il y en a plusieurs, on en tire un au hasard, jamais deux fois le même de suite.
+const sons = (D.sons || []).filter(x => /^[\w+/=]+$/.test(x)).map(x => 'data:audio/mpeg;base64,' + x);
+let dernierSon = -1;
+function joueProut() {
+  if (!sons.length) return;
+  let n = Math.floor(Math.random() * sons.length);
+  if (n === dernierSon) n = (n + 1) % sons.length;
+  dernierSon = n;
+  const a = new Audio(sons[n]);
+  a.volume = .7;
+  a.play().catch(() => {});   // pas de son possible : la crotte saute quand même
+}
+// Et un petit cœur s'envole à chaque clic
 $('crotte').addEventListener('click', () => {
+  joueProut();
   const b = $('crotte'), c = document.createElement('span');
   c.className = 'coeur';
   c.style.setProperty('--x', Math.round(Math.random() * 28 - 14) + 'px');

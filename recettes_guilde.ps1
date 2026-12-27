@@ -564,8 +564,14 @@ if ($Site) {
         }
         Write-Host "Campement : $($campement.Count) objets connus."
     }
+    # Sons de la crotte : tous les fichiers prout*.mp3 places a cote du script
+    $jsonSons = foreach ($son in (Get-ChildItem $PSScriptRoot -Filter 'prout*.mp3' -File | Sort-Object Name)) {
+        if ($son.Length -gt 300KB) { Write-Host "$($son.Name) ignore : plus de 300 Ko." -ForegroundColor Yellow; continue }
+        Write-Host "Son ajoute : $($son.Name)"
+        "`"$([Convert]::ToBase64String([IO.File]::ReadAllBytes($son.FullName)))`""
+    }
     $quand = (Get-Date).ToString('dd/MM/yyyy HH:mm', [Globalization.CultureInfo]::InvariantCulture)
-    $json = "{`"maj`":`"$quand`",`"guilde`":$(Get-Json $Guilde),`"prives`":$($inaccessibles.Count),`n`"metiers`":[$(@($jsonMetiers) -join ',')],`n`"campement`":[$($campement -join ',')],`n`"persos`":[`n$(@($jsonPersos) -join ",`n")],`n`"crafts`":[`n$(@($jsonCrafts) -join ",`n")],`n`"fiches`":{`n$($jsonFiches -join ",`n")},`n`"icones`":{$($jsonIcones -join ',')},`n`"images`":{`n$(@($jsonImages) -join ",`n")}}"
+    $json = "{`"maj`":`"$quand`",`"guilde`":$(Get-Json $Guilde),`"prives`":$($inaccessibles.Count),`n`"metiers`":[$(@($jsonMetiers) -join ',')],`n`"campement`":[$($campement -join ',')],`n`"sons`":[$(@($jsonSons) -join ',')],`n`"persos`":[`n$(@($jsonPersos) -join ",`n")],`n`"crafts`":[`n$(@($jsonCrafts) -join ",`n")],`n`"fiches`":{`n$($jsonFiches -join ",`n")},`n`"icones`":{$($jsonIcones -join ',')},`n`"images`":{`n$(@($jsonImages) -join ",`n")}}"
 
     $html = [IO.File]::ReadAllText($fichierSite, $utf8)
     $balise = '<script type="application/json" id="donnees">'
