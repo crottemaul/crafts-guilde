@@ -1,0 +1,678 @@
+# Liste les recettes connues par les membres d'une guilde WoW Forever.
+# Fonctionne avec le PowerShell fourni avec Windows, rien a installer.
+#
+#   powershell -ExecutionPolicy Bypass -File .\recettes_guilde.ps1 -Guilde "Nom" -Cherche "lunaire"
+#
+# Pour Discord : ajouter -Apercu (test sans envoi) ou -Discord (publication).
+# Pour le mini-site : ajouter -Site (crafts_guilde.html doit etre a cote du script).
+# Les crafts affiches sur Discord sont ceux du fichier crafts_utiles.txt, place a cote.
+#
+# Les codes Battle.net sont demandes une seule fois. Ajouter -Oublier pour en changer.
+# Resultat : recettes_guilde.csv, cree a cote de ce script.
+param(
+    [string]$Guilde,
+    [string]$Cherche,
+    [ValidateSet('eu', 'us', 'kr', 'tw')][string]$Region = 'eu',
+    [string]$Langue = 'fr_FR',
+    [switch]$Apercu,   # montre ce qui serait publie sur Discord, sans rien envoyer
+    [switch]$Discord,  # publie les crafts de crafts_utiles.txt sur Discord
+    [switch]$Site,     # met a jour les donnees du mini-site crafts_guilde.html
+    [switch]$Encadre,  # avec -Discord : encadres colores, mais texte plus petit
+    [switch]$Oublier   # efface les codes et le webhook enregistres, puis les redemande
+)
+
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+$urlToken = if ($env:BNET_URL_TOKEN) { $env:BNET_URL_TOKEN } else { 'https://oauth.battle.net/token' }
+$urlApi = if ($env:BNET_URL_API) { $env:BNET_URL_API } else { "https://$Region.api.blizzard.com" }
+
+function Get-CodeHttp($erreur) {
+    # Retrouve le code HTTP (404, 401...) dans l'erreur, 0 si pas de reponse
+    $e = $erreur.Exception
+    while ($e) {
+        if ($e -is [Net.WebException] -and $e.Response) { return [int]$e.Response.StatusCode }
+        $e = $e.InnerException
+    }
+    return 0
+}
+
+function Get-Token($id, $secret) {
+    # Echange l'identifiant de l'application contre un token temporaire (24 h)
+    $web = New-Object Net.WebClient
+    $code = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("${id}:$secret"))
+    $web.Headers['Authorization'] = "Basic $code"
+    $web.Headers['Content-Type'] = 'application/x-www-form-urlencoded'
+    return ($web.UploadString($urlToken, 'grant_type=client_credentials') | ConvertFrom-Json).access_token
+}
+
+function Get-Api($chemin, $espace = "profile-forever-$Region") {
+    # Appelle l'API. Renvoie les donnees, ou $null si la page n'existe pas (404)
+    for ($essai = 0; ; $essai++) {
+        try {
+            $web = New-Object Net.WebClient
+            $web.Encoding = [Text.Encoding]::UTF8   # sinon les accents sont abimes
+            $web.Headers['Authorization'] = "Bearer $token"
+            $url = "$urlApi${chemin}?namespace=$espace&locale=$Langue"
+            return $web.DownloadString($url) | ConvertFrom-Json
+        }
+        catch {
+            $code = Get-CodeHttp $_
+            if ($code -eq 404) { return $null }
+            # 429 = trop de requetes, 5xx = souci cote Blizzard : on patiente
+            if (($code -eq 429 -or $code -ge 500) -and $essai -lt 3) {
+                Start-Sleep -Seconds ([Math]::Pow(2, $essai))
+                continue
+            }
+            throw
+        }
+    }
+}
+
+# --- 1. Connexion ---
+if (-not $Guilde) { $Guilde = Read-Host 'Nom de la guilde' }
+# Les codes sont gardes dans ton profil Windows, chiffres par Windows (DPAPI) :
+# seul ton compte, sur ce PC, peut les relire.
+# Sur GitHub, les codes viennent du coffre "Secrets" et rien n'est enregistre ici.
+$dossier = if ($env:RECETTES_DOSSIER) { $env:RECETTES_DOSSIER } else { Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'RecettesGuilde' }
+New-Item -ItemType Directory -Force $dossier | Out-Null
+$fichierCodes = Join-Path $dossier 'codes.xml'
+$fichierWebhook = Join-Path $dossier 'webhook.xml'
+$fichierMessages = Join-Path $dossier 'messages.json'
+if ($Oublier -and (Test-Path $dossier)) {
+    Remove-Item $fichierCodes, $fichierWebhook -ErrorAction SilentlyContinue
+    Write-Host 'Codes enregistres effaces.'
+}
+
+$token = $null
+if ($env:BNET_CLIENT_ID -and $env:BNET_CLIENT_SECRET) {
+    try { $token = Get-Token $env:BNET_CLIENT_ID.Trim() $env:BNET_CLIENT_SECRET.Trim() }
+    catch {
+        Write-Host "Connexion refusee (code $(Get-CodeHttp $_)) : verifie les secrets BNET_CLIENT_ID et BNET_CLIENT_SECRET." -ForegroundColor Red
+        exit 1
+    }
+}
+elseif ($env:GITHUB_ACTIONS) {
+    Write-Host 'Il manque les secrets BNET_CLIENT_ID et BNET_CLIENT_SECRET dans les reglages GitHub.' -ForegroundColor Red
+    exit 1
+}
+elseif (Test-Path $fichierCodes) {
+    try {
+        $codes = Import-Clixml $fichierCodes
+        $token = Get-Token $codes.UserName $codes.GetNetworkCredential().Password.Trim()
+    }
+    catch {
+        $code = Get-CodeHttp $_
+        # 400/401 = codes refuses, 0 avec un fichier illisible = fichier abime : on redemande
+        if ($codes -and $code -notin 400, 401) {
+            Write-Host "Blizzard ne repond pas (code $code). Reessaie plus tard." -ForegroundColor Red
+            exit 1
+        }
+        Write-Host 'Les codes enregistres ne marchent plus, saisis-les a nouveau.' -ForegroundColor Yellow
+    }
+}
+if (-not $token) {
+    $id = (Read-Host 'Client ID').Trim()
+    $secret = Read-Host 'Client Secret' -AsSecureString
+    $codes = New-Object Management.Automation.PSCredential($id, $secret)
+    try { $token = Get-Token $id $codes.GetNetworkCredential().Password.Trim() }
+    catch {
+        Write-Host "Connexion refusee (code $(Get-CodeHttp $_)) : verifie le Client ID et le Secret." -ForegroundColor Red
+        exit 1
+    }
+    # Enregistres seulement apres une connexion reussie
+    $codes | Export-Clixml $fichierCodes
+    Write-Host 'Codes enregistres : ils ne seront plus demandes.' -ForegroundColor Green
+}
+
+# --- 2. Membres de la guilde ---
+# "Kael's Chosen" devient "kaels-chosen", le format utilise dans l'adresse
+$slug = ($Guilde.Trim().ToLower() -replace "['$([char]0x2019)]", '') -replace '\s+', '-'
+$roster = Get-Api "/data/wow/guild/$([Uri]::EscapeDataString($slug))/roster"
+if (-not $roster) {
+    Write-Host "Guilde introuvable : '$slug' ($Region). Verifie l'orthographe." -ForegroundColor Red
+    exit 1
+}
+$persos = @($roster.members | ForEach-Object { $_.character })
+Write-Host "$($persos.Count) membres trouves, lecture des metiers..."
+
+# --- 3. Recettes de chaque membre ---
+$lignes = New-Object Collections.Generic.List[object]
+$inaccessibles = @()
+$sansRecette = @()
+$metiersVus = @{}
+$n = 0
+foreach ($perso in $persos) {
+    $n++
+    $nom = "$($perso.name) $($perso.surname)".Trim()
+    Write-Progress -Activity 'Lecture des metiers' -Status "$nom ($n/$($persos.Count))" -PercentComplete (100 * $n / $persos.Count)
+    $slugPerso = if ($perso.slug) { $perso.slug } else { $nom.ToLower() -replace '\s+', '-' }
+    $donnees = Get-Api "/profile/wow/character/$([Uri]::EscapeDataString($slugPerso))/professions"
+    if ($null -eq $donnees) { $inaccessibles += $nom; continue }
+
+    $avant = $lignes.Count
+    foreach ($metier in @($donnees.primaries) + @($donnees.secondaries)) {
+        if (-not $metier) { continue }
+        $metiersVus[[string]$metier.profession.id] = $metier.profession
+        foreach ($palier in @($metier) + @($metier.tiers)) {
+            if (-not $palier) { continue }
+            foreach ($recette in $palier.known_recipes) {
+                $lignes.Add([pscustomobject]@{
+                    Personnage   = $nom
+                    Metier       = $metier.profession.name
+                    IdMetier     = [string]$metier.profession.id
+                    Niveau       = $palier.skill_points
+                    'ID recette' = $recette.id
+                    Recette      = $recette.name
+                    'Nom anglais' = $recette.name
+                })
+            }
+        }
+    }
+    if ($lignes.Count -eq $avant) { $sansRecette += $nom }
+}
+Write-Progress -Activity 'Lecture des metiers' -Completed
+
+# --- 4. Noms dans la langue choisie ---
+# Les fiches des persos donnent les noms en anglais. Le catalogue du jeu, lui,
+# est traduit : on y cherche le nom de chaque recette grace a son ID.
+$nomsRecettes = @{}
+$nomsMetiers = @{}
+$soucis = @()
+foreach ($idMetier in @($metiersVus.Keys)) {
+    # L'adresse fournie par Blizzard contient le bon "namespace" du catalogue
+    $espace = "static-forever-$Region"
+    if ("$($metiersVus[$idMetier].key.href)" -match 'namespace=([^&]+)') { $espace = $Matches[1] }
+    try {
+        $fiche = Get-Api "/data/wow/profession/$idMetier" $espace
+        if ($fiche.name) { $nomsMetiers[$idMetier] = $fiche.name }
+        foreach ($palier in $fiche.skill_tiers) {
+            $catalogue = Get-Api "/data/wow/profession/$idMetier/skill-tier/$($palier.id)" $espace
+            foreach ($categorie in $catalogue.categories) {
+                foreach ($recette in $categorie.recipes) {
+                    if ($recette.name) { $nomsRecettes[[string]$recette.id] = $recette.name }
+                }
+            }
+        }
+    }
+    catch { $soucis += "$($metiersVus[$idMetier].name) (code $(Get-CodeHttp $_))" }
+}
+foreach ($l in $lignes) {
+    $traduit = $nomsRecettes[[string]$l.'ID recette']
+    if ($traduit) { $l.Recette = $traduit }
+    if ($nomsMetiers[$l.IdMetier]) { $l.Metier = $nomsMetiers[$l.IdMetier] }
+}
+$traduites = @($lignes | Where-Object { $_.Recette -cne $_.'Nom anglais' }).Count
+Write-Host "$traduites lignes traduites sur $($lignes.Count)"
+if ($soucis) { Write-Host "Catalogue illisible : $($soucis -join ', ')" -ForegroundColor Yellow }
+
+# --- 5. Resultat ---
+# UTF-8 avec BOM et ';' : pour qu'Excel en francais affiche bien accents et colonnes
+$fichier = Join-Path $PSScriptRoot 'recettes_guilde.csv'
+$csv = @($lignes | Sort-Object Metier, Recette, Personnage |
+    Select-Object Personnage, Metier, Niveau, 'ID recette', Recette, 'Nom anglais' | ConvertTo-Csv -Delimiter ';' -NoTypeInformation)
+try {
+    [IO.File]::WriteAllLines($fichier, [string[]]$csv, (New-Object Text.UTF8Encoding($true)))
+    Write-Host "$($lignes.Count) lignes ecrites dans $fichier" -ForegroundColor Green
+}
+catch { Write-Host "Impossible d'ecrire $fichier : ferme-le dans Excel puis relance." -ForegroundColor Red }
+if ($sansRecette) { Write-Host "Sans recette ($($sansRecette.Count)) : $($sansRecette -join ', ')" }
+if ($inaccessibles) { Write-Host "Profil inaccessible ($($inaccessibles.Count)) : $($inaccessibles -join ', ')" -ForegroundColor Yellow }
+
+if ($Cherche) {
+    # Recherche en francais ou en anglais, sans tenir compte des majuscules ni des accents
+    $comparer = [Globalization.CultureInfo]::InvariantCulture.CompareInfo
+    $options = [Globalization.CompareOptions]'IgnoreCase, IgnoreNonSpace'
+    $trouves = @($lignes | Where-Object { $comparer.IndexOf("$($_.Recette) | $($_.'Nom anglais')", $Cherche, $options) -ge 0 })
+    Write-Host "`nQui connait '$Cherche' ?"
+    foreach ($l in ($trouves | Sort-Object Recette, Personnage)) {
+        Write-Host "  $($l.Recette) : $($l.Personnage) ($($l.Metier))"
+    }
+    if (-not $trouves) { Write-Host '  Personne parmi les profils lisibles.' }
+}
+
+if (-not ($Apercu -or $Discord -or $Site)) { exit 0 }
+
+# --- 6. Selection des crafts utiles ---
+function Get-Cle($texte) {
+    # "Etoffe  Lunaire" et "etoffe lunaire" (avec ou sans accents) donnent la meme cle
+    $t = "$texte".Replace([string][char]0x2019, "'").Trim().ToLowerInvariant().Normalize('FormD')
+    return (($t -replace '\p{Mn}', '') -replace '\s+', ' ')
+}
+
+$fichierListe = Join-Path $PSScriptRoot 'crafts_utiles.txt'
+if (-not (Test-Path $fichierListe)) {
+    Write-Host "Fichier introuvable : $fichierListe" -ForegroundColor Red
+    exit 1
+}
+
+# Index des recettes connues : par ID, par nom francais et par nom anglais
+$parRecette = @{}
+$index = @{}
+foreach ($l in $lignes) {
+    $idRecette = [string]$l.'ID recette'
+    if (-not $parRecette.ContainsKey($idRecette)) {
+        $parRecette[$idRecette] = New-Object Collections.Generic.List[object]
+        foreach ($cle in $idRecette, (Get-Cle $l.Recette), (Get-Cle $l.'Nom anglais')) {
+            if (-not $index.ContainsKey($cle)) { $index[$cle] = $idRecette }
+        }
+    }
+    $parRecette[$idRecette].Add($l)
+}
+
+function Get-Json($texte) { return (ConvertTo-Json ([string]$texte) -Compress).Replace('<', '\u003c') }
+
+# Fiche de chaque craft : lie ou non, et contenu de l'infobulle. Les reponses de
+# Blizzard sont gardees 14 jours : sinon, le site ferait 2000 appels a chaque fois.
+# Format : "0", "1" ou "?" (lie quand ramasse), suivi de l'infobulle en JSON.
+$utf8 = New-Object Text.UTF8Encoding($false)
+$fichierFiches = Join-Path $dossier 'fiches.json'
+$fiches = @{}
+if (Test-Path $fichierFiches) {
+    ([IO.File]::ReadAllText($fichierFiches, $utf8) | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $fiches[$_.Name] = $_.Value }
+}
+$jour = [int][Math]::Floor((Get-Date).ToUniversalTime().Subtract([datetime]'1970-01-01').TotalDays)
+if (-not $fiches['jour'] -or $jour - $fiches['jour'] -gt 14) { $fiches = @{ jour = $jour } }
+function Save-Table($table, $chemin) {
+    # Toujours dans le meme ordre : sans changement, le fichier reste identique
+    $trie = [ordered]@{}
+    foreach ($cle in ($table.Keys | Sort-Object)) { $trie[[string]$cle] = $table[$cle] }
+    [IO.File]::WriteAllText($chemin, ($trie | ConvertTo-Json), $utf8)
+}
+function Save-Fiches { Save-Table $fiches $fichierFiches }
+
+function Get-Infobulle($recette, $objet) {
+    # Reprend les lignes dans l'ordre du jeu : [couleur, texte de gauche, texte de droite]
+    $l = New-Object Collections.Generic.List[string]
+    function Add-Ligne($couleur, $gauche, $droite) {
+        if ($gauche -or $droite) { $l.Add("[$(Get-Json $couleur),$(Get-Json $gauche),$(Get-Json $droite)]") }
+    }
+    $p = $objet.preview_item
+    $nom = $recette.name
+    if ($p) {
+        $nom = if ($p.name) { $p.name } else { $objet.name }
+        Add-Ligne '' $p.binding.name
+        Add-Ligne '' $p.unique_equipped
+        Add-Ligne '' $p.container_slots.display_string
+        if ($p.inventory_type.type -and $p.inventory_type.type -ne 'NON_EQUIP') { Add-Ligne '' $p.inventory_type.name $p.item_subclass.name }
+        Add-Ligne '' $p.weapon.damage.display_string $p.weapon.attack_speed.display_string
+        Add-Ligne '' $p.weapon.dps.display_string
+        Add-Ligne '' $p.armor.display.display_string
+        Add-Ligne '' $p.shield_block.display.display_string
+        foreach ($stat in $p.stats) { if (-not $stat.is_equip_bonus) { Add-Ligne '' $stat.display.display_string } }
+        Add-Ligne '' $p.durability.display_string
+        Add-Ligne '' $p.requirements.playable_classes.display_string
+        Add-Ligne '' $p.requirements.level.display_string
+        Add-Ligne '' $p.requirements.skill.display_string
+        foreach ($stat in $p.stats) { if ($stat.is_equip_bonus) { Add-Ligne 'vert' $stat.display.display_string } }
+        foreach ($sort in $p.spells) { Add-Ligne 'vert' $sort.description }
+        Add-Ligne 'jaune' $p.set.display_string
+        if ($p.description) { Add-Ligne 'jaune' "`"$($p.description)`"" }
+    }
+    if (-not $l.Count) { Add-Ligne 'vert' $recette.description }   # les enchantements
+    $composants = foreach ($c in $recette.reagents) { if ($c.reagent.name) { "[$(Get-Json $c.reagent.name),$([int]$c.quantity)]" } }
+    $quantite = [Math]::Max([int]$recette.crafted_quantity.value, [int]$recette.crafted_quantity.maximum)
+    return "{`"n`":$(Get-Json $nom),`"q`":$(Get-Json $p.quality.type),`"k`":$quantite,`"v`":$([long]$p.sell_price.value),`"l`":[$($l -join ',')],`"r`":[$(@($composants) -join ',')]}"
+}
+
+function Get-Fiche($idMetier, $idRecette) {
+    if ($fiches[$idRecette]) { return $fiches[$idRecette] }
+    $espace = "static-forever-$Region"
+    if ("$($metiersVus[$idMetier].key.href)" -match 'namespace=([^&]+)') { $espace = $Matches[1] }
+    try {
+        $recette = Get-Api "/data/wow/recipe/$idRecette" $espace
+        if (-not $recette) { return '?' }
+        $objet = $null
+        $lie = '?'
+        if ($recette.crafted_item.id) {
+            $objet = Get-Api "/data/wow/item/$($recette.crafted_item.id)" $espace
+            if ($objet) { $lie = [string][int]($objet.preview_item.binding.type -eq 'ON_ACQUIRE') }
+        }
+        $fiche = $lie + (Get-Infobulle $recette $objet)
+        if ($objet -or -not $recette.crafted_item.id) { $fiches[$idRecette] = $fiche }
+        return $fiche
+    }
+    catch { return '?' }
+}
+
+# Icones : le nom de l'image de chaque craft, et les images elles-memes, sont
+# telecharges une seule fois puis gardes dans le dossier RecettesGuilde.
+$fichierIcones = Join-Path $dossier 'icones.json'
+$dossierIcones = Join-Path $dossier 'icones'
+$icones = @{}
+if (Test-Path $fichierIcones) {
+    ([IO.File]::ReadAllText($fichierIcones, $utf8) | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $icones[$_.Name] = $_.Value }
+}
+function Save-Icones { Save-Table $icones $fichierIcones }
+
+function Get-AdresseIcone($chemin, $espace) {
+    $media = Get-Api $chemin $espace
+    return [string](@($media.assets | Where-Object { $_.key -eq 'icon' })[0].value)
+}
+
+function Get-Icone($idMetier, $idRecette) {
+    # Renvoie le nom de l'image (sans .jpg), ou '' si Blizzard ne la fournit pas
+    $nom = $icones[$idRecette]
+    if ($nom -and (Test-Path (Join-Path $dossierIcones "$nom.jpg"))) { return $nom }
+    $espace = "static-forever-$Region"
+    if ("$($metiersVus[$idMetier].key.href)" -match 'namespace=([^&]+)') { $espace = $Matches[1] }
+    try {
+        # L'icone de l'objet fabrique, sinon celle de la recette (enchantements)
+        $adresse = ''
+        $idObjet = (Get-Api "/data/wow/recipe/$idRecette" $espace).crafted_item.id
+        if ($idObjet) { $adresse = Get-AdresseIcone "/data/wow/media/item/$idObjet" $espace }
+        if (-not $adresse) { $adresse = Get-AdresseIcone "/data/wow/media/recipe/$idRecette" $espace }
+    }
+    catch { return '' }
+    if ($adresse -notmatch '^https://render\.worldofwarcraft\.com/' -and -not $env:BNET_URL_API) { return '' }
+    if ($adresse -notmatch '/([\w-]+)\.jpg$') { return '' }
+    $nom = $Matches[1]
+    $image = Join-Path $dossierIcones "$nom.jpg"
+    if (-not (Test-Path $image)) {
+        # Certaines images recentes manquent a l'adresse donnee : on essaie aussi l'adresse generale
+        foreach ($essai in $adresse, "https://render.worldofwarcraft.com/us/icons/56/$nom.jpg") {
+            try {
+                $octets = (New-Object Net.WebClient).DownloadData($essai)
+                if ($octets.Length -gt 100 -and $octets[0] -eq 0xFF -and $octets[1] -eq 0xD8) {   # bien un JPEG
+                    [IO.File]::WriteAllBytes($image, $octets)
+                    break
+                }
+            }
+            catch { }
+        }
+    }
+    if (-not (Test-Path $image)) { return '' }
+    $icones[$idRecette] = $nom
+    return $nom
+}
+
+function Test-LieRamasse($idMetier, $idRecette) {
+    # $true = lie quand ramasse, $false = echangeable, $null = Blizzard ne le dit pas
+    $etat = (Get-Fiche $idMetier $idRecette).Substring(0, 1)
+    if ($etat -eq '?') { return $null }
+    return ($etat -eq '1')
+}
+
+# Emplacements des enchantements, dans l'ordre d'affichage. Le nom anglais de la
+# recette suit toujours le modele "Enchant <emplacement> - <effet>".
+$emplacements = [ordered]@{
+    'Weapon'    = 'Armes'
+    '2H Weapon' = "Armes $([char]0xE0) deux mains"
+    'Off-Hand'  = 'Main gauche'
+    'Shield'    = 'Boucliers'
+    'Necklace'  = 'Colliers'
+    'Cloak'     = 'Capes'
+    'Chest'     = 'Plastrons'
+    'Bracer'    = 'Brassards'
+    'Gloves'    = 'Gants'
+    'Boots'     = 'Bottes'
+}
+$autres = 'Huiles et autres'
+
+function Get-Emplacement($l) {
+    # Renvoie l'emplacement et un nom court : "Ench. de bottes (Esprit)" -> Bottes, "Esprit"
+    if ($l.IdMetier -ne '333') { return @{ Section = ''; Nom = $l.Recette } }
+    if ($l.'Nom anglais' -notmatch '^Enchant (.+?) - (.+)$') { return @{ Section = $autres; Nom = $l.Recette } }
+    $section = $emplacements[$Matches[1]]
+    if (-not $section) { return @{ Section = $autres; Nom = $l.Recette } }
+    $effet = $Matches[2]                                      # nom anglais si pas de traduction
+    if ($l.Recette -cne $l.'Nom anglais') {
+        if ($l.Recette -match '\((.+)\)\s*$') { $effet = $Matches[1] }
+        elseif ($l.Recette -match "\s[-$([char]0x2013)]\s(.+)$") { $effet = $Matches[1] }
+        else { $effet = $l.Recette }
+    }
+    return @{ Section = $section; Nom = $effet.Substring(0, 1).ToUpper() + $effet.Substring(1) }
+}
+
+$selection = New-Object Collections.Generic.List[object]
+$dejaVu = @{}
+$personne = @(); $lies = @(); $nonVerifies = @()
+$entrees = @(Get-Content $fichierListe -Encoding UTF8 | ForEach-Object { ($_ -replace '#.*$', '').Trim() } | Where-Object { $_ })
+$n = 0
+foreach ($entree in $entrees) {
+    $n++
+    Write-Progress -Activity 'Verification des crafts utiles' -Status $entree -PercentComplete (100 * $n / $entrees.Count)
+    # Une ligne est "ID ; nom", ou bien juste un nom (francais ou anglais)
+    $idRecette = $null
+    if ($entree -match '^(\d+)\s*(;|$)') { if ($parRecette.ContainsKey($Matches[1])) { $idRecette = $Matches[1] } }
+    else { $idRecette = $index[(Get-Cle $entree)] }
+    if (-not $idRecette) { $personne += ($entree -replace '^\d+\s*;\s*', ''); continue }
+    if ($dejaVu[$idRecette]) { continue }
+    $dejaVu[$idRecette] = $true
+
+    $l = $parRecette[$idRecette][0]
+    if ($l.IdMetier -ne '333' -or $l.'Nom anglais' -notlike 'Enchant *') {   # un enchantement ne cree pas d'objet
+        $lie = Test-LieRamasse $l.IdMetier $idRecette
+        if ($lie) { $lies += $l.Recette; continue }
+        if ($null -eq $lie) { $nonVerifies += $l.Recette }
+    }
+    $place = Get-Emplacement $l
+    $selection.Add([pscustomobject]@{
+        Id       = $idRecette
+        IdMetier = $l.IdMetier
+        Metier   = $l.Metier
+        Section  = $place.Section
+        Recette  = $place.Nom
+        Persos   = @($parRecette[$idRecette] | ForEach-Object { $_.Personnage } | Sort-Object -Unique)
+    })
+}
+Write-Progress -Activity 'Verification des crafts utiles' -Completed
+Save-Fiches
+
+Write-Host "`n$($selection.Count) crafts a afficher."
+if ($lies) { Write-Host "Retires car lies quand ramasses ($($lies.Count)) : $($lies -join ', ')" -ForegroundColor Yellow }
+if ($nonVerifies) { Write-Host "Liaison non verifiee, gardes ($($nonVerifies.Count)) : $($nonVerifies -join ', ')" -ForegroundColor Yellow }
+if ($personne) { Write-Host "Connus de personne pour l'instant ($($personne.Count)) : $($personne -join ', ')" }
+
+# --- 6 bis. Mini-site : remplace le bloc de donnees dans crafts_guilde.html ---
+if ($Site) {
+    $fichierSite = Join-Path $PSScriptRoot 'crafts_guilde.html'
+    if (-not (Test-Path $fichierSite)) {
+        Write-Host "Fichier introuvable : $fichierSite" -ForegroundColor Red
+        exit 1
+    }
+    $rangs = 'Skinning', 'Herbalism', 'Mining', 'Fishing', 'Disenchant'   # des competences, pas des crafts
+
+    $utiles = @{}
+    foreach ($c in $selection) { $utiles[$c.Id] = $true }
+    $idMetiers = @($lignes | Group-Object IdMetier | Sort-Object { $_.Group[0].Metier } | ForEach-Object { $_.Name })
+    $nomsPersos = @($lignes | ForEach-Object { $_.Personnage } | Sort-Object -Unique)
+    $numMetier = @{}; for ($i = 0; $i -lt $idMetiers.Count; $i++) { $numMetier[$idMetiers[$i]] = $i }
+    $numPerso = @{}; for ($i = 0; $i -lt $nomsPersos.Count; $i++) { $numPerso[$nomsPersos[$i]] = $i }
+
+    $niveaux = @{}
+    foreach ($l in $lignes) {
+        if (-not $niveaux[$l.Personnage]) { $niveaux[$l.Personnage] = @{} }
+        $niveaux[$l.Personnage][[string]$numMetier[$l.IdMetier]] = [int]$l.Niveau
+    }
+    $jsonPersos = foreach ($p in $nomsPersos) {
+        $m = foreach ($cle in ($niveaux[$p].Keys | Sort-Object { -$niveaux[$p][$_] })) { "`"$cle`":$($niveaux[$p][$cle])" }
+        "[$(Get-Json $p),{$(@($m) -join ',')}]"
+    }
+
+    $n = 0
+    $jsonFiches = New-Object Collections.Generic.List[string]
+    $jsonIcones = New-Object Collections.Generic.List[string]
+    $images = @{}
+    $sansIcone = 0
+    New-Item -ItemType Directory -Force $dossierIcones | Out-Null
+    $jsonCrafts = foreach ($idRecette in @($parRecette.Keys | Sort-Object { [int]$_ })) {
+        $n++
+        $l = $parRecette[$idRecette][0]
+        if ($rangs -contains $l.'Nom anglais') { continue }
+        Write-Progress -Activity 'Mini-site : lecture des objets et des icones (long la premiere fois)' -Status "$n/$($parRecette.Count)" -PercentComplete (100 * $n / $parRecette.Count)
+        $fiche = Get-Fiche $l.IdMetier $idRecette
+        $icone = Get-Icone $l.IdMetier $idRecette
+        if ($icone) { $jsonIcones.Add("`"${idRecette}`":`"$icone`""); $images[$icone] = $true } else { $sansIcone++ }
+        if ($n % 100 -eq 0) { Save-Fiches; Save-Icones }
+        if ($fiche.Length -gt 1) { $jsonFiches.Add("`"${idRecette}`":" + $fiche.Substring(1)) }
+        $lieJson = $fiche.Substring(0, 1)
+        if ($l.'Nom anglais' -like 'Enchant *') { $lieJson = '0' }   # un enchantement ne cree pas d'objet
+        elseif ($lieJson -eq '?') { $lieJson = 'null' }
+        $quiJson = @($parRecette[$idRecette] | ForEach-Object { $numPerso[$_.Personnage] } | Sort-Object -Unique) -join ','
+        "[$idRecette,$($numMetier[$l.IdMetier]),$(Get-Json $l.Recette),$(Get-Json $l.'Nom anglais'),$(Get-Json (Get-Emplacement $l).Section),$([int][bool]$utiles[$idRecette]),$lieJson,[$quiJson]]"
+    }
+    Write-Progress -Activity 'Mini-site : lecture des objets et des icones (long la premiere fois)' -Completed
+    Save-Fiches
+    Save-Icones
+    # Les images sont ecrites en texte (base64) dans la page : elle reste un seul fichier
+    $jsonImages = foreach ($nom in ($images.Keys | Sort-Object)) {
+        "`"$nom`":`"$([Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $dossierIcones "$nom.jpg"))))`""
+    }
+
+    $jsonMetiers = foreach ($idMetier in $idMetiers) { Get-Json (@($lignes | Where-Object { $_.IdMetier -eq $idMetier })[0].Metier) }
+    $quand = (Get-Date).ToString('dd/MM/yyyy HH:mm', [Globalization.CultureInfo]::InvariantCulture)
+    $json = "{`"maj`":`"$quand`",`"guilde`":$(Get-Json $Guilde),`"prives`":$($inaccessibles.Count),`n`"metiers`":[$(@($jsonMetiers) -join ',')],`n`"persos`":[`n$(@($jsonPersos) -join ",`n")],`n`"crafts`":[`n$(@($jsonCrafts) -join ",`n")],`n`"fiches`":{`n$($jsonFiches -join ",`n")},`n`"icones`":{$($jsonIcones -join ',')},`n`"images`":{`n$(@($jsonImages) -join ",`n")}}"
+
+    $html = [IO.File]::ReadAllText($fichierSite, $utf8)
+    $balise = '<script type="application/json" id="donnees">'
+    $debut = $html.IndexOf($balise)
+    $fin = if ($debut -ge 0) { $html.IndexOf('</script>', $debut) } else { -1 }
+    if ($fin -lt 0) {
+        Write-Host 'crafts_guilde.html est abime : retelecharge-le.' -ForegroundColor Red
+        exit 1
+    }
+    [IO.File]::WriteAllText($fichierSite, $html.Substring(0, $debut + $balise.Length) + $json + $html.Substring($fin), $utf8)
+    Write-Host "Mini-site mis a jour : $(@($jsonCrafts).Count) crafts, $($jsonFiches.Count) infobulles, $($jsonIcones.Count) icones" -ForegroundColor Green
+    Write-Host "  -> $fichierSite"
+    if ($sansIcone) { Write-Host "$sansIcone crafts sans icone chez Blizzard." -ForegroundColor Yellow }
+}
+if (-not ($Apercu -or $Discord)) { exit 0 }
+
+# --- 7. Mise en page : un message par metier (ou plusieurs si c'est trop long) ---
+$icones = @{ '171' = 0x1F9EA; '164' = 0x1F528; '333' = 0x2728; '202' = 0x1F527; '165' = 0x1F9E4
+             '197' = 0x1F9F5; '186' = 0x26CF; '185' = 0x1F372; '129' = 0x1FA79; '356' = 0x1F3A3 }
+$couleurs = @{ '171' = 0x2ECC71; '164' = 0x95A5A6; '333' = 0x9B59B6; '202' = 0xE67E22; '165' = 0xA0522D
+               '197' = 0x3498DB; '186' = 0x7F8C8D; '185' = 0xF1C40F; '129' = 0xE74C3C; '356' = 0x1ABC9C }
+$maxPersos = 12      # au-dela : "+ 3 autres"
+# Discord refuse plus de 2000 caracteres par message, et 4096 par encadre
+$maxTexte = if ($Encadre) { 3900 } else { 1850 }
+
+$messages = New-Object Collections.Generic.List[object]
+foreach ($groupe in ($selection | Group-Object IdMetier | Sort-Object { $_.Group[0].Metier })) {
+    $blocs = New-Object Collections.Generic.List[string]
+    $texte = ''
+    $sectionEnCours = ''
+    # Les sections vides d'abord (autres metiers), puis les emplacements dans l'ordre
+    $crafts = foreach ($section in @('') + @($emplacements.Values) + $autres) { $groupe.Group | Where-Object { $_.Section -eq $section } }
+    foreach ($c in $crafts) {
+        $noms = @($c.Persos | Select-Object -First $maxPersos) -join ', '
+        if ($c.Persos.Count -gt $maxPersos) { $noms += " + $($c.Persos.Count - $maxPersos) autres" }
+        $ligne = "**$($c.Recette)** : $noms`n"
+        $entete = if ($c.Section) { "### $($c.Section)`n" } else { '' }
+        if ($c.Section -ne $sectionEnCours) { $ajout = $entete + $ligne } else { $ajout = $ligne }
+        if ($texte.Length + $ajout.Length -gt $maxTexte) { $blocs.Add($texte); $texte = ''; $ajout = $entete + $ligne }
+        $texte += $ajout
+        $sectionEnCours = $c.Section
+    }
+    $blocs.Add($texte)
+    for ($i = 0; $i -lt $blocs.Count; $i++) {
+        $icone = if ($icones[$groupe.Name]) { [char]::ConvertFromUtf32($icones[$groupe.Name]) + ' ' } else { '' }
+        $titre = $icone + $groupe.Group[0].Metier
+        if ($blocs.Count -gt 1) { $titre += " ($($i + 1)/$($blocs.Count))" }
+        $messages.Add([pscustomobject]@{
+            Cle = "$($groupe.Name)-$i"; Titre = $titre; Texte = $blocs[$i].TrimEnd(); Couleur = [int]$couleurs[$groupe.Name]
+        })
+    }
+}
+
+if ($Apercu) {
+    foreach ($m in $messages) { Write-Host "`n=== $($m.Titre) ===" -ForegroundColor Cyan; Write-Host ($m.Texte.Replace('**', '') -replace '(?m)^### (.+)$', "`n[ `$1 ]") }
+    Write-Host "`nApercu seulement : rien n'a ete envoye." -ForegroundColor Green
+    exit 0
+}
+if (-not $messages.Count) {
+    # Securite : une panne ne doit pas vider le salon
+    Write-Host 'Rien a publier, Discord n''est pas modifie.' -ForegroundColor Red
+    exit 1
+}
+
+# --- 8. Publication sur Discord ---
+$webhook = "$env:DISCORD_WEBHOOK".Trim()
+if (-not $webhook -and (Test-Path $fichierWebhook)) {
+    $webhook = (Import-Clixml $fichierWebhook).GetNetworkCredential().Password
+}
+if (-not $webhook) {
+    $saisie = Read-Host 'Adresse du webhook Discord' -AsSecureString
+    $c = New-Object Management.Automation.PSCredential('webhook', $saisie)
+    $webhook = $c.GetNetworkCredential().Password.Trim()
+    if ($webhook -notmatch '^https://(canary\.|ptb\.)?discord(app)?\.com/api/webhooks/\d+/[\w-]+$') {
+        Write-Host 'Adresse invalide : elle commence par https://discord.com/api/webhooks/' -ForegroundColor Red
+        exit 1
+    }
+    $propre = ConvertTo-SecureString $webhook -AsPlainText -Force
+    New-Object Management.Automation.PSCredential('webhook', $propre) | Export-Clixml $fichierWebhook
+}
+
+function Send-Discord($methode, $url, $contenu) {
+    # Renvoie la reponse, ou $null si le message ou le webhook n'existe plus (404)
+    for ($essai = 0; ; $essai++) {
+        try {
+            $web = New-Object Net.WebClient
+            $web.Headers['Content-Type'] = 'application/json'
+            $web.Headers['User-Agent'] = 'RecettesGuilde/1.0'
+            $web.Encoding = [Text.Encoding]::UTF8
+            $corps = if ($contenu) { $contenu | ConvertTo-Json -Depth 6 } else { '' }
+            $reponse = $web.UploadString($url, $methode, $corps)
+            if ($reponse) { return $reponse | ConvertFrom-Json }
+            return $true
+        }
+        catch {
+            $code = Get-CodeHttp $_
+            if ($code -eq 404) { return $null }
+            if (($code -eq 429 -or $code -ge 500) -and $essai -lt 4) { Start-Sleep -Seconds (2 + 2 * $essai); continue }
+            throw "Discord a refuse l'envoi (code $code)."
+        }
+    }
+}
+
+# Identifiants des messages deja publies, pour les modifier au lieu d'en reposter
+$anciens = @{}
+if (Test-Path $fichierMessages) {
+    (Get-Content $fichierMessages -Raw | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $anciens[$_.Name] = $_.Value }
+}
+$date = "Mis $([char]0xE0) jour le $((Get-Date).ToString('dd/MM/yyyy HH:mm', [Globalization.CultureInfo]::InvariantCulture))"
+# Discord ajoute toujours un nouveau message en bas. S'il en faut un de plus,
+# on republie tout pour garder les metiers dans l'ordre.
+if ($anciens.Count -and @($messages | Where-Object { -not $anciens[$_.Cle] }).Count) {
+    Write-Host 'La mise en page a change : les messages sont republies dans l''ordre.'
+    foreach ($cle in @($anciens.Keys)) {
+        [void](Send-Discord 'DELETE' "$webhook/messages/$($anciens[$cle])" $null)
+        $anciens.Remove($cle)
+        Save-Table $anciens $fichierMessages
+        Start-Sleep -Milliseconds 500
+    }
+}
+$crees = 0; $modifies = 0
+foreach ($m in $messages) {
+    $contenu = @{ allowed_mentions = @{ parse = @() } }   # un pseudo ne peut jamais notifier quelqu'un
+    if ($Encadre) {
+        $contenu.content = ''
+        $contenu.embeds = @(@{ title = $m.Titre; description = $m.Texte; color = $m.Couleur; footer = @{ text = $date } })
+    }
+    else {
+        # "##" = grand titre, "###" = titre moyen, "-#" = petite ligne grise
+        $contenu.content = "## $($m.Titre)`n$($m.Texte)`n-# $date"
+        $contenu.embeds = @()
+    }
+    $ok = $null
+    if ($anciens[$m.Cle]) { $ok = Send-Discord 'PATCH' "$webhook/messages/$($anciens[$m.Cle])" $contenu }
+    if ($ok) { $modifies++ }
+    else {
+        $ok = Send-Discord 'POST' "${webhook}?wait=true" $contenu
+        if (-not $ok) {
+            Write-Host 'Ce webhook n''existe plus. Relance avec -Oublier pour en donner un autre.' -ForegroundColor Red
+            exit 1
+        }
+        $anciens[$m.Cle] = [string]$ok.id
+        $crees++
+    }
+    # Enregistre apres chaque envoi : une coupure ne creera pas de doublons
+    Save-Table $anciens $fichierMessages
+    Start-Sleep -Milliseconds 500
+}
+# Supprime nos messages devenus inutiles (metier vide, liste raccourcie)
+foreach ($cle in @($anciens.Keys | Where-Object { $_ -notin $messages.Cle })) {
+    [void](Send-Discord 'DELETE' "$webhook/messages/$($anciens[$cle])" $null)
+    $anciens.Remove($cle)
+}
+Save-Table $anciens $fichierMessages
+Write-Host "Discord : $crees message(s) cree(s), $modifies modifie(s)." -ForegroundColor Green
