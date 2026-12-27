@@ -122,11 +122,21 @@ header svg{position:absolute;right:0;bottom:-1px;height:min(100%,310px);aspect-r
 
 <style>
 footer{background:var(--earth);color:#fff;margin-top:48px}
-footer .in{padding-block:36px 44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 48px}
-footer h2{font-size:21px}footer p{margin:8px 0 0;max-width:62ch}
+footer .in{padding-block:40px 44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 64px}
+footer h2{font-size:21px}footer :focus-visible{outline-color:#25cdbd}
+#stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin:0}
+#stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end}#stats dt{color:#f0cfc6;font-size:15px;line-height:1.35}
+#stats dd{margin:0;font:400 clamp(32px,4.4vw,46px)/1.1 "Alfa Slab One",Rockwell,Georgia,serif;color:#ffd2a1}
+#podium{list-style:none;margin:14px 0 0;padding:0}#podium li+li{margin-top:8px}
+#podium button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;width:100%;text-align:left;background:none;padding:2px 0;color:#fff}
+#podium button:hover span{text-decoration:underline}#podium i{grid-column:1/-1;height:8px;border-radius:4px;background:#c5331e}
+#maj{grid-column:1/-1;color:#f0cfc6;margin:0;padding-top:20px;border-top:1px solid #6b2a2a}
+@media(max-width:760px){footer .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <footer><div class="in">
-<section><h2>D'où viennent les données</h2><p id="source"></p></section>
+<dl id="stats"></dl>
+<section><h2>Les plus gros carnets de recettes</h2><ol id="podium"></ol></section>
+<p id="maj"></p>
 </div></footer>
 
 <!-- Le script recettes_guilde.ps1 -Site remplace uniquement le bloc ci-dessous. -->
@@ -344,7 +354,28 @@ addEventListener('hashchange', route);
 
 $('guilde').textContent = D.guilde;
 $('idees').insertAdjacentHTML('beforeend', ['Etoffe lunaire', 'Flacon', 'Croisé', 'Sac en étoffe', 'Transmutation'].filter(t => crafts.some(c => c.n.includes(net(t)))).map(t => `<button type="button" data-q="${ech(t)}">${ech(t)}</button>`).join(''));
-$('source').textContent = `${nb(crafts.length)} crafts connus par ${nb(D.persos.length)} persos, lus sur les profils publics de Blizzard le ${D.maj}.`;
+// --- Pied de page : chiffres, podium et date ---
+const seuls = crafts.filter(c => c.p.length === 1);
+const epiques = crafts.filter(c => fiches[c.id]?.q === 'EPIC').length;
+$('stats').innerHTML = [[crafts.length, 'crafts connus'], [D.persos.length, 'artisans'], [epiques, 'objets épiques'], [seuls.length, 'crafts qui ne tiennent qu\'à une seule personne']]
+  .filter(x => x[0]).map(([n, t]) => `<div><dt>${ech(t)}</dt><dd>${nb(n)}</dd></div>`).join('');
+
+const parPerso = liste => {
+  const n = new Array(D.persos.length).fill(0);
+  for (const c of liste) for (const p of c.p) n[p]++;
+  return n.map((v, i) => [v, i]).sort((x, y) => y[0] - x[0]);
+};
+const tops = parPerso(crafts).slice(0, 5);
+$('podium').innerHTML = tops.map(([n, i]) => `<li><button type="button" data-perso="${i}"><span>${ech(D.persos[i][0])}</span><b>${nb(n)}</b><i style="width:${(100 * n / tops[0][0]).toFixed(1)}%"></i></button></li>`).join('');
+
+const m = /^(\d+)\/(\d+)\/(\d+) (\d+):(\d+)$/.exec(D.maj);
+if (m) {
+  const jour = new Date(+m[3], m[2] - 1, +m[1]), auj = new Date(); auj.setHours(0, 0, 0, 0);
+  const ecoule = Math.round((auj - jour) / 864e5);
+  const quand = ecoule <= 0 ? 'aujourd\'hui' : ecoule === 1 ? 'hier' : `il y a ${ecoule} jours`;
+  $('maj').textContent = `Dernière mise à jour : ${jour.toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'})} à ${+m[4]}\u00a0h\u00a0${m[5]} (${quand}).`;
+}
+
 const debut = d => { if (d?.etat) { etat = {...vide, ...d.etat}; $('q').value = etat.q; } route(); dessine(); };
 const chaud = window.claude?.hot;
 chaud?.snapshot?.(() => ({etat}));
