@@ -412,6 +412,24 @@ function Get-Icone($idMetier, $idRecette) {
     return $nom
 }
 
+# Numero de l'objet fabrique, pour les liens Wowhead. Ne change jamais : garde pour de bon.
+# 0 = la recette ne fabrique pas d'objet (enchantements).
+$fichierObjets = Join-Path $dossier 'objets.json'
+$objets = @{}
+if (Test-Path $fichierObjets) {
+    ([IO.File]::ReadAllText($fichierObjets, $utf8) | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $objets[$_.Name] = $_.Value }
+}
+function Save-Objets { Save-Table $objets $fichierObjets }
+function Get-IdObjet($idMetier, $idRecette) {
+    if ($null -ne $objets[$idRecette]) { return [int]$objets[$idRecette] }
+    $espace = "static-forever-$Region"
+    if ("$($metiersVus[$idMetier].key.href)" -match 'namespace=([^&]+)') { $espace = $Matches[1] }
+    try { $recette = Get-Api "/data/wow/recipe/$idRecette" $espace } catch { return 0 }
+    if (-not $recette) { return 0 }
+    $objets[$idRecette] = [int]$recette.crafted_item.id
+    return $objets[$idRecette]
+}
+
 function Test-LieRamasse($idMetier, $idRecette) {
     # $true = lie quand ramasse, $false = echangeable, $null = Blizzard ne le dit pas
     $etat = (Get-Fiche $idMetier $idRecette).Substring(0, 1)
@@ -528,6 +546,7 @@ if ($Site) {
     $jsonIcones = New-Object Collections.Generic.List[string]
     $images = @{}
     $sansIcone = 0
+    $jsonObjets = New-Object Collections.Generic.List[string]
     New-Item -ItemType Directory -Force $dossierIcones | Out-Null
     $jsonCrafts = foreach ($idRecette in @($parRecette.Keys | Sort-Object { [int]$_ })) {
         $n++
@@ -537,7 +556,11 @@ if ($Site) {
         $fiche = Get-Fiche $l.IdMetier $idRecette
         $icone = Get-Icone $l.IdMetier $idRecette
         if ($icone) { $jsonIcones.Add("`"${idRecette}`":`"$icone`""); $images[$icone] = $true } else { $sansIcone++ }
-        if ($n % 100 -eq 0) { Save-Fiches; Save-Icones }
+        if ($n % 100 -eq 0) { Save-Fiches; Save-Icones; Save-Objets }
+        if ($l.'Nom anglais' -notlike 'Enchant *') {
+            $idObjet = Get-IdObjet $l.IdMetier $idRecette
+            if ($idObjet) { $jsonObjets.Add("`"${idRecette}`":$idObjet") }
+        }
         if ($fiche.Length -gt 1) { $jsonFiches.Add("`"${idRecette}`":" + $fiche.Substring(1)) }
         $lieJson = $fiche.Substring(0, 1)
         if ($l.'Nom anglais' -like 'Enchant *') { $lieJson = '0' }   # un enchantement ne cree pas d'objet
@@ -548,6 +571,7 @@ if ($Site) {
     Write-Progress -Activity 'Mini-site : lecture des objets et des icones (long la premiere fois)' -Completed
     Save-Fiches
     Save-Icones
+    Save-Objets
     # Les images sont ecrites en texte (base64) dans la page : elle reste un seul fichier
     $jsonImages = foreach ($nom in ($images.Keys | Sort-Object)) {
         "`"$nom`":`"$([Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $dossierIcones "$nom.jpg"))))`""
@@ -571,7 +595,7 @@ if ($Site) {
         "`"$([Convert]::ToBase64String([IO.File]::ReadAllBytes($son.FullName)))`""
     }
     $quand = (Get-Date).ToString('dd/MM/yyyy HH:mm', [Globalization.CultureInfo]::InvariantCulture)
-    $json = "{`"maj`":`"$quand`",`"guilde`":$(Get-Json $Guilde),`"prives`":$($inaccessibles.Count),`n`"metiers`":[$(@($jsonMetiers) -join ',')],`n`"campement`":[$($campement -join ',')],`n`"sons`":[$(@($jsonSons) -join ',')],`n`"persos`":[`n$(@($jsonPersos) -join ",`n")],`n`"crafts`":[`n$(@($jsonCrafts) -join ",`n")],`n`"fiches`":{`n$($jsonFiches -join ",`n")},`n`"icones`":{$($jsonIcones -join ',')},`n`"images`":{`n$(@($jsonImages) -join ",`n")}}"
+    $json = "{`"maj`":`"$quand`",`"guilde`":$(Get-Json $Guilde),`"prives`":$($inaccessibles.Count),`n`"metiers`":[$(@($jsonMetiers) -join ',')],`n`"campement`":[$($campement -join ',')],`n`"sons`":[$(@($jsonSons) -join ',')],`n`"persos`":[`n$(@($jsonPersos) -join ",`n")],`n`"crafts`":[`n$(@($jsonCrafts) -join ",`n")],`n`"fiches`":{`n$($jsonFiches -join ",`n")},`n`"objets`":{$($jsonObjets -join ',')},`n`"icones`":{$($jsonIcones -join ',')},`n`"images`":{`n$(@($jsonImages) -join ",`n")}}"
 
     $html = [IO.File]::ReadAllText($fichierSite, $utf8)
     $balise = '<script type="application/json" id="donnees">'
@@ -582,7 +606,7 @@ if ($Site) {
         exit 1
     }
     [IO.File]::WriteAllText($fichierSite, $html.Substring(0, $debut + $balise.Length) + $json + $html.Substring($fin), $utf8)
-    Write-Host "Mini-site mis a jour : $(@($jsonCrafts).Count) crafts, $($jsonFiches.Count) infobulles, $($jsonIcones.Count) icones" -ForegroundColor Green
+    Write-Host "Mini-site mis a jour : $(@($jsonCrafts).Count) crafts, $($jsonFiches.Count) infobulles, $($jsonIcones.Count) icones, $($jsonObjets.Count) liens d'objets" -ForegroundColor Green
     Write-Host "  -> $fichierSite"
     if ($sansIcone) { Write-Host "$sansIcone crafts sans icone chez Blizzard." -ForegroundColor Yellow }
 }
