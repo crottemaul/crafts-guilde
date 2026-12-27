@@ -137,7 +137,11 @@ footer h2{font-size:21px}footer :focus-visible{outline-color:#25cdbd}
 #podium button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;width:100%;text-align:left;background:none;padding:2px 0;color:#fff}
 #podium button:hover span{text-decoration:underline}#podium i{grid-column:1/-1;height:8px;border-radius:4px;background:#c5331e}
 #maj{grid-column:1/-1;color:#f0cfc6;margin:0;padding-top:20px;border-top:1px solid #6b2a2a}
-#crotte{position:relative;top:-4px;background:none;padding:4px;margin:-6px 0;display:inline-grid;place-items:center;vertical-align:middle}#crotte.hop>svg{animation:hop .35s ease-out}.coeur{position:absolute;left:50%;top:-8px;margin-left:-10px;line-height:0;pointer-events:none;animation:envol 1.1s ease-out forwards}
+#crotte{position:relative;top:-4px;background:none;padding:4px;margin:-6px 0;display:inline-grid;place-items:center;vertical-align:middle}#crotte.hop>svg{animation:hop .35s ease-out}#maj{position:relative}
+#dit{position:absolute;z-index:3;width:max-content;max-width:100%;padding:8px 13px;border-radius:9px;background:#0b0b0bf2;border:1px solid #5c5c5c;color:#40ff40;font-size:15px;line-height:1.35;text-shadow:1px 1px #000;pointer-events:none;transform-origin:var(--pointe) 100%;animation:pop .28s cubic-bezier(.3,1.7,.5,1)}
+#dit[hidden]{display:none}#dit::after{content:"";position:absolute;top:100%;left:var(--pointe);margin-left:-7px;border:7px solid transparent;border-top-color:#5c5c5c;border-bottom:0}
+@keyframes pop{0%{transform:scale(0)}}
+.coeur{position:absolute;left:50%;top:-8px;margin-left:-10px;line-height:0;pointer-events:none;animation:envol 1.1s ease-out forwards}
 @keyframes envol{0%{transform:translateY(14px) scale(.2);opacity:0}25%{opacity:1;transform:translateY(0) scale(1.1)}100%{transform:translate(var(--x),-44px) scale(.9);opacity:0}}
 @keyframes hop{40%{transform:translateY(-9px) rotate(-10deg)}75%{transform:scale(1.18,.82)}}
 @media(max-width:760px){footer .in{grid-template-columns:minmax(0,1fr)}}
@@ -145,7 +149,7 @@ footer h2{font-size:21px}footer :focus-visible{outline-color:#25cdbd}
 <footer><div class="in">
 <dl id="stats"></dl>
 <section><h2>Les plus gros carnets de recettes</h2><ol id="podium"></ol></section>
-<p id="maj"><span id="quand"></span> <button type="button" id="crotte" aria-label="Cliquer dans la crotte"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M21 3c5 3 6 7 3 10 5 0 8 4 6 8 5 1 7 5 6 9-1 5-6 7-16 7S5 35 4 30c-1-4 1-8 6-9-2-4 0-7 4-8 5-1 8-4 7-10z" fill="#b9753f"/><path d="M11 21c5 3 13 3 19 0M15 13c3 1.5 6 1.5 9 0" fill="none" stroke="#7d4a22" stroke-width="2" stroke-linecap="round"/><path d="M9 28c0-2 1-3 3-3.5" fill="none" stroke="#e6b184" stroke-width="2.2" stroke-linecap="round"/></svg></button></p>
+<p id="maj"><span id="quand"></span> <button type="button" id="crotte" aria-label="Cliquer dans la crotte"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M21 3c5 3 6 7 3 10 5 0 8 4 6 8 5 1 7 5 6 9-1 5-6 7-16 7S5 35 4 30c-1-4 1-8 6-9-2-4 0-7 4-8 5-1 8-4 7-10z" fill="#b9753f"/><path d="M11 21c5 3 13 3 19 0M15 13c3 1.5 6 1.5 9 0" fill="none" stroke="#7d4a22" stroke-width="2" stroke-linecap="round"/><path d="M9 28c0-2 1-3 3-3.5" fill="none" stroke="#e6b184" stroke-width="2.2" stroke-linecap="round"/></svg></button><span id="dit" role="status" hidden></span></p>
 </div></footer>
 
 <!-- Le script recettes_guilde.ps1 -Site remplace uniquement le bloc ci-dessous. -->
@@ -417,8 +421,29 @@ function joueProut() {
   a.play().catch(() => {});   // pas de son possible : la crotte saute quand même
 }
 // Et un petit cœur s'envole à chaque clic
+// Si on la spamme, elle répond comme dans le canal de guilde : 6 clics en 2,5 secondes
+const REPONSES = ["Moi aussi je t'aime !", 'Doucement, je suis fragile !', 'Ça chatouille !', 'Quelqu\'un a du papier ?', 'inv svp, je suis propre'];
+let clics = [], nReponse = 0, finBulle = 0;
+function spam() {
+  const t = Date.now();
+  clics = [...clics.filter(x => t - x < 2500), t];
+  if (clics.length < 6) return;
+  clics = [];
+  const b = $('dit'), c = $('crotte'), ligne = $('maj');
+  b.textContent = '[Crotte Maul]: ' + REPONSES[nReponse++ % REPONSES.length];
+  b.hidden = false;
+  // Centrée au-dessus de la crotte, sans sortir de l'écran ; la pointe suit la crotte
+  const milieu = c.offsetLeft + c.offsetWidth / 2;
+  const x = Math.max(0, Math.min(milieu - b.offsetWidth / 2, ligne.offsetWidth - b.offsetWidth));
+  b.style.left = x + 'px';
+  b.style.bottom = ligne.offsetHeight - c.offsetTop + 10 + 'px';
+  b.style.setProperty('--pointe', milieu - x + 'px');
+  b.style.animation = 'none'; void b.offsetWidth; b.style.animation = '';
+  clearTimeout(finBulle); finBulle = setTimeout(() => { b.hidden = true; }, 4000);
+}
 $('crotte').addEventListener('click', () => {
   joueProut();
+  spam();
   const b = $('crotte'), c = document.createElement('span');
   c.className = 'coeur';
   c.style.setProperty('--x', Math.round(Math.random() * 28 - 14) + 'px');
