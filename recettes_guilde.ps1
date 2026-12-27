@@ -44,14 +44,14 @@ function Get-Token($id, $secret) {
     return ($web.UploadString($urlToken, 'grant_type=client_credentials') | ConvertFrom-Json).access_token
 }
 
-function Get-Api($chemin, $espace = "profile-forever-$Region") {
+function Get-Api($chemin, $espace = "profile-forever-$Region", $locale = $Langue) {
     # Appelle l'API. Renvoie les donnees, ou $null si la page n'existe pas (404)
     for ($essai = 0; ; $essai++) {
         try {
             $web = New-Object Net.WebClient
             $web.Encoding = [Text.Encoding]::UTF8   # sinon les accents sont abimes
             $web.Headers['Authorization'] = "Bearer $token"
-            $url = "$urlApi${chemin}?namespace=$espace&locale=$Langue"
+            $url = "$urlApi${chemin}?namespace=$espace&locale=$locale"
             return $web.DownloadString($url) | ConvertFrom-Json
         }
         catch {
@@ -176,6 +176,8 @@ Write-Progress -Activity 'Lecture des metiers' -Completed
 # est traduit : on y cherche le nom de chaque recette grace a son ID.
 $nomsRecettes = @{}
 $nomsMetiers = @{}
+$catalogues = @{}   # toutes les recettes qui existent, metier par metier : ID -> nom, nom anglais
+$rangs = 'Skinning', 'Herbalism', 'Mining', 'Fishing', 'Disenchant'   # des competences, pas des crafts
 $soucis = @()
 foreach ($idMetier in @($metiersVus.Keys)) {
     # L'adresse fournie par Blizzard contient le bon "namespace" du catalogue
@@ -184,14 +186,27 @@ foreach ($idMetier in @($metiersVus.Keys)) {
     try {
         $fiche = Get-Api "/data/wow/profession/$idMetier" $espace
         if ($fiche.name) { $nomsMetiers[$idMetier] = $fiche.name }
+        $toutes = @{}
         foreach ($palier in $fiche.skill_tiers) {
-            $catalogue = Get-Api "/data/wow/profession/$idMetier/skill-tier/$($palier.id)" $espace
-            foreach ($categorie in $catalogue.categories) {
+            $chemin = "/data/wow/profession/$idMetier/skill-tier/$($palier.id)"
+            $anglais = @{}
+            foreach ($categorie in (Get-Api $chemin $espace 'en_US').categories) {
+                foreach ($recette in $categorie.recipes) { $anglais[[string]$recette.id] = $recette.name }
+            }
+            foreach ($categorie in (Get-Api $chemin $espace).categories) {
                 foreach ($recette in $categorie.recipes) {
-                    if ($recette.name) { $nomsRecettes[[string]$recette.id] = $recette.name }
+                    $cle = [string]$recette.id
+                    if ($recette.name) { $nomsRecettes[$cle] = $recette.name }
+                    $nomAnglais = $anglais[$cle]
+                    $nom = if ($recette.name) { $recette.name } else { $nomAnglais }
+                    # Ecarte les recettes sans nom, les rangs de metier et les restes de developpement
+                    if (-not $nom -or $rangs -contains $nom -or $rangs -contains $nomAnglais -or $nom -eq $fiche.name) { continue }
+                    if ($nomAnglais -cmatch 'TEST|DEPRECATED|UNUSED|\bDND\b|\bOLD\b|\[PH\]|^zz') { continue }
+                    $toutes[$cle] = @($nom, $(if ($nomAnglais) { $nomAnglais } else { $nom }))
                 }
             }
         }
+        if ($toutes.Count) { $catalogues[$idMetier] = $toutes }
     }
     catch { $soucis += "$($metiersVus[$idMetier].name) (code $(Get-CodeHttp $_))" }
 }
@@ -343,6 +358,33 @@ if (Test-Path $fichierIcones) {
 }
 function Save-Icones { Save-Table $icones $fichierIcones }
 
+# Premier lancement : si donnees_depart.json est a cote du script, on y reprend les
+# fiches et les icones deja telechargees au lieu de tout redemander a Blizzard.
+$fichierDepart = Join-Path $PSScriptRoot 'donnees_depart.json'
+if (-not (Test-Path $fichierFiches) -and (Test-Path $fichierDepart)) {
+    New-Item -ItemType Directory -Force $dossierIcones | Out-Null
+    $partie = ''
+    $lies = @{}
+    foreach ($ligne in [IO.File]::ReadLines($fichierDepart, $utf8)) {
+        if ($ligne -match '^"(crafts|fiches|icones|images)":') { $partie = $Matches[1] }
+        if ($partie -eq 'crafts' -and $ligne -match '^\[(\d+),.*,([01]|null),\[[\d,]*\]\]') {
+            $lies[$Matches[1]] = if ($Matches[2] -eq 'null') { '?' } else { $Matches[2] }
+        }
+        elseif ($partie -eq 'fiches' -and $ligne -match '^"(\d+)":(\{.*\]\})[,}]*$') {
+            if ($lies[$Matches[1]]) { $fiches[$Matches[1]] = $lies[$Matches[1]] + $Matches[2] }
+        }
+        elseif ($partie -eq 'icones') {
+            foreach ($m in [regex]::Matches($ligne, '"(\d+)":"([\w-]+)"')) { $icones[$m.Groups[1].Value] = $m.Groups[2].Value }
+        }
+        elseif ($partie -eq 'images' -and $ligne -match '^"([\w-]+)":"([\w+/=]+)"') {
+            [IO.File]::WriteAllBytes((Join-Path $dossierIcones "$($Matches[1]).jpg"), [Convert]::FromBase64String($Matches[2]))
+        }
+    }
+    Save-Fiches
+    Save-Icones
+    Write-Host "Donnees de depart reprises : $($fiches.Count - 1) fiches, $($icones.Count) icones."
+}
+
 function Get-AdresseIcone($chemin, $espace) {
     $media = Get-Api $chemin $espace
     return [string](@($media.assets | Where-Object { $_.key -eq 'icon' })[0].value)
@@ -469,8 +511,6 @@ if ($Site) {
         Write-Host "Fichier introuvable : $fichierSite" -ForegroundColor Red
         exit 1
     }
-    $rangs = 'Skinning', 'Herbalism', 'Mining', 'Fishing', 'Disenchant'   # des competences, pas des crafts
-
     $utiles = @{}
     foreach ($c in $selection) { $utiles[$c.Id] = $true }
     $idMetiers = @($lignes | Group-Object IdMetier | Sort-Object { $_.Group[0].Metier } | ForEach-Object { $_.Name })
@@ -519,8 +559,30 @@ if ($Site) {
     }
 
     $jsonMetiers = foreach ($idMetier in $idMetiers) { Get-Json (@($lignes | Where-Object { $_.IdMetier -eq $idMetier })[0].Metier) }
+    # Nombre total de recettes par metier. Une recette connue compte meme si le
+    # catalogue l'oublie. 0 = catalogue illisible, le site n'affiche alors rien.
+    $totaux = foreach ($idMetier in $idMetiers) {
+        if (-not $catalogues[$idMetier]) { 0; continue }
+        foreach ($l in $lignes) {
+            if ($l.IdMetier -eq $idMetier) {
+                $cle = [string]$l.'ID recette'
+                if ($rangs -contains $l.'Nom anglais') { $catalogues[$idMetier].Remove($cle) } else { $catalogues[$idMetier][$cle] = @($l.Recette, $l.'Nom anglais') }
+            }
+        }
+        $catalogues[$idMetier].Count
+    }
+    # Les recettes du catalogue que personne ne connait dans la guilde
+    $jsonManquants = foreach ($idMetier in $idMetiers) {
+        if (-not $catalogues[$idMetier]) { continue }
+        foreach ($cle in ($catalogues[$idMetier].Keys | Sort-Object { [int]$_ })) {
+            if ($parRecette.ContainsKey($cle)) { continue }
+            $noms = $catalogues[$idMetier][$cle]
+            $place = (Get-Emplacement @{ IdMetier = $idMetier; Recette = $noms[0]; 'Nom anglais' = $noms[1] }).Section
+            "[$cle,$($numMetier[$idMetier]),$(Get-Json $noms[0]),$(Get-Json $noms[1]),$(Get-Json $place)]"
+        }
+    }
     $quand = (Get-Date).ToString('dd/MM/yyyy HH:mm', [Globalization.CultureInfo]::InvariantCulture)
-    $json = "{`"maj`":`"$quand`",`"guilde`":$(Get-Json $Guilde),`"prives`":$($inaccessibles.Count),`n`"metiers`":[$(@($jsonMetiers) -join ',')],`n`"persos`":[`n$(@($jsonPersos) -join ",`n")],`n`"crafts`":[`n$(@($jsonCrafts) -join ",`n")],`n`"fiches`":{`n$($jsonFiches -join ",`n")},`n`"icones`":{$($jsonIcones -join ',')},`n`"images`":{`n$(@($jsonImages) -join ",`n")}}"
+    $json = "{`"maj`":`"$quand`",`"guilde`":$(Get-Json $Guilde),`"prives`":$($inaccessibles.Count),`n`"metiers`":[$(@($jsonMetiers) -join ',')],`n`"totaux`":[$(@($totaux) -join ',')],`n`"persos`":[`n$(@($jsonPersos) -join ",`n")],`n`"crafts`":[`n$(@($jsonCrafts) -join ",`n")],`n`"manquants`":[`n$(@($jsonManquants) -join ",`n")],`n`"fiches`":{`n$($jsonFiches -join ",`n")},`n`"icones`":{$($jsonIcones -join ',')},`n`"images`":{`n$(@($jsonImages) -join ",`n")}}"
 
     $html = [IO.File]::ReadAllText($fichierSite, $utf8)
     $balise = '<script type="application/json" id="donnees">'
@@ -531,7 +593,7 @@ if ($Site) {
         exit 1
     }
     [IO.File]::WriteAllText($fichierSite, $html.Substring(0, $debut + $balise.Length) + $json + $html.Substring($fin), $utf8)
-    Write-Host "Mini-site mis a jour : $(@($jsonCrafts).Count) crafts, $($jsonFiches.Count) infobulles, $($jsonIcones.Count) icones" -ForegroundColor Green
+    Write-Host "Mini-site mis a jour : $(@($jsonCrafts).Count) crafts, $($jsonFiches.Count) infobulles, $($jsonIcones.Count) icones, $(@($jsonManquants).Count) recettes manquantes" -ForegroundColor Green
     Write-Host "  -> $fichierSite"
     if ($sansIcone) { Write-Host "$sansIcone crafts sans icone chez Blizzard." -ForegroundColor Yellow }
 }

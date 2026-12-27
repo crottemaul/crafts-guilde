@@ -86,6 +86,9 @@ header svg{position:absolute;right:0;bottom:-1px;height:min(100%,310px);aspect-r
 #liste li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px 28px;padding:14px 0;border-bottom:1px solid var(--line)}
 .nom{font-weight:700;font-size:18px;line-height:1.3;overflow-wrap:break-word}.nom mark{background:var(--tealbg);color:inherit;border-radius:3px}
 .sous{color:var(--soft);font-size:14px}
+.manque{list-style:none;margin:0;padding:0}#liste.manque,.manque{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 28px}
+#liste.manque li,.manque li{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.manque .nom{font-size:17px}
+#absents{margin-top:28px;padding:18px 20px 8px;border-radius:12px;background:var(--chip)}#absents[hidden]{display:none}#absents h2{font-size:21px;margin-bottom:6px}#absents button{margin:12px 0 10px;background:var(--bg)}#absents li:last-child{border:0}
 .tag{display:inline-block;font-size:13px;font-weight:600;border-radius:6px;padding:1px 8px;margin:5px 6px 0 0;background:var(--chip)}
 .tag.lie{background:var(--sky);color:#fff}
 .gens{display:flex;flex-wrap:wrap;gap:6px;align-content:start}
@@ -115,6 +118,7 @@ header svg{position:absolute;right:0;bottom:-1px;height:min(100%,310px);aspect-r
 <p id="compte" role="status"></p>
 <div id="ailleurs" hidden></div>
 <ul id="liste"></ul>
+<div id="absents" hidden></div>
 <div id="rien" hidden></div>
 <button id="suite" type="button" hidden></button>
 <div id="bulle" role="tooltip" hidden></div>
@@ -124,19 +128,24 @@ header svg{position:absolute;right:0;bottom:-1px;height:min(100%,310px);aspect-r
 footer{background:var(--earth);color:#fff;margin-top:48px}
 footer .in{padding-block:40px 44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 64px}
 footer h2{font-size:21px}footer :focus-visible{outline-color:#25cdbd}
-#stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin:0}
+#stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:20px;margin:0 0 30px}
 #stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end}#stats dt{color:#f0cfc6;font-size:15px;line-height:1.35}
 #stats dd{margin:0;font:400 clamp(32px,4.4vw,46px)/1.1 "Alfa Slab One",Rockwell,Georgia,serif;color:#ffd2a1}
-#podium{list-style:none;margin:14px 0 0;padding:0}#podium li+li{margin-top:8px}
-#podium button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;width:100%;text-align:left;background:none;padding:2px 0;color:#fff}
-#podium button:hover span{text-decoration:underline}#podium i{grid-column:1/-1;height:8px;border-radius:4px;background:#c5331e}
+#podium,#avance{list-style:none;margin:14px 0 0;padding:0}#podium li+li,#avance li+li{margin-top:8px}
+#podium button,#avance button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;width:100%;text-align:left;background:none;padding:2px 0;color:#fff}
+#podium button:hover span,#avance button:hover span{text-decoration:underline}#podium i,#avance i{grid-column:1/-1;height:8px;border-radius:4px;background:#c5331e}
+#avance u{grid-column:1/-1;text-decoration:none;border-radius:4px;background:#6b2a2a;display:grid}#avance i{background:#ffd2a1}#avance small{color:#f0cfc6;font-size:14px;margin-left:8px}#progres[hidden]{display:none}
 #maj{grid-column:1/-1;color:#f0cfc6;margin:0;padding-top:20px;border-top:1px solid #6b2a2a}
+#signature{grid-column:1/-1;margin:-22px 0 0;display:flex;align-items:center;gap:10px}#crotte{flex:none;background:none;padding:4px;margin:-4px;display:grid;place-items:center}#crotte.hop svg{animation:hop .35s ease-out}#crotte.non svg{animation:non .3s}#chance{color:#1eff00}#recharge{color:#f0cfc6}
+@keyframes non{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes hop{40%{transform:translateY(-9px) rotate(-10deg)}75%{transform:scale(1.18,.82)}}
 @media(max-width:760px){footer .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <footer><div class="in">
-<dl id="stats"></dl>
-<section><h2>Les plus gros carnets de recettes</h2><ol id="podium"></ol></section>
+<section><dl id="stats"></dl><h2>Les plus gros carnets de recettes</h2><ol id="podium"></ol></section>
+<section id="progres" hidden><h2>Recettes connues par métier</h2><ul id="avance"></ul></section>
 <p id="maj"></p>
+<p id="signature"><button type="button" id="crotte" aria-label="Cliquer dedans"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M21 3c5 3 6 7 3 10 5 0 8 4 6 8 5 1 7 5 6 9-1 5-6 7-16 7S5 35 4 30c-1-4 1-8 6-9-2-4 0-7 4-8 5-1 8-4 7-10z" fill="#b9753f"/><path d="M11 21c5 3 13 3 19 0M15 13c3 1.5 6 1.5 9 0" fill="none" stroke="#7d4a22" stroke-width="2" stroke-linecap="round"/><path d="M9 28c0-2 1-3 3-3.5" fill="none" stroke="#e6b184" stroke-width="2.2" stroke-linecap="round"/></svg></button><span>Site déposé avec amour par Crotte Maul. Cliquer dedans porte bonheur. <span role="status"><b id="chance"></b> <span id="recharge"></span></span></span></p>
 </div></footer>
 
 <!-- Le script recettes_guilde.ps1 -Site remplace uniquement le bloc ci-dessous. -->
@@ -156,6 +165,11 @@ const crafts = D.crafts.map(([id, m, nom, en, place, utile, lie, p]) => {
   const metier = D.metiers[m], n = net(nom), e = net(en);
   return {id, m, metier, nom, en, place, utile, lie, p, n, e, autre: net(metier + ' ' + place + (/^(Transmute|Smelt)/.test(en) ? ' barre lingot' : '')), gens: net(p.map(i => D.persos[i][0]).join(' | '))};
 });
+// Les recettes du jeu que personne ne connaît, sous la même forme que les crafts
+const manquants = (D.manquants || []).map(([id, m, nom, en, place]) => {
+  const metier = D.metiers[m];
+  return {id, m, metier, nom, en, place, utile: 0, lie: 0, p: [], n: net(nom), e: net(en), autre: net(metier + ' ' + place), gens: '', objet: ''};
+});
 const fiches = D.fiches || {};
 for (const c of crafts) {
   if (fiches[c.id] && !fiches[c.id].n) fiches[c.id].n = c.nom;
@@ -171,7 +185,7 @@ function icone(id) {
   return `<span class="ico ${qualite(fiches[id])}" aria-hidden="true"${ok ? ` style="background-image:url(data:image/jpeg;base64,${img})"` : ''}>${ok ? '' : '?'}</span>`;
 }
 const PAGE = 50, MAXGENS = 8;
-const vide = {q: '', m: -1, place: '', perso: -1, utile: false, seul: false, libre: false};
+const vide = {q: '', m: -1, place: '', perso: -1, manque: false, utile: false, libre: false};
 let etat = {...vide}, montre = PAGE;
 const etatActuel = () => etat;
 const ouverts = new Set();
@@ -192,12 +206,11 @@ function note(c, mots, phrase) {
 function filtre(sauf, etat = etatActuel()) {
   const phrase = net(etat.q).trim().replace(/\s+/g, ' '), mots = phrase ? phrase.split(' ') : [];
   const out = [];
-  for (const c of crafts) {
+  for (const c of etat.manque ? manquants : crafts) {
     if (sauf !== 'm' && etat.m >= 0 && c.m !== etat.m) continue;
     if (sauf !== 'm' && sauf !== 'place' && etat.place && c.place !== etat.place) continue;
     if (etat.perso >= 0 && !c.p.includes(etat.perso)) continue;
     if (etat.utile && !c.utile) continue;
-    if (etat.seul && c.p.length !== 1) continue;
     if (etat.libre && c.lie === 1) continue;
     const v = mots.length ? note(c, mots, phrase) : 1;
     if (v) out.push([v, c]);
@@ -218,7 +231,7 @@ function ecart(a, b) {
 function proches() {
   const mots = net(etat.q).split(/\s+/).filter(m => m.length > 2);
   if (!mots.length) return [];
-  return crafts.map(c => {
+  return [...crafts, ...manquants].map(c => {
     const t = (c.n + ' ' + c.e).split(/[^a-z0-9]+/).filter(x => x.length > 2);
     const d = mots.map(m => Math.min(9, ...t.map(x => ecart(m, x))) / Math.max(4, m.length));
     return [Math.max(...d), c];
@@ -247,6 +260,8 @@ function ligne(c) {
     + `</div></div><div class="gens">${vus.map(i => `<button type="button" data-perso="${i}">${ech(D.persos[i][0])}</button>`).join('')}`
     + (tout ? '' : `<button type="button" class="plus" data-plus="${c.id}">et ${c.p.length - MAXGENS} autres</button>`) + '</div></li>';
 }
+const ligneManque = c => `<li><div class="nom">${surligne(c.nom)}</div><div class="sous">${ech(c.metier)}${c.place ? ', ' + ech(c.place.toLowerCase()) : ''}${c.en !== c.nom ? ' · <span lang="en">' + ech(c.en) + '</span>' : ''}</div></li>`;
+let toutManque = false;
 function dessine() {
   cache();
   const res = filtre();
@@ -257,10 +272,11 @@ function dessine() {
     + D.metiers.map((m, i) => parMetier.has(i) || i === etat.m ? bouton(`data-m="${i}"`, m, etat.m === i, parMetier.get(i) || 0) : '').join('');
   if (etat.m >= 0) for (const c of filtre('place')) if (c.place) parPlace.set(c.place, (parPlace.get(c.place) || 0) + 1);
   const ordre = ['Armes', 'Armes à deux mains', 'Main gauche', 'Boucliers', 'Colliers', 'Capes', 'Plastrons', 'Brassards', 'Gants', 'Bottes', 'Huiles et autres'];
-  const places = [...new Set(crafts.filter(c => c.m === etat.m).map(c => c.place))].filter(Boolean).sort((a, b) => ordre.indexOf(a) - ordre.indexOf(b));
+  const places = [...new Set((etat.manque ? manquants : crafts).filter(c => c.m === etat.m).map(c => c.place))].filter(Boolean).sort((a, b) => ordre.indexOf(a) - ordre.indexOf(b));
   $('emplacements').innerHTML = places.map(p => bouton(`data-place="${ech(p)}"`, p, etat.place === p, parPlace.get(p) || 0)).join('');
-  $('options').innerHTML = bouton('data-o="utile"', 'Crafts utiles à la guilde', etat.utile) + bouton('data-o="seul"', 'Un seul artisan', etat.seul)
-    + (crafts.some(c => c.lie === 1) ? bouton('data-o="libre"', 'Masquer les objets liés', etat.libre) : '');
+  $('options').innerHTML = bouton('data-o="utile"', 'Top crafts', etat.utile)
+    + (crafts.some(c => c.lie === 1) ? bouton('data-o="libre"', 'Masquer les objets liés', etat.libre) : '')
+    + (manquants.length ? bouton('data-o="manque"', 'Recettes manquantes', etat.manque) : '');
 
   $('fiche').hidden = etat.perso < 0;
   if (etat.perso >= 0) {
@@ -268,18 +284,25 @@ function dessine() {
     $('fiche').innerHTML = `<div><h2>${ech(nom)}</h2><p>${Object.entries(niveaux).map(([m, n]) => ech(D.metiers[m]) + ' <b>' + ech(n) + '</b>').join(', ')}</p></div><button type="button" data-perso="-1">Voir toute la guilde</button>`;
   }
   // Prévient quand un filtre actif cache des résultats de la recherche
-  const actifs = [etat.m >= 0 && D.metiers[etat.m], etat.place, etat.perso >= 0 && D.persos[etat.perso][0], etat.utile && 'Crafts utiles', etat.seul && 'Un seul artisan', etat.libre && 'Objets liés masqués'].filter(Boolean);
-  const caches = etat.q.trim() && actifs.length ? filtre('', {...vide, q: etat.q}).length - res.length : 0;
+  const actifs = [etat.m >= 0 && D.metiers[etat.m], etat.place, etat.perso >= 0 && D.persos[etat.perso][0], etat.utile && 'Top crafts', etat.libre && 'Objets liés masqués', etat.manque && 'Recettes manquantes'].filter(Boolean);
+  const caches = etat.q.trim() && actifs.length ? filtre('', {...vide, q: etat.q}).length - (etat.manque ? 0 : res.length) : 0;
   $('ailleurs').hidden = !caches;
   if (caches) $('ailleurs').innerHTML = `<span><b>${nb(caches)} autre${s(caches)} résultat${s(caches)}</b> caché${s(caches)} par le filtre ${ech(actifs.join(' + '))}</span><button type="button" data-zero>Chercher partout</button>`;
-  $('compte').textContent = res.length ? `${nb(res.length)} craft${s(res.length)}` : '';
-  $('liste').innerHTML = res.slice(0, montre).map(ligne).join('');
+  $('compte').textContent = !res.length ? '' : etat.manque ? `${nb(res.length)} recette${s(res.length)} que personne ne connaît dans la guilde` : `${nb(res.length)} craft${s(res.length)}`;
+  $('liste').innerHTML = res.slice(0, montre).map(etat.manque ? ligneManque : ligne).join('');
+  $('liste').className = etat.manque ? 'manque' : '';
+  // Pendant une recherche, signale aussi les recettes qui existent mais que personne ne connaît
+  const absents = etat.q.trim() && !etat.manque && etat.perso < 0 ? filtre('', {...vide, q: etat.q, m: etat.m, place: etat.place, manque: true}) : [];
+  const MAXABS = 6, vusAbs = toutManque ? absents : absents.slice(0, MAXABS);
+  $('absents').hidden = !absents.length;
+  $('absents').innerHTML = absents.length ? `<h2>${absents.length > 1 ? 'Existent dans le jeu, mais personne ne sait les faire' : 'Existe dans le jeu, mais personne ne sait la faire'}</h2><ul class="manque">${vusAbs.map(ligneManque).join('')}</ul>`
+    + (absents.length > vusAbs.length ? `<button type="button" data-absents>Voir les ${absents.length - vusAbs.length} autres</button>` : '') : '';
   $('suite').hidden = res.length <= montre;
-  $('suite').textContent = `Afficher ${Math.min(PAGE, res.length - montre)} crafts de plus`;
+  $('suite').textContent = `Afficher ${Math.min(PAGE, res.length - montre)} ${etat.manque ? 'recettes' : 'crafts'} de plus`;
   $('vide').hidden = !etat.q;
   $('idees').hidden = !!etat.q;
-  $('rien').hidden = !!res.length;
-  if (!res.length) {
+  $('rien').hidden = !!res.length || (absents.length > 0 && !caches);
+  if (!$('rien').hidden) {
     const idees = caches || !etat.q ? [] : proches();
     $('rien').innerHTML = caches ? '<h2>Rien avec ce filtre</h2>'
       : `<h2>Aucun artisan trouvé</h2><p>${etat.q ? 'Personne ne connaît ce craft parmi les profils publics de la guilde.' : 'Aucun craft ne correspond à ces filtres.'}</p>`
@@ -314,7 +337,7 @@ document.addEventListener('focusin', e => { const b = surObjet(e); if (b && b.ma
 addEventListener('scroll', cache, {passive: true});
 
 function change(x, haut) {
-  Object.assign(etat, x); montre = PAGE; dessine();
+  Object.assign(etat, x); montre = PAGE; toutManque = false; dessine();
   if (haut) { const y = document.querySelector('main').offsetTop - $('barre').offsetHeight; if (scrollY > y) scrollTo(0, y); }
 }
 function chercheur(q) { $('q').value = q; change({q}, true); }
@@ -343,7 +366,9 @@ document.addEventListener('click', e => {
   let garde = '';
   if (d.m !== undefined) { change({m: +d.m, place: ''}, true); history.replaceState(null, '', '#' + (+d.m < 0 ? '' : slug(D.metiers[d.m]))); garde = `[data-m="${d.m}"]`; }
   else if (d.place !== undefined) { change({place: etat.place === d.place ? '' : d.place}, true); garde = `[data-place="${CSS.escape(d.place)}"]`; }
-  else if (d.o) { change({[d.o]: !etat[d.o]}, true); garde = `[data-o="${d.o}"]`; }
+  else if (d.o === 'manque') { change({manque: !etat.manque, perso: -1, utile: false, libre: false, place: ''}, true); garde = '[data-o="manque"]'; }
+  else if (d.absents !== undefined) { toutManque = true; dessine(); }
+  else if (d.o) { change({[d.o]: !etat[d.o], manque: false},  true); garde = `[data-o="${d.o}"]`; }
   else if (d.perso !== undefined) { $('q').value = ''; change({...vide, perso: +d.perso}, true); history.replaceState(null, '', '#'); }
   else if (d.plus) { ouverts.add(+d.plus); dessine(); }
   else if (d.q !== undefined) chercheur(d.q);
@@ -355,9 +380,8 @@ addEventListener('hashchange', route);
 $('guilde').textContent = D.guilde;
 $('idees').insertAdjacentHTML('beforeend', ['Etoffe lunaire', 'Flacon', 'Croisé', 'Sac en étoffe', 'Transmutation'].filter(t => crafts.some(c => c.n.includes(net(t)))).map(t => `<button type="button" data-q="${ech(t)}">${ech(t)}</button>`).join(''));
 // --- Pied de page : chiffres, podium et date ---
-const seuls = crafts.filter(c => c.p.length === 1);
 const epiques = crafts.filter(c => fiches[c.id]?.q === 'EPIC').length;
-$('stats').innerHTML = [[crafts.length, 'crafts connus'], [D.persos.length, 'artisans'], [epiques, 'objets épiques'], [seuls.length, 'crafts qui ne tiennent qu\'à une seule personne']]
+$('stats').innerHTML = [[crafts.length, 'crafts connus'], [D.persos.length, 'artisans'], [epiques, 'objets épiques']]
   .filter(x => x[0]).map(([n, t]) => `<div><dt>${ech(t)}</dt><dd>${nb(n)}</dd></div>`).join('');
 
 const parPerso = liste => {
@@ -368,6 +392,13 @@ const parPerso = liste => {
 const tops = parPerso(crafts).slice(0, 5);
 $('podium').innerHTML = tops.map(([n, i]) => `<li><button type="button" data-perso="${i}"><span>${ech(D.persos[i][0])}</span><b>${nb(n)}</b><i style="width:${(100 * n / tops[0][0]).toFixed(1)}%"></i></button></li>`).join('');
 
+// Recettes connues par la guilde sur toutes celles du jeu. Les métiers de récolte,
+// qui n'ont que quelques recettes, sont laissés de côté.
+const avance = D.metiers.map((nom, i) => [nom, i, crafts.filter(c => c.m === i).length, D.totaux?.[i] || 0]).filter(x => x[3] >= 25)
+  .sort((a, b) => b[2] / b[3] - a[2] / a[3]);
+$('progres').hidden = !avance.length;
+$('avance').innerHTML = avance.map(([nom, i, n, t]) => `<li><button type="button" data-m="${i}"><span>${ech(nom)}</span><b>${nb(n)} / ${nb(t)}<small>${Math.floor(100 * n / t)} %</small></b><u><i style="width:${(100 * n / t).toFixed(1)}%"></i></u></button></li>`).join('');
+
 const m = /^(\d+)\/(\d+)\/(\d+) (\d+):(\d+)$/.exec(D.maj);
 if (m) {
   const jour = new Date(+m[3], m[2] - 1, +m[1]), auj = new Date(); auj.setHours(0, 0, 0, 0);
@@ -376,6 +407,38 @@ if (m) {
   $('maj').textContent = `Dernière mise à jour : ${jour.toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'})} à ${+m[4]}\u00a0h\u00a0${m[5]} (${quand}).`;
 }
 
+// La crotte porte-bonheur : un bonus de 1 à 20, puis 24 h d'attente.
+// Chaque nombre est DIFFICULTE fois plus dur à obtenir que le précédent.
+const DIFFICULTE = 1.3, BONUS_MAX = 20, ATTENTE = 24 * 3600e3;
+function tireBonus() {
+  const poids = Array.from({length: BONUS_MAX}, (_, i) => DIFFICULTE ** -i);
+  let x = Math.random() * poids.reduce((a, b) => a + b);
+  for (let i = 0; i < BONUS_MAX; i++) if ((x -= poids[i]) < 0) return i + 1;
+  return 1;
+}
+// Le dernier tirage est gardé dans le navigateur du visiteur
+let tirage = null;
+try { tirage = JSON.parse(localStorage.getItem('crotte')); } catch {}
+const reste = () => {
+  const passe = Date.now() - tirage?.quand;
+  return passe >= 0 && passe < ATTENTE && tirage.bonus >= 1 ? ATTENTE - passe : 0;
+};
+function montreBonus() {
+  const min = Math.ceil(reste() / 60e3);
+  $('chance').textContent = min ? `+${Number(tirage.bonus)} sur ton prochain roll en jeu !` : '';
+  $('recharge').textContent = min ? `Prochain clic dans ${min >= 60 ? Math.floor(min / 60) + ' h ' + String(min % 60).padStart(2, '0') : min + ' min'}.` : '';
+}
+$('crotte').addEventListener('click', () => {
+  const pret = !reste();
+  if (pret) {
+    tirage = {bonus: tireBonus(), quand: Date.now()};
+    try { localStorage.setItem('crotte', JSON.stringify(tirage)); } catch {}
+  }
+  montreBonus();
+  $('crotte').className = ''; void $('crotte').offsetWidth; $('crotte').className = pret ? 'hop' : 'non';
+});
+montreBonus();
+setInterval(montreBonus, 30e3);
 const debut = d => { if (d?.etat) { etat = {...vide, ...d.etat}; $('q').value = etat.q; } route(); dessine(); };
 const chaud = window.claude?.hot;
 chaud?.snapshot?.(() => ({etat}));
