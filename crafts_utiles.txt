@@ -163,7 +163,6 @@ Bottomless Bag
 55547 ; Sac de composants en étoffe lunaire
 Shroud of Stars
 Robe of Winter Night
-10439 ; Epaulières en gangrétoffe
 12344 ; Cape de sauvegarde
 Mooncloth Boots
 13398 ; Sac en gangrétoffe
