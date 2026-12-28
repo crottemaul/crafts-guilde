@@ -862,7 +862,7 @@
 0 ; Enchant Gloves - Minor Haste ; 270 ; Maître de métier
 249385 ; Brilliant Wand ; 275 ; Faveur du marchand : Beneris, 180 faveurs
 0 ; Enchant Boots - Spirit ; 275 ; Butin aléatoire
-0 ; Enchant Chest - Major Stamina ; 275 ; Vendeur : Qia, Berceau-de-l'Hiver
+0 ; Enchant Chest - Major Stamina ; 275 ; Monstre : Blackrock Sorcerer, Steppes ardentes
 249237 ; Greater Eternal Wand ; 275 ; Monstre : Flamekin Torcher, Steppes ardentes
 20750 ; Wizard Oil ; 275 ; Vendeur : Kania, Silithus
 0 ; Enchant Boots - Speed ; 280 ; Faveur du marchand : Beneris, 180 faveurs

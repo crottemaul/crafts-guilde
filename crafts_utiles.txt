@@ -52,6 +52,7 @@ Enchant Bracer - Superior Strength
 54423 ; Enchantement de collier (Déviation)
 11395 ; Ench. de plastron (Caract. supérieures)
 Enchant Chest - Major Intellect
+Enchant Chest - Major Stamina
 51809 ; Enchantement de cape (Agilité)
 11375 ; Ench. de cape (Résistance supérieure)
 Enchant Cloak - Superior Defense
