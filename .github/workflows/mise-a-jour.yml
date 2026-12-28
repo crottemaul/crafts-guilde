@@ -6,7 +6,7 @@ on:
   workflow_dispatch:           # bouton « Run workflow » pour lancer à la main
   push:                        # et dès qu'un de ces fichiers est modifié
     branches: [main]
-    paths: [crafts_utiles.txt, crafts_campement.txt, crafts_guilde.html, recettes_guilde.ps1, .github/workflows/mise-a-jour.yml]
+    paths: [crafts_utiles.txt, crafts_campement.txt, recettes_disponibles.txt, crafts_guilde.html, recettes_guilde.ps1, .github/workflows/mise-a-jour.yml]
 
 permissions:
   contents: write              # enregistrer le dossier donnees
@@ -60,7 +60,10 @@ jobs:
           git stash pop --quiet || true
 
       - name: Préparer la page
-        run: mkdir -p _site && cp crafts_guilde.html _site/index.html
+        run: |
+          mkdir -p _site
+          cp crafts_guilde.html _site/index.html
+          cp -r donnees/icones _site/icones   # icônes des recettes manquantes, chargées à l'affichage
 
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

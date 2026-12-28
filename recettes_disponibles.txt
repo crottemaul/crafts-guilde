@@ -1,0 +1,2087 @@
+# Recettes presentes en jeu : sert au bouton « Recettes manquantes » du site.
+#
+# Une recette par ligne : numero de l'objet fabrique (celui de Wowhead, 0 pour un
+# enchantement) ; nom anglais ; niveau ; ou l'apprendre ; camp (Horde ou Alliance,
+# seulement si l'autre camp ne peut pas du tout l'apprendre).
+#
+# Le site affiche les recettes de cette liste que personne ne connait dans la guilde.
+# Une recette absente du jeu (raid ferme, autre version) ne doit pas etre dans la liste :
+# pour en retirer une, efface sa ligne. Quand un raid ouvre, ajoute les siennes.
+
+# --- CUISINE ---
+[185]
+6290 ; Brilliant Smallfish ; 1 ; Vendeur : Sewa Mistrunner, Les Pitons du Tonnerre
+2679 ; Charred Wolf Meat ; 1 ; Apprise avec le métier
+12224 ; Crispy Bat Wing ; 1 ; Vendeur : Abigail Shiel, Clairières de Tirisfal
+17197 ; Gingerbread Cookie ; 1 ; Vendeur : Penney Copperpinch, Orgrimmar
+6888 ; Herb Baked Egg ; 1 ; Apprise avec le métier
+2681 ; Roasted Boar Meat ; 1 ; Apprise avec le métier
+787 ; Slitherskin Mackerel ; 1 ; Vendeur
+5472 ; Kaldorei Spider Kabob ; 10 ; Quête : Recipe of the Kaldorei, côté Alliance (plan parfois à l'HV)
+2680 ; Spiced Wolf Meat ; 10 ; Maître de métier
+279981 ; Basic Campfire ; 20 ; Maître de métier
+5473 ; Scorpid Surprise ; 20 ; Vendeur : Grimtak, Durotar
+2888 ; Beer Basted Boar Ribs ; 25 ; Vendeur : Kendor Kabonka, Hurlevent, côté Alliance (plan parfois à l'HV)
+249865 ; Peace Tea ; 25 ; Monstre : Frostmane Seer, Dun Morogh
+263509 ; Skywall Souffle ; 25 ; Quête : Restocking the Larders
+250079 ; Tasty Raptor Bites ; 25 ; Monstre : Mottled Raptor, Les Paluns
+249871 ; Venomous Smoothie ; 25 ; Faveur du marchand : Aza'bek, 30 faveurs
+17198 ; Egg Nog ; 35 ; Vendeur : Penney Copperpinch, Orgrimmar
+263512 ; Pincer Bites ; 35 ; Quête : Crab Season
+5474 ; Roasted Kodo Meat ; 35 ; Vendeur : Wunna Darkmane, Mulgore
+6890 ; Smoked Bear Meat ; 40 ; Vendeur : Andrew Hilbert, Forêt des Pins argentés
+5525 ; Boiled Clams ; 50 ; Maître de métier
+2684 ; Coyote Steak ; 50 ; Maître de métier
+5476 ; Fillet of Frenzy ; 50 ; Vendeur : Laird, Sombrivage, côté Alliance (plan parfois à l'HV)
+724 ; Goretusk Liver Pie ; 50 ; Vendeur : Kendor Kabonka, Hurlevent, côté Alliance (plan parfois à l'HV)
+6316 ; Loch Frenzy Delight ; 50 ; Vendeur : Khara Deepwater, Loch Modan, côté Alliance (plan parfois à l'HV)
+4592 ; Longjaw Mud Snapper ; 50 ; Vendeur : Naal Mistrunner, Les Pitons du Tonnerre
+5095 ; Rainbow Fin Albacore ; 50 ; Vendeur : Stuart Fleming, Les Paluns
+5477 ; Strider Stew ; 50 ; Vendeur : Tari'qa, Les Tarides
+3220 ; Blood Sausage ; 60 ; Vendeur : Kendor Kabonka, Hurlevent, côté Alliance (plan parfois à l'HV)
+7676 ; Thistle Tea ; 60 ; Vendeur : Smudge Thunderwood, Montagnes d'Alterac
+250080 ; Breakfast Omelette ; 75 ; Monstre : Dire Condor, Les Carmines
+2683 ; Crab Cake ; 75 ; Maître de métier
+250077 ; Twice-Spiced Raptor Slice ; 75 ; Quête : Changing Tastes ; Horde
+733 ; Westfall Stew ; 75 ; Vendeur : Kendor Kabonka, Hurlevent, côté Alliance (plan parfois à l'HV)
+3662 ; Crocolisk Steak ; 80 ; Vendeur : Kendor Kabonka, Hurlevent, côté Alliance (plan parfois à l'HV)
+2687 ; Dry Pork Ribs ; 80 ; Maître de métier
+21072 ; Smoked Sagefish ; 80 ; Vendeur : Micha Yance, Contreforts de Hautebrande
+2682 ; Cooked Crab Claw ; 85 ; Vendeur : Kendor Kabonka, Hurlevent, côté Alliance (plan parfois à l'HV)
+6657 ; Savory Deviate Delight ; 85 ; Monstre : Kolkar Stormseer, Les Tarides
+251525 ; Savory Whimsyfin Delight ; 85 ; Monstre : Greater Tarantula, Les Carmines
+5526 ; Clam Chowder ; 90 ; Vendeur : Heldan Galesong, Sombrivage, côté Alliance (plan parfois à l'HV)
+5478 ; Dig Rat Stew ; 90 ; Quête : Dig Rat Stew
+279961 ; Journeyman Campfire ; 90 ; Donjon : Cavernes des lamentations
+3663 ; Murloc Fin Soup ; 90 ; Vendeur : Kendor Kabonka, Hurlevent, côté Alliance (plan parfois à l'HV)
+4593 ; Bristle Whisker Catfish ; 100 ; Vendeur : Derak Nightfall, Contreforts de Hautebrande
+5479 ; Crispy Lizard Tail ; 100 ; Vendeur : Tari'qa, Les Tarides
+1082 ; Redridge Goulash ; 100 ; Vendeur : Kendor Kabonka, Hurlevent, côté Alliance (plan parfois à l'HV)
+249866 ; Royal Tea ; 100 ; Monstre : Windshear Geomancer, Les Serres-Rocheuses
+1017 ; Seasoned Wolf Kabob ; 100 ; Vendeur : Kendor Kabonka, Hurlevent, côté Alliance (plan parfois à l'HV)
+249872 ; Slimy Smoothie ; 100 ; Faveur du marchand : Aza'bek, 30 faveurs
+3726 ; Big Bear Steak ; 110 ; Vendeur : Super-Seller 680, Désolace
+3666 ; Gooey Spider Cake ; 110 ; Vendeur : Kendor Kabonka, Hurlevent, côté Alliance (plan parfois à l'HV)
+5480 ; Lean Venison ; 110 ; Vendeur : Vendor-Tron 1000, Désolace
+2685 ; Succulent Pork Ribs ; 110 ; Vendeur : Kendor Kabonka, Hurlevent, côté Alliance (plan parfois à l'HV)
+3664 ; Crocolisk Gumbo ; 120 ; Vendeur : Kendor Kabonka, Hurlevent, côté Alliance (plan parfois à l'HV)
+5527 ; Goblin Deviled Clams ; 125 ; Maître de métier
+3727 ; Hot Lion Chops ; 125 ; Vendeur : Vendor-Tron 1000, Désolace
+12209 ; Lean Wolf Steak ; 125 ; Vendeur : Super-Seller 680, Désolace
+249873 ; Mrrggl Smrrthle ; 125 ; Faveur du marchand : Aza'bek, 30 faveurs
+249867 ; Root Tea ; 125 ; Monstre : Torn Fin Oracle, Contreforts de Hautebrande
+3665 ; Curiously Tasty Omelet ; 130 ; Vendeur : Keena, Hautes-terres d'Arathi
+279957 ; Cookie's Feast ; 140 ; Donjon : Mortemines
+20074 ; Heavy Crocolisk Stew ; 150 ; Vendeur : Ogg'marr, Marécage d'Âprefange
+3728 ; Tasty Lion Steak ; 150 ; Quête : Costly Menace, côté Alliance (plan parfois à l'HV)
+4457 ; Barbecued Buzzard Wing ; 175 ; Maître de métier
+250074 ; Bear Brisket ; 175 ; Monstre : Ashenvale Bear, Orneval
+12213 ; Carrion Surprise ; 175 ; Vendeur : Kireena, Désolace
+6038 ; Giant Clam Scorcho ; 175 ; Vendeur : Kelsey Yance, Vallée de Strangleronce
+250078 ; Giant Scrambled Eggs ; 175 ; Monstre : Lost One Cook, Marais des Chagrins
+13851 ; Hot Wolf Ribs ; 175 ; Vendeur : Super-Seller 680, Désolace
+12212 ; Jungle Stew ; 175 ; Vendeur : Vendor-Tron 1000, Désolace
+8364 ; Mithril Headed Trout ; 175 ; Vendeur : Shankys, Orgrimmar
+12214 ; Mystery Stew ; 175 ; Vendeur : Super-Seller 680, Désolace
+12210 ; Roast Raptor ; 175 ; Vendeur : Vendor-Tron 1000, Désolace
+4594 ; Rockscale Cod ; 175 ; Vendeur : Shankys, Orgrimmar
+21217 ; Sagefish Delight ; 175 ; Vendeur : Micha Yance, Contreforts de Hautebrande
+3729 ; Soothing Turtle Bisque ; 175 ; Quête : Soothing Turtle Bisque
+249874 ; Calcified Smoothie ; 180 ; Faveur du marchand : Aza'bek, 60 faveurs
+250073 ; Raging Raptor Ribs ; 180 ; Monstre : Venomhide Ravasaur, Cratère d'Un'Goro
+249868 ; Triage Tea ; 180 ; Monstre : Woodpaw Mystic, Féralas
+274976 ; Plain Ol' Paletusk ; 185 ; Vendeur : Martha Wellsworth, Rives Claires, côté Alliance
+274971 ; Briny Seafood Stew ; 200 ; Quête : A Taste of the Sea
+12217 ; Dragonbreath Chili ; 200 ; Monstre : Searing Hatchling, Marécage d'Âprefange
+279974 ; Expert Campfire ; 200 ; Donjon : Bastion Krol'dok
+12215 ; Heavy Kodo Stew ; 200 ; Vendeur : Kireena, Désolace
+249875 ; Spicy Smoothie ; 200 ; Faveur du marchand : Aza'bek, 60 faveurs
+17222 ; Spider Sausage ; 200 ; Maître de métier
+249869 ; Sunny Tea ; 200 ; Monstre : Marsh Oracle, Marais des Chagrins
+8957 ; Spinefin Halibut ; 210 ; Maître de métier
+10841 ; Goldthorn Tea ; 215 ; Maître de métier
+13927 ; Cooked Glossy Mightfish ; 225 ; Vendeur : Kelsey Yance, Vallée de Strangleronce
+13930 ; Filet of Redgill ; 225 ; Vendeur : Kelsey Yance, Vallée de Strangleronce
+12218 ; Monster Omelet ; 225 ; Vendeur : Bale, Gangrebois
+286152 ; Plated Armorfish ; 225 ; Monstre : Recipe: Raw Plated Armorfish, Défilé de Deuillevent
+250076 ; Raptor Rouladen ; 225 ; Monstre : Bloodfen Lashtail, Marécage d'Âprefange
+250065 ; Savory Stag Sliders ; 225 ; Vendeur : Qia, Berceau-de-l'Hiver
+12216 ; Spiced Chili Crab ; 225 ; Vendeur : Uthok, Vallée de Strangleronce
+6887 ; Spotted Yellowtail ; 225 ; Vendeur : Gikkix, Tanaris
+18045 ; Tender Wolf Steak ; 225 ; Vendeur : Dirge Quikcleave, Tanaris
+16766 ; Undermine Clam Chowder ; 225 ; Vendeur : Jabbey, Tanaris
+13928 ; Grilled Squid ; 240 ; Vendeur : Gikkix, Tanaris
+13929 ; Hot Smoked Bass ; 240 ; Vendeur : Kelsey Yance, Vallée de Strangleronce
+13931 ; Nightfin Soup ; 250 ; Vendeur : Gikkix, Tanaris
+13932 ; Poached Sunscale Salmon ; 250 ; Vendeur : Gikkix, Tanaris
+249870 ; Sage's Tea ; 250 ; Monstre : Deadwind Ogre Mage, Défilé de Deuillevent
+249876 ; Wicked Smoothie ; 250 ; Faveur du marchand : Aza'bek, 90 faveurs
+13935 ; Baked Salmon ; 275 ; Vendeur : Sheendra Tallgrass, Féralas
+250067 ; Bat Hachee ; 275 ; Monstre : Monstrous Plaguebat, Maleterres de l'est
+250070 ; Bear Bruscitti ; 275 ; Monstre : Rabid Shardtooth, Berceau-de-l'Hiver
+250081 ; Clam Linguine ; 275 ; Monstre : Spitelash Enchantress, Azshara
+250069 ; Flank au Poivre ; 275 ; Monstre : Ghostfang Alpha, Mont Hyjal
+13933 ; Lobster Stew ; 275 ; Vendeur : Sheendra Tallgrass, Féralas
+13934 ; Mightfish Steak ; 275 ; Vendeur : Sheendra Tallgrass, Féralas
+250075 ; Prehistoric Pulled Raptor ; 275 ; Monstre : Ravasaur Hunter, Terrasse du Façonneur
+18254 ; Runn Tum Tuber Surprise ; 275 ; Donjon : Hache-Tripes est
+250068 ; Savory Turtle Stew ; 275 ; Monstre : Child of Tortolla, Mont Hyjal
+250071 ; Steaming Stag Steak ; 275 ; Quête : Now We're Cooking
+267341 ; Sweetpaw Jam ; 275 ; Réputation : Barkskin Burrow amical, Dala Fairmaw
+250072 ; Swiftstrike Steak ; 275 ; Monstre : Frostsaber Pride Watcher, Berceau-de-l'Hiver
+279982 ; Iron Oven ; 300 ; Donjon : Bas du Pic Rochenoire
+20452 ; Smoked Desert Dumplings ; 325 ; Quête : Sharing the Knowledge
+
+# --- ALCHIMIE ---
+[171]
+5997 ; Elixir of Minor Defense ; 1 ; Apprise avec le métier
+247755 ; Elixir of Minor Force ; 1 ; Apprise avec le métier
+247754 ; Minor Arcane Elixir ; 1 ; Apprise avec le métier
+250344 ; Elixir of Minor Spirit ; 15 ; Butin aléatoire
+2454 ; Elixir of Minor Strength ; 15 ; Maître de métier
+3382 ; Minor Troll's Blood Elixir ; 15 ; Maître de métier
+279956 ; Mana Well ; 20 ; Maître de métier
+250339 ; Minor Mageblood Elixir ; 25 ; Butin aléatoire
+2455 ; Minor Mana Potion ; 25 ; Maître de métier
+250944 ; Minor Mender's Potion ; 30 ; Butin aléatoire
+250932 ; Minor Spellblasting Potion ; 35 ; Butin aléatoire
+249409 ; Cerulean Dye ; 40 ; Maître de métier
+250938 ; Minor Frenzy Potion ; 40 ; Butin aléatoire
+2456 ; Minor Rejuvenation Potion ; 40 ; Maître de métier
+249410 ; Sulfuric Acid ; 40 ; Maître de métier
+250330 ; Minor Cleric's Elixir ; 45 ; Butin aléatoire
+2457 ; Elixir of Minor Agility ; 50 ; Butin aléatoire
+2458 ; Elixir of Minor Fortitude ; 50 ; Maître de métier
+4596 ; Minor Discolored Healing Potion ; 50 ; Quête : Wild Eyes
+5631 ; Rage Potion ; 60 ; Vendeur : Hagrus, Orgrimmar
+2459 ; Swiftness Potion ; 60 ; Butin aléatoire
+250345 ; Elixir of Lesser Spirit ; 65 ; Faveur du marchand : Apothecary Durelle, 45 faveurs
+250340 ; Lesser Mageblood Elixir ; 75 ; Faveur du marchand : Apothecary Durelle, 45 faveurs
+6370 ; Blackmouth Oil ; 80 ; Maître de métier
+250945 ; Lesser Mender's Potion ; 80 ; Butin aléatoire
+247239 ; Lesser Discolored Healing Potion ; 85 ; Maître de métier
+250933 ; Lesser Spellblasting Potion ; 85 ; Butin aléatoire
+5996 ; Draught of Water Breathing ; 90 ; Maître de métier
+6662 ; Elixir of Giant Growth ; 90 ; Monstre : Snort the Heckler, Les Tarides
+3383 ; Elixir of Wisdom ; 90 ; Maître de métier
+250939 ; Lesser Frenzy Potion ; 90 ; Butin aléatoire
+250353 ; Elixir of Lesser Intellect ; 95 ; Faveur du marchand : Apothecary Durelle, 45 faveurs
+250331 ; Lesser Cleric's Elixir ; 95 ; Faveur du marchand : Apothecary Durelle, 45 faveurs
+6051 ; Holy Protection Potion ; 100 ; Vendeur : Hula'mahi, Les Tarides
+6372 ; Swim Speed Potion ; 100 ; Maître de métier
+3384 ; Minor Magic Resistance Potion ; 110 ; Butin aléatoire
+250346 ; Elixir of Spirit ; 115 ; Monstre : Bloodfury Harpy, Les Serres-Rocheuses
+250342 ; Lesser Arcane Elixir ; 120 ; Faveur du marchand : Apothecary Durelle, 45 faveurs
+3385 ; Lesser Mana Potion ; 120 ; Maître de métier
+249430 ; Magenta Dye ; 120 ; Maître de métier
+3386 ; Potion of Poison Cleansing ; 120 ; Butin aléatoire
+3388 ; Lesser Troll's Blood Elixir ; 125 ; Maître de métier
+3389 ; Elixir of Lesser Defense ; 130 ; Maître de métier
+6371 ; Fire Oil ; 130 ; Maître de métier
+250946 ; Mender's Potion ; 130 ; Faveur du marchand : Apothecary Durelle, 45 faveurs
+247240 ; Discolored Healing Potion ; 135 ; Maître de métier
+250354 ; Elixir of Intellect ; 135 ; Monstre : Galak Mauler, Mille pointes
+6048 ; Shadow Protection Potion ; 135 ; Vendeur : Christoph Jeffcoat, Contreforts de Hautebrande
+250934 ; Spellblasting Potion ; 135 ; Faveur du marchand : Apothecary Durelle, 45 faveurs
+6373 ; Elixir of Fire Power ; 140 ; Maître de métier
+3390 ; Elixir of Lesser Agility ; 140 ; Donjon : Profondeurs de Brassenoire
+279970 ; Fermenter ; 140 ; Donjon : Ruines de Lordaeron
+250940 ; Frenzy Potion ; 140 ; Faveur du marchand : Apothecary Durelle, 45 faveurs
+250332 ; Cleric's Elixir ; 145 ; Monstre : Xavian Hellcaller, Orneval
+250334 ; Elixir of Fortitude ; 150 ; Monstre : Kolkar Centaur, Désolace
+3391 ; Elixir of Ogre Strength ; 150 ; Donjon : Prison de Hurlevent
+250349 ; Elixir of Strength ; 150 ; Monstre : Shadethicket Oracle, Orneval
+5634 ; Free Action Potion ; 150 ; Vendeur : Kor'geld, Orgrimmar
+3827 ; Mana Potion ; 160 ; Maître de métier
+250347 ; Elixir of Greater Spirit ; 165 ; Faveur du marchand : Apothecary Durelle, 120 faveurs
+6049 ; Fire Protection Potion ; 165 ; Vendeur : Jeeda, Les Serres-Rocheuses
+3823 ; Lesser Invisibility Potion ; 165 ; Maître de métier
+3824 ; Shadow Oil ; 165 ; Vendeur : Vendor-Tron 1000, Désolace
+3825 ; Elixir of Lesser Fortitude ; 175 ; Maître de métier
+5633 ; Great Rage Potion ; 175 ; Vendeur : Hagrus, Orgrimmar
+247241 ; Greater Discolored Healing Potion ; 175 ; Maître de métier
+250341 ; Greater Mageblood Elixir ; 175 ; Faveur du marchand : Apothecary Durelle, 120 faveurs
+250947 ; Greater Mender's Potion ; 180 ; Quête
+3826 ; Troll's Blood Elixir ; 180 ; Butin aléatoire
+8949 ; Elixir of Agility ; 185 ; Maître de métier
+250935 ; Greater Spellblasting Potion ; 185 ; Réputation : Centaures Magram honoré, Gorhak
+8827 ; Draught of Water Walking ; 190 ; Butin aléatoire
+17708 ; Elixir of Frost Power ; 190 ; Quête
+6050 ; Frost Protection Potion ; 190 ; Vendeur : Glyx Brewright, Vallée de Strangleronce
+250941 ; Greater Frenzy Potion ; 190 ; Réputation : Centaures Magram honoré, Gorhak
+6052 ; Nature Protection Potion ; 190 ; Vendeur : Bronk, Féralas
+3828 ; Draught of Detect Lesser Invisibility ; 195 ; Butin aléatoire
+8951 ; Elixir of Defense ; 195 ; Maître de métier
+250333 ; Greater Cleric's Elixir ; 195 ; Faveur du marchand : Apothecary Durelle, 120 faveurs
+250327 ; Potion of Predatory Senses ; 195 ; Monstre : Nether Sorceress, Désolace
+10592 ; Catseye Draught ; 200 ; Maître de métier
+250335 ; Elixir of Greater Fortitude ; 200 ; Faveur du marchand : Apothecary Durelle, 120 faveurs
+3829 ; Frost Oil ; 200 ; Vendeur : Bro'kin, Montagnes d'Alterac
+6149 ; Greater Mana Potion ; 205 ; Maître de métier
+8956 ; Oil of Immolation ; 205 ; Maître de métier
+9061 ; Goblin Rocket Fuel ; 210 ; Écrite par un ingénieur gobelin
+9036 ; Magic Resistance Potion ; 210 ; Butin aléatoire
+18294 ; Draught of Greater Water Breathing ; 215 ; Maître de métier
+4623 ; Lesser Stoneshield Potion ; 215 ; Quête : Liquid Stone
+249431 ; Viridian Dye ; 215 ; Maître de métier
+9149 ; Philosopher's Stone ; 225 ; Vendeur : Alchemist Pestlezugg, Tanaris
+9030 ; Restorative Potion ; 225 ; Quête : Badlands Reagent Run II
+3577 ; Transmute: Iron to Gold ; 225 ; Vendeur : Alchemist Pestlezugg, Tanaris
+6037 ; Transmute: Mithril to Truesilver ; 225 ; Vendeur : Alchemist Pestlezugg, Tanaris
+9144 ; Wildvine Potion ; 225 ; Monstre : Vilebranch Witch Doctor, Les Hinterlands
+9154 ; Draught of Detect Undead ; 230 ; Maître de métier
+12190 ; Dreamless Sleep Potion ; 230 ; Maître de métier
+247242 ; Superior Discolored Healing Potion ; 230 ; Maître de métier
+250948 ; Superior Mender's Potion ; 230 ; Monstre : Vilebranch Witch Doctor, Les Hinterlands
+9155 ; Arcane Elixir ; 235 ; Maître de métier
+9179 ; Elixir of Greater Intellect ; 235 ; Maître de métier
+9172 ; Invisibility Potion ; 235 ; Donjon : Temple englouti
+250936 ; Superior Spellblasting Potion ; 235 ; Monstre : Spitelash Screamer, Azshara
+9197 ; Draught of Dream Vision ; 240 ; Butin aléatoire
+9187 ; Elixir of Greater Agility ; 240 ; Maître de métier
+9088 ; Gift of Arthas ; 240 ; Monstre : Slavering Ghoul, Maleterres de l'ouest
+250942 ; Superior Frenzy Potion ; 240 ; Monstre : Northspring Roguefeather, Féralas
+250953 ; Dragonfire Potion ; 245 ; Faveur du marchand : Apothecary Durelle, 120 faveurs
+9206 ; Elixir of Greater Strength ; 245 ; Butin aléatoire
+9210 ; Ghost Dye ; 245 ; Vendeur : Bronk, Féralas
+246948 ; Distilled Firewater ; 250 ; Quête : Running Firewater
+9233 ; Draught of Detect Demon ; 250 ; Maître de métier
+21546 ; Elixir of Holy Power ; 250 ; Monstre : Dark Iron Watchman, Gorge des Vents brûlants
+9264 ; Elixir of Shadow Power ; 250 ; Vendeur : Algernon, Fossoyeuse
+250329 ; Elixir of the Phalanx ; 250 ; Faveur du marchand : Apothecary Durelle, 180 faveurs
+3387 ; Limited Invulnerability Potion ; 250 ; Butin aléatoire
+241650 ; Major Discolored Healing Potion ; 250 ; Maître de métier
+9224 ; Potion of Demon Slaying ; 250 ; Vendeur : Rartar, Marais des Chagrins
+13423 ; Stonescale Oil ; 250 ; Maître de métier
+13442 ; Mighty Rage Potion ; 255 ; Monstre : Blackrock Slayer, Steppes ardentes
+13443 ; Superior Mana Potion ; 260 ; Vendeur : Algernon, Fossoyeuse
+250951 ; Caustic Smog Potion ; 265 ; Faveur du marchand : Apothecary Durelle, 180 faveurs
+13445 ; Elixir of Greater Defense ; 265 ; Vendeur : Kor'geld, Orgrimmar
+13447 ; Elixir of the Sages ; 270 ; Monstre : Scarlet Curate, Maleterres de l'est
+13503 ; Alchemist's Stone ; 275 ; Réputation : Barkskin Burrow exalté, Dala Fairmaw
+13453 ; Elixir of Brute Force ; 275 ; Quête
+250328 ; Elixir of Cunning ; 275 ; Faveur du marchand : Apothecary Durelle, 180 faveurs
+250350 ; Elixir of Ferocity ; 275 ; Faveur du marchand : Apothecary Durelle, 180 faveurs
+250338 ; Elixir of Sages ; 275 ; Faveur du marchand : Apothecary Durelle, 180 faveurs
+250348 ; Elixir of the Whale ; 275 ; Faveur du marchand : Apothecary Durelle, 180 faveurs
+250950 ; Potion of Venomous Blood ; 275 ; Faveur du marchand : Apothecary Durelle, 180 faveurs
+7078 ; Transmute: Air to Fire ; 275 ; Réputation : Aube d'argent honoré, Quartermaster Miranda Breechlock
+12360 ; Transmute: Arcanite ; 275 ; Vendeur : Alchemist Pestlezugg, Tanaris
+12803 ; Transmute: Earth to Life ; 275 ; Butin aléatoire
+7080 ; Transmute: Earth to Water ; 275 ; Réputation : Les Grumegueules amical, Meilosh
+7076 ; Transmute: Fire to Earth ; 275 ; Donjon : Profondeurs de Rochenoire
+251290 ; Transmute: Legionite ; 275 ; Monstre : Mazzogore, Mont Hyjal
+7076 ; Transmute: Life to Earth ; 275 ; Butin aléatoire
+7080 ; Transmute: Undeath to Water ; 275 ; Butin aléatoire
+7082 ; Transmute: Water to Air ; 275 ; Vendeur : Magnus Frostwake, Maleterres de l'ouest
+12808 ; Transmute: Water to Undeath ; 275 ; Butin aléatoire
+13452 ; Elixir of the Mongoose ; 280 ; Monstre : Jadefire Rogue, Gangrebois
+250337 ; Elixir of the Owl ; 280 ; Faveur du marchand : Apothecary Durelle, 180 faveurs
+13455 ; Greater Stoneshield Potion ; 280 ; Butin aléatoire
+250949 ; Major Mender's Potion ; 280 ; Faveur du marchand : Apothecary Durelle, 180 faveurs
+250955 ; Potion of Beast Slaying ; 280 ; Quête : Gettin' Buzzed
+250954 ; Potion of Elemental Purging ; 280 ; Faveur du marchand : Apothecary Durelle, 180 faveurs
+250343 ; Elixir of Nature Power ; 285 ; Faveur du marchand : Apothecary Durelle, 180 faveurs
+250336 ; Elixir of Wicked Regeneration ; 285 ; Faveur du marchand : Apothecary Durelle, 180 faveurs
+13454 ; Greater Arcane Elixir ; 285 ; Butin aléatoire
+250937 ; Major Spellblasting Potion ; 285 ; Faveur du marchand : Apothecary Durelle, 180 faveurs
+13462 ; Purification Potion ; 285 ; Butin aléatoire
+13461 ; Greater Arcane Protection Potion ; 290 ; Monstre : Cobalt Mageweaver, Berceau-de-l'Hiver
+13457 ; Greater Fire Protection Potion ; 290 ; Donjon : Bas du Pic Rochenoire
+13456 ; Greater Frost Protection Potion ; 290 ; Monstre : Frostmaul Giant, Berceau-de-l'Hiver
+13458 ; Greater Nature Protection Potion ; 290 ; Monstre : Rotting Behemoth, Maleterres de l'ouest
+13459 ; Greater Shadow Protection Potion ; 290 ; Monstre : Shadowmage, Maleterres de l'est
+250943 ; Major Frenzy Potion ; 290 ; Faveur du marchand : Apothecary Durelle, 240 faveurs
+13444 ; Major Mana Potion ; 295 ; Vendeur : Magnus Frostwake, Maleterres de l'ouest
+279990 ; Alchemy Laboratory ; 300 ; Donjon : Scholomance
+266144 ; Blessed Moonwell Water ; 300 ; Quête : suite du bâton Taldramir
+250351 ; Elixir of the Grizzly ; 300 ; Faveur du marchand : Apothecary Durelle, 240 faveurs
+13513 ; Flask of Chromatic Resistance ; 300 ; Donjon : Sommet du Pic Rochenoire
+13511 ; Flask of Distilled Wisdom ; 300 ; Donjon : Stratholme
+274273 ; Flask of Natural Accuracy ; 300 ; Quête : A Useful Concoction
+274274 ; Flask of Natural Aggression ; 300 ; Quête : A Useful Concoction
+274275 ; Flask of Natural Precision ; 300 ; Quête : A Useful Concoction
+274276 ; Flask of Natural Swiftness ; 300 ; Quête : A Useful Concoction
+13506 ; Flask of Petrification ; 300 ; Butin aléatoire
+13512 ; Flask of Supreme Power ; 300 ; Donjon : Scholomance
+13510 ; Flask of the Titans ; 300 ; Donjon : Sommet du Pic Rochenoire
+18253 ; Major Rejuvenation Potion ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+
+# --- FORGE ---
+[164]
+2853 ; Copper Bracers ; 1 ; Apprise avec le métier
+6217 ; Copper Rod ; 1 ; Apprise avec le métier
+10421 ; Rough Copper Vest ; 1 ; Apprise avec le métier
+2862 ; Rough Sharpening Stone ; 1 ; Apprise avec le métier
+3239 ; Rough Weightstone ; 1 ; Apprise avec le métier
+2844 ; Copper Mace ; 15 ; Maître de métier
+2845 ; Copper Axe ; 20 ; Maître de métier
+3469 ; Copper Chain Boots ; 20 ; Maître de métier
+279944 ; Sharpening Wheel ; 20 ; Maître de métier
+7955 ; Copper Claymore ; 25 ; Maître de métier
+7166 ; Copper Dagger ; 25 ; Maître de métier
+3470 ; Rough Grinding Stone ; 25 ; Maître de métier
+3488 ; Copper Battle Axe ; 30 ; Maître de métier
+2851 ; Copper Chain Belt ; 30 ; Maître de métier
+3471 ; Copper Chain Vest ; 30 ; Quête : Supplying the Front, côté Alliance (plan parfois à l'HV)
+250620 ; Gemmed Copper Boots ; 35 ; Maître de métier
+3474 ; Gemmed Copper Gauntlets ; 35 ; Butin aléatoire
+250482 ; Glowing Copper Boots ; 35 ; Maître de métier
+3472 ; Runed Copper Gauntlets ; 35 ; Maître de métier
+3473 ; Runed Copper Pants ; 35 ; Maître de métier
+250621 ; Strange Copper Boots ; 35 ; Maître de métier
+3240 ; Coarse Weightstone ; 40 ; Maître de métier
+2852 ; Copper Chain Pants ; 40 ; Maître de métier
+2847 ; Copper Shortsword ; 40 ; Maître de métier
+6214 ; Heavy Copper Maul ; 40 ; Maître de métier
+250516 ; Acolyte's Chain Belt ; 45 ; Faveur du marchand : Gor'mak, 30 faveurs
+250517 ; Crusader's Chain Belt ; 45 ; Faveur du marchand : Gor'mak, 30 faveurs
+250514 ; Guard's Chain Belt ; 45 ; Faveur du marchand : Gor'mak, 30 faveurs
+250515 ; Protector's Chain Belt ; 45 ; Faveur du marchand : Gor'mak, 30 faveurs
+3489 ; Thick War Axe ; 45 ; Maître de métier
+250513 ; Veteran's Chain Belt ; 45 ; Faveur du marchand : Gor'mak, 30 faveurs
+277019 ; Azure Skyforged Chain ; 50 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+277017 ; Azure Skyforged Wristguards ; 50 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+276995 ; Cloudy Skyforged Chain ; 50 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+276993 ; Cloudy Skyforged Wristguards ; 50 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+3478 ; Coarse Grinding Stone ; 50 ; Maître de métier
+277672 ; Rough Copper Chain Boots ; 50 ; Quête : The Quarry's Smith
+277018 ; Azure Skyforged Gauntlets ; 55 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+277021 ; Azure Skyforged Greaves ; 55 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+276994 ; Cloudy Skyforged Gauntlets ; 55 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+276997 ; Cloudy Skyforged Greaves ; 55 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+277016 ; Azure Skyforged Chainmail ; 60 ; Réputation : Nightclaw Druids honoré, Vayn Moongaze
+277020 ; Azure Skyforged Legguards ; 60 ; Réputation : Nightclaw Druids honoré, Vayn Moongaze
+276992 ; Cloudy Skyforged Chainmail ; 60 ; Réputation : Nightclaw Druids honoré, Vayn Moongaze
+276996 ; Cloudy Skyforged Legguards ; 60 ; Réputation : Nightclaw Druids honoré, Vayn Moongaze
+2854 ; Runed Copper Bracers ; 65 ; Maître de métier
+3487 ; Heavy Copper Broadsword ; 70 ; Maître de métier
+6350 ; Rough Bronze Boots ; 70 ; Maître de métier
+2863 ; Coarse Sharpening Stone ; 75 ; Maître de métier
+6338 ; Silver Rod ; 75 ; Maître de métier
+15869 ; Silver Skeleton Key ; 75 ; Maître de métier
+250491 ; Acolyte's Chain Shirt ; 80 ; Donjon : Gouffre de Ragefeu
+250511 ; Acolyte's Gloves ; 80 ; Faveur du marchand : Gor'mak, 30 faveurs
+3848 ; Big Bronze Knife ; 80 ; Maître de métier
+250602 ; Brass Knuckles ; 80 ; Butin aléatoire
+250492 ; Crusader's Chain Shirt ; 80 ; Donjon : Cavernes des lamentations, Donjon d'Ombrecroc
+250512 ; Crusader's Gloves ; 80 ; Faveur du marchand : Gor'mak, 30 faveurs
+250489 ; Guard's Chain Shirt ; 80 ; Monstre : Sneed, Mortemines
+250509 ; Guard's Gloves ; 80 ; Faveur du marchand : Gor'mak, 30 faveurs
+250490 ; Protector's Chain Shirt ; 80 ; Monstre : Sneed, Mortemines
+250510 ; Protector's Gloves ; 80 ; Faveur du marchand : Gor'mak, 30 faveurs
+2857 ; Runed Copper Belt ; 80 ; Maître de métier
+250488 ; Veteran's Chain Shirt ; 80 ; Donjon : Mortemines
+250508 ; Veteran's Gloves ; 80 ; Faveur du marchand : Gor'mak, 30 faveurs
+250506 ; Acolyte's Boots ; 85 ; Faveur du marchand : Gor'mak, 30 faveurs
+2848 ; Bronze Mace ; 85 ; Maître de métier
+250507 ; Crusader's Boots ; 85 ; Faveur du marchand : Gor'mak, 30 faveurs
+250504 ; Guard's Boots ; 85 ; Faveur du marchand : Gor'mak, 30 faveurs
+5540 ; Pearl-handled Dagger ; 85 ; Maître de métier
+250505 ; Protector's Boots ; 85 ; Faveur du marchand : Gor'mak, 30 faveurs
+3480 ; Rough Bronze Shoulders ; 85 ; Maître de métier
+250503 ; Veteran's Boots ; 85 ; Faveur du marchand : Gor'mak, 30 faveurs
+2849 ; Bronze Axe ; 90 ; Maître de métier
+2864 ; Runed Copper Breastplate ; 90 ; Butin aléatoire
+250496 ; Acolyte's Chain Leggings ; 95 ; Donjon : Mortemines
+250531 ; Acolyte's Silvered Chain Helm ; 95 ; Faveur du marchand : Gor'mak, 30 faveurs
+250603 ; Bronze Dory ; 95 ; Monstre : Dark Strand Enforcer, Orneval
+2850 ; Bronze Shortsword ; 95 ; Maître de métier
+250497 ; Crusader's Chain Leggings ; 95 ; Donjon : Cavernes des lamentations, Donjon d'Ombrecroc
+250532 ; Crusader's Silvered Chain Helm ; 95 ; Faveur du marchand : Gor'mak, 30 faveurs
+250494 ; Guard's Chain Leggings ; 95 ; Donjon : Donjon d'Ombrecroc
+250529 ; Guard's Silvered Chain Helm ; 95 ; Faveur du marchand : Gor'mak, 30 faveurs
+250495 ; Protector's Chain Leggings ; 95 ; Monstre : Edwin VanCleef, Mortemines
+250530 ; Protector's Silvered Chain Helm ; 95 ; Faveur du marchand : Gor'mak, 30 faveurs
+2865 ; Rough Bronze Leggings ; 95 ; Maître de métier
+250493 ; Veteran's Chain Leggings ; 95 ; Donjon : Cavernes des lamentations, Donjon d'Ombrecroc
+250528 ; Veteran's Silvered Chain Helm ; 95 ; Faveur du marchand : Gor'mak, 30 faveurs
+7956 ; Bronze Warhammer ; 100 ; Maître de métier
+3490 ; Deadly Bronze Poniard ; 100 ; Butin aléatoire
+3486 ; Heavy Grinding Stone ; 100 ; Maître de métier
+3241 ; Heavy Weightstone ; 100 ; Maître de métier
+6731 ; Ironforge Breastplate ; 100 ; Quête : Gearing Redridge, côté Alliance (plan parfois à l'HV)
+3481 ; Silvered Bronze Shoulders ; 100 ; Butin aléatoire
+250483 ; Sterling Silver Boots ; 100 ; Butin aléatoire
+7957 ; Bronze Greatsword ; 105 ; Maître de métier
+3491 ; Heavy Bronze Mace ; 105 ; Maître de métier
+2866 ; Rough Bronze Cuirass ; 105 ; Maître de métier
+3482 ; Silvered Bronze Boots ; 105 ; Maître de métier
+2869 ; Silvered Bronze Breastplate ; 105 ; Donjon : Cavernes des lamentations
+250485 ; Sterling Silver Gauntlet ; 105 ; Butin aléatoire
+250484 ; Sterling Silver Leggings ; 105 ; Butin aléatoire
+250521 ; Acolyte's Silvered Chain Shirt ; 110 ; Faveur du marchand : Gor'mak, 30 faveurs
+7958 ; Bronze Battle Axe ; 110 ; Maître de métier
+285279 ; Cracked Blacksmith Hammer ; 110 ; Faveur du marchand : Gor'mak, 30 faveurs
+250522 ; Crusader's Silvered Chain Shirt ; 110 ; Faveur du marchand : Gor'mak, 30 faveurs
+250519 ; Guard's Silvered Chain Shirt ; 110 ; Faveur du marchand : Gor'mak, 30 faveurs
+250520 ; Protector's Silvered Chain Shirt ; 110 ; Faveur du marchand : Gor'mak, 30 faveurs
+3483 ; Silvered Bronze Gauntlets ; 110 ; Maître de métier
+250486 ; Sterling Silver Shoulders ; 110 ; Butin aléatoire
+250518 ; Veteran's Silvered Chain Shirt ; 110 ; Faveur du marchand : Gor'mak, 30 faveurs
+5541 ; Iridescent Hammer ; 115 ; Butin aléatoire
+3484 ; Green Iron Boots ; 120 ; Donjon : Cavernes des lamentations
+3492 ; Mighty Iron Hammer ; 120 ; Butin aléatoire
+2868 ; Patterned Bronze Bracers ; 120 ; Maître de métier
+250501 ; Acolyte's Chain Helm ; 125 ; Donjon : Kraal de Tranchebauge
+250526 ; Acolyte's Silvered Chain Leggings ; 125 ; Faveur du marchand : Gor'mak, 30 faveurs
+250502 ; Crusader's Chain Helm ; 125 ; Butin
+250527 ; Crusader's Silvered Chain Leggings ; 125 ; Faveur du marchand : Gor'mak, 30 faveurs
+11128 ; Golden Rod ; 125 ; Maître de métier
+15870 ; Golden Skeleton Key ; 125 ; Maître de métier
+3485 ; Green Iron Gauntlets ; 125 ; Butin aléatoire
+250499 ; Guard's Chain Helm ; 125 ; Butin aléatoire
+250524 ; Guard's Silvered Chain Leggings ; 125 ; Faveur du marchand : Gor'mak, 30 faveurs
+2871 ; Heavy Sharpening Stone ; 125 ; Maître de métier
+7071 ; Iron Buckle ; 125 ; Maître de métier
+6042 ; Iron Shield Spike ; 125 ; Butin aléatoire
+250500 ; Protector's Chain Helm ; 125 ; Donjon : Monastère Écarlate (cimetière)
+250525 ; Protector's Silvered Chain Leggings ; 125 ; Faveur du marchand : Gor'mak, 30 faveurs
+250487 ; Sterling Silver Breastplate ; 125 ; Butin aléatoire
+250498 ; Veteran's Chain Helm ; 125 ; Donjon : Kraal de Tranchebauge
+250523 ; Veteran's Silvered Chain Leggings ; 125 ; Faveur du marchand : Gor'mak, 30 faveurs
+3842 ; Green Iron Leggings ; 130 ; Maître de métier
+250604 ; Iron Fists ; 130 ; Monstre : Bleakheart Hellcaller, Orneval
+10423 ; Silvered Bronze Leggings ; 130 ; Butin aléatoire
+3851 ; Solid Iron Maul ; 130 ; Vendeur : Muuran, Désolace
+7914 ; Barbaric Iron Breastplate ; 135 ; Quête : Barbaric Battlements
+7913 ; Barbaric Iron Shoulders ; 135 ; Quête : On Iron Pauldrons
+3840 ; Green Iron Shoulders ; 135 ; Butin aléatoire
+3849 ; Hardened Iron Shortsword ; 135 ; Vendeur : Sumi, Orgrimmar
+2870 ; Shining Silver Breastplate ; 135 ; Maître de métier
+279988 ; Anvil ; 140 ; Donjon : Mortemines
+3835 ; Green Iron Bracers ; 140 ; Maître de métier
+6043 ; Iron Counterweight ; 140 ; Butin aléatoire
+3852 ; Golden Iron Destroyer ; 145 ; Donjon : Gnomeregan, Prison de Hurlevent
+3843 ; Golden Scale Leggings ; 145 ; Butin aléatoire
+3836 ; Green Iron Helm ; 145 ; Maître de métier
+250533 ; Hard Gold Cuirass ; 145 ; Monstre : Screeching Roguefeather, Mille pointes
+7915 ; Barbaric Iron Helm ; 150 ; Quête : Horns of Frenzy
+3841 ; Golden Scale Shoulders ; 150 ; Butin aléatoire
+250534 ; Hard Gold Boots ; 150 ; Monstre : Syndicate Highwayman, Hautes-terres d'Arathi
+3850 ; Jade Serpentblade ; 150 ; Butin aléatoire
+250560 ; Justicar's Belt ; 150 ; Maître de métier
+250556 ; Officer's Belt ; 150 ; Maître de métier
+250559 ; Prefect's Belt ; 150 ; Maître de métier
+250557 ; Sentinel's Belt ; 150 ; Maître de métier
+250558 ; Warder's Belt ; 150 ; Maître de métier
+7916 ; Barbaric Iron Boots ; 155 ; Quête : Trampled Under Foot
+12259 ; Glinting Steel Dagger ; 155 ; Maître de métier
+3844 ; Green Iron Hauberk ; 155 ; Maître de métier
+3853 ; Moonsteel Broadsword ; 155 ; Vendeur : Zarena Cromwind, Vallée de Strangleronce
+7917 ; Barbaric Iron Gloves ; 160 ; Quête : Joys of Omosh
+6040 ; Golden Scale Bracers ; 160 ; Maître de métier
+250535 ; Hard Gold Bracers ; 160 ; Monstre : Slitherblade Naga, Désolace
+3855 ; Massive Iron Axe ; 160 ; Vendeur : Jaquilina Dramet, Vallée de Strangleronce
+3846 ; Polished Steel Boots ; 160 ; Butin aléatoire
+250605 ; Steel Spear ; 160 ; Monstre : Saltstone Crystalhide, Mille pointes
+17704 ; Edge of Winter ; 165 ; Quête
+3837 ; Golden Scale Coif ; 165 ; Vendeur : Krinkle Goodsteel, Tanaris
+250536 ; Hard Gold Leggings ; 165 ; Monstre : Kurzen Jungle Fighter, Vallée de Strangleronce
+250606 ; Iron Morningstar ; 165 ; Réputation : Centaures Magram honoré, Gorhak
+12260 ; Searing Golden Blade ; 165 ; Butin aléatoire
+6041 ; Steel Weapon Chain ; 165 ; Donjon : Cité submergée
+3845 ; Golden Scale Cuirass ; 170 ; Butin aléatoire
+250537 ; Hard Gold Coif ; 170 ; Monstre : Dustbelcher Warrior, Terres ingrates
+277048 ; Azure Skyforged Helm ; 175 ; Réputation : Kirin Tor amical, Archmage Alvareaux
+277049 ; Azure Skyforged Pauldrons ; 175 ; Réputation : Kirin Tor amical, Archmage Alvareaux
+277040 ; Cloudy Skyforged Helm ; 175 ; Réputation : Cercle terrestre amical, Sutara Plainstalker ; Horde
+277041 ; Cloudy Skyforged Pauldrons ; 175 ; Réputation : Cercle terrestre amical, Sutara Plainstalker ; Horde
+3854 ; Frost Tiger Blade ; 175 ; Butin aléatoire
+3847 ; Golden Scale Boots ; 175 ; Butin aléatoire
+250538 ; Hard Gold Gauntlet ; 175 ; Réputation : Centaures Magram honoré, Gorhak
+250539 ; Hard Gold Pauldrons ; 175 ; Monstre : Crushridge Ogre, Montagnes d'Alterac
+250570 ; Justicar's Gauntlet ; 175 ; Faveur du marchand : Gor'mak, 60 faveurs
+250566 ; Officer's Gauntlet ; 175 ; Faveur du marchand : Gor'mak, 60 faveurs
+250569 ; Prefect's Gauntlet ; 175 ; Faveur du marchand : Gor'mak, 60 faveurs
+250567 ; Sentinel's Gauntlet ; 175 ; Faveur du marchand : Gor'mak, 60 faveurs
+3856 ; Shadow Crescent Axe ; 175 ; Butin aléatoire
+7966 ; Solid Grinding Stone ; 175 ; Maître de métier
+7964 ; Solid Sharpening Stone ; 175 ; Maître de métier
+7965 ; Solid Weightstone ; 175 ; Maître de métier
+7963 ; Steel Breastplate ; 175 ; Maître de métier
+11144 ; Truesilver Rod ; 175 ; Maître de métier
+15871 ; Truesilver Skeleton Key ; 175 ; Maître de métier
+250568 ; Warder's Gauntlet ; 175 ; Faveur du marchand : Gor'mak, 60 faveurs
+9366 ; Golden Scale Gauntlets ; 180 ; Quête : The Origins of Smithing, côté Alliance (plan parfois à l'HV)
+7919 ; Heavy Mithril Gauntlet ; 180 ; Maître de métier
+7918 ; Heavy Mithril Shoulder ; 180 ; Maître de métier
+250607 ; Mithril Shortsword ; 180 ; Monstre : Mirefin Coastrunner, Marécage d'Âprefange
+7941 ; Heavy Mithril Axe ; 185 ; Maître de métier
+7921 ; Heavy Mithril Pants ; 185 ; Butin aléatoire
+7920 ; Mithril Plate Pants ; 185 ; Maître de métier
+7924 ; Mithril Plate Bracers ; 190 ; Vendeur : Gharash, Marais des Chagrins
+7967 ; Mithril Shield Spike ; 190 ; Butin aléatoire
+250608 ; Mithril Warhammer ; 190 ; Vendeur : Martha Wellsworth, Rives Claires, côté Alliance
+7922 ; Steel Plate Helm ; 190 ; Maître de métier
+7942 ; Blue Glittering Axe ; 195 ; Butin aléatoire
+285280 ; Mithril Blacksmith Hammer ; 195 ; Faveur du marchand : Gor'mak, 60 faveurs
+250609 ; Mithril Claws ; 195 ; Monstre : Stonevault Bonesnapper, Terres ingrates
+250610 ; Mithril Claymore ; 195 ; Monstre : Woodpaw Mongrel, Féralas
+7927 ; Ornate Mithril Gloves ; 195 ; Quête : The Great Silver Deceiver
+7926 ; Ornate Mithril Pants ; 195 ; Quête : Smelt On, Smelt Off
+250540 ; Shining Mithril Breastplate ; 195 ; Monstre : Magram Necromancer, Shen'dralas
+250541 ; Shining Mithril Pauldrons ; 195 ; Monstre : Daggerspine Sorceress, Hautes-terres d'Arathi
+9060 ; Inlaid Mithril Cylinder ; 200 ; Écrite par un ingénieur gnome
+250550 ; Justicar's Boots ; 200 ; Donjon : Uldaman
+250546 ; Officer's Boots ; 200 ; Donjon : Uldaman
+7928 ; Ornate Mithril Shoulders ; 200 ; Quête : The Art of the Imbue
+250549 ; Prefect's Boots ; 200 ; Donjon : Souilles de Tranchebauge
+250547 ; Sentinel's Boots ; 200 ; Monstre : Herod, Monastère écarlate
+250542 ; Shining Mithril Boots ; 200 ; Monstre : Stonevault Shaman, Terres ingrates
+250548 ; Warder's Boots ; 200 ; Monstre : Obsidian Sentinel, Uldaman
+7943 ; Wicked Mithril Blade ; 200 ; Butin aléatoire
+7945 ; Big Black Mace ; 205 ; Maître de métier
+7930 ; Heavy Mithril Breastplate ; 205 ; Maître de métier
+7931 ; Mithril Coif ; 205 ; Maître de métier
+7929 ; Orcish War Leggings ; 205 ; Quête : The Old Ways ; Horde
+7933 ; Heavy Mithril Boots ; 210 ; Maître de métier
+250580 ; Justicar's Pauldrons ; 210 ; Faveur du marchand : Gor'mak, 60 faveurs
+7932 ; Mithril Plate Shoulders ; 210 ; Butin aléatoire
+7969 ; Mithril Spurs ; 210 ; Donjon : Maraudon
+250611 ; Mithril Stiletto ; 210 ; Monstre : Lost One Hunter, Marais des Chagrins
+250576 ; Officer's Pauldrons ; 210 ; Faveur du marchand : Gor'mak, 60 faveurs
+250579 ; Prefect's Pauldrons ; 210 ; Faveur du marchand : Gor'mak, 60 faveurs
+250577 ; Sentinel's Pauldrons ; 210 ; Faveur du marchand : Gor'mak, 60 faveurs
+7954 ; The Shatterer ; 210 ; Maître de métier
+250578 ; Warder's Pauldrons ; 210 ; Faveur du marchand : Gor'mak, 60 faveurs
+250612 ; Charged Mithril Battleaxe ; 215 ; Monstre : Gordunni Brute, Féralas
+7944 ; Dazzling Mithril Rapier ; 215 ; Butin aléatoire
+250543 ; Shining Mithril Helm ; 215 ; Monstre : Naga Explorer, Vallée de Strangleronce
+7934 ; Heavy Mithril Helm ; 220 ; Butin aléatoire
+7961 ; Phantom Blade ; 220 ; Maître de métier
+7946 ; Runed Mithril Hammer ; 220 ; Butin aléatoire
+250545 ; Shining Mithril Gauntlet ; 220 ; Monstre : Southsea Pirate, Tanaris
+250544 ; Shining Mithril Pants ; 220 ; Monstre : Witherbark Sadist, Les Hinterlands
+7938 ; Truesilver Gauntlets ; 220 ; Maître de métier
+7959 ; Blight ; 225 ; Maître de métier
+12644 ; Dense Grinding Stone ; 225 ; Maître de métier
+12404 ; Dense Sharpening Stone ; 225 ; Maître de métier
+12643 ; Dense Weightstone ; 225 ; Maître de métier
+250585 ; Justicar's Wristguards ; 225 ; Faveur du marchand : Gor'mak, 90 faveurs
+250581 ; Officer's Wristguards ; 225 ; Faveur du marchand : Gor'mak, 90 faveurs
+250584 ; Prefect's Wristguards ; 225 ; Faveur du marchand : Gor'mak, 90 faveurs
+250582 ; Sentinel's Wristguards ; 225 ; Faveur du marchand : Gor'mak, 90 faveurs
+12405 ; Thorium Armor ; 225 ; Donjon : Temple englouti
+12406 ; Thorium Belt ; 225 ; Butin aléatoire
+250583 ; Warder's Wristguards ; 225 ; Faveur du marchand : Gor'mak, 90 faveurs
+7947 ; Ebon Shiv ; 230 ; Vendeur : Magnus Frostwake, Maleterres de l'ouest
+12408 ; Thorium Bracers ; 230 ; Donjon : Prison d'Alcaz
+7935 ; Ornate Mithril Breastplate ; 235 ; Quête
+12416 ; Radiant Belt ; 235 ; Butin aléatoire
+7960 ; Truesilver Champion ; 235 ; Maître de métier
+250587 ; Blessed Plate Boots ; 240 ; Monstre : Dark Iron Lookout, Gorge des Vents brûlants
+250586 ; Blessed Plate Pauldrons ; 240 ; Monstre : Highborne Apparition, Azshara
+11608 ; Dark Iron Pulverizer ; 240 ; Donjon : Profondeurs de Rochenoire
+12424 ; Imperial Plate Belt ; 240 ; Quête : Imperial Plate Belt
+12428 ; Imperial Plate Shoulders ; 240 ; Quête : Imperial Plate Shoulders
+250565 ; Justicar's Sabatons ; 240 ; Faveur du marchand : Gor'mak, 90 faveurs
+250561 ; Officer's Sabatons ; 240 ; Faveur du marchand : Gor'mak, 90 faveurs
+7936 ; Ornate Mithril Boots ; 240 ; Quête
+7937 ; Ornate Mithril Helm ; 240 ; Quête
+250564 ; Prefect's Sabatons ; 240 ; Faveur du marchand : Gor'mak, 90 faveurs
+250562 ; Sentinel's Sabatons ; 240 ; Faveur du marchand : Gor'mak, 90 faveurs
+7939 ; Truesilver Breastplate ; 240 ; Maître de métier
+250563 ; Warder's Sabatons ; 240 ; Faveur du marchand : Gor'mak, 90 faveurs
+250588 ; Blessed Plate Gauntlet ; 245 ; Monstre : Deadwood Pathfinder, Gangrebois
+11606 ; Dark Iron Mail ; 245 ; Donjon : Profondeurs de Rochenoire
+12425 ; Imperial Plate Bracers ; 245 ; Quête : Imperial Plate Bracer
+12415 ; Radiant Breastplate ; 245 ; Butin aléatoire
+16206 ; Arcanite Rod ; 250 ; Maître de métier
+15872 ; Arcanite Skeleton Key ; 250 ; Maître de métier
+11607 ; Dark Iron Sunderer ; 250 ; Donjon : Profondeurs de Rochenoire
+12774 ; Dawn's Edge ; 250 ; Quête : Snakestone of the Shadow Huntress
+250555 ; Justicar's Gloves ; 250 ; Butin
+250575 ; Justicar's Waistguard ; 250 ; Faveur du marchand : Gor'mak, 90 faveurs
+250551 ; Officer's Gloves ; 250 ; Donjon : Maraudon, Profondeurs de Rochenoire
+250571 ; Officer's Waistguard ; 250 ; Faveur du marchand : Gor'mak, 90 faveurs
+12773 ; Ornate Thorium Handaxe ; 250 ; Vendeur : Magnus Frostwake, Maleterres de l'ouest
+250554 ; Prefect's Gloves ; 250 ; Donjon : Temple englouti
+250574 ; Prefect's Waistguard ; 250 ; Faveur du marchand : Gor'mak, 90 faveurs
+250552 ; Sentinel's Gloves ; 250 ; Donjon : Profondeurs de Rochenoire
+250572 ; Sentinel's Waistguard ; 250 ; Faveur du marchand : Gor'mak, 90 faveurs
+250614 ; Thorium Cestus ; 250 ; Faveur du marchand : Gor'mak, 90 faveurs
+250613 ; Thorium Greatmace ; 250 ; Faveur du marchand : Gor'mak, 90 faveurs
+12645 ; Thorium Shield Spike ; 250 ; Butin aléatoire
+250553 ; Warder's Gloves ; 250 ; Butin
+250573 ; Warder's Waistguard ; 250 ; Faveur du marchand : Gor'mak, 90 faveurs
+12777 ; Blazing Rapier ; 255 ; Quête : Corruption
+250590 ; Blessed Plate Bracers ; 255 ; Monstre : Jadefire Betrayer, Gangrebois
+11605 ; Dark Iron Shoulders ; 255 ; Donjon : Profondeurs de Rochenoire
+12776 ; Enchanted Battlehammer ; 255 ; Quête : Sweet Serenity
+12775 ; Huge Thorium Battleaxe ; 255 ; Vendeur : Magnus Frostwake, Maleterres de l'ouest
+250589 ; Imperial Plate Gauntlets ; 255 ; Monstre : Blood Elf Reclaimer, Azshara
+12409 ; Thorium Boots ; 255 ; Donjon : Bas du Pic Rochenoire
+12410 ; Thorium Helm ; 255 ; Butin aléatoire
+11604 ; Dark Iron Plate ; 260 ; Donjon : Profondeurs de Rochenoire
+12628 ; Demon Forged Breastplate ; 260 ; Quête : The Demon Forge
+12418 ; Radiant Gloves ; 260 ; Butin aléatoire
+12781 ; Serenity ; 260 ; Donjon : Stratholme
+250615 ; Thorium Poleaxe ; 260 ; Donjon : Profondeurs de Rochenoire
+12782 ; Corruption ; 265 ; Donjon : Stratholme (porte de service)
+12625 ; Dawnbringer Shoulders ; 265 ; Butin aléatoire
+12631 ; Fiery Plate Gauntlets ; 265 ; Quête : Fiery Plate Gauntlets
+19051 ; Girdle of the Dawn ; 265 ; Réputation : Aube d'argent honoré, Quartermaster Miranda Breechlock
+12419 ; Radiant Boots ; 265 ; Butin aléatoire
+12792 ; Volcanic Hammer ; 265 ; Monstre : Volchan, Steppes ardentes
+285281 ; Arcanite Blacksmith Hammer ; 270 ; Faveur du marchand : Gor'mak, 90 faveurs
+250592 ; Blessed Plate Belt ; 270 ; Monstre : Plaguebat, Maleterres de l'est
+250591 ; Blessed Plate Leggings ; 270 ; Monstre : Moontouched Owlbeast, Berceau-de-l'Hiver
+250616 ; Bold Dirk ; 270 ; Vendeur : Pexmit, Mont Hyjal
+12426 ; Imperial Plate Boots ; 270 ; Quête : Imperial Plate Boots
+12427 ; Imperial Plate Helm ; 270 ; Quête : Imperial Plate Helm
+12417 ; Radiant Circlet ; 270 ; Butin aléatoire
+250593 ; Blessed Plate Helm ; 275 ; Monstre : Scarlet Sentinel, Maleterres de l'ouest
+12422 ; Imperial Plate Chest ; 275 ; Quête : Imperial Plate Chest
+12611 ; Runic Plate Boots ; 275 ; Monstre : Scarlet Cavalier, Maleterres de l'ouest
+12610 ; Runic Plate Shoulders ; 275 ; Monstre : Strashaz Serpent Guard, Marécage d'Âprefange
+12414 ; Thorium Leggings ; 275 ; Butin aléatoire
+250594 ; Blessed Plate Chest ; 280 ; Monstre : Wormwing Harpy, Mont Hyjal
+12429 ; Imperial Plate Leggings ; 280 ; Quête : Imperial Plate Leggings
+12420 ; Radiant Leggings ; 280 ; Donjon : Bas du Pic Rochenoire
+12612 ; Runic Plate Helm ; 280 ; Monstre : Strashaz Warrior, Marécage d'Âprefange
+275625 ; Clutchlord's Grips ; 285 ; Réputation : Cercle cénarien amical, Vargus
+275622 ; Goregasher Grips ; 285 ; Réputation : Cercle cénarien amical, Vargus
+12613 ; Runic Breastplate ; 285 ; Monstre : Strashaz Myrmidon, Marécage d'Âprefange
+12614 ; Runic Plate Leggings ; 285 ; Monstre : Scarlet Smith, Maleterres de l'ouest
+275626 ; Clutchlord's Support ; 290 ; Réputation : Cercle cénarien honoré, Vargus
+275623 ; Goregasher Support ; 290 ; Réputation : Cercle cénarien honoré, Vargus
+12633 ; Whitesoul Helm ; 290 ; Butin aléatoire
+275627 ; Clutchlord's Stompers ; 295 ; Réputation : Cercle cénarien honoré, Vargus
+275624 ; Goregasher Stompers ; 295 ; Réputation : Cercle cénarien honoré, Vargus
+12798 ; Annihilator ; 300 ; Donjon : Bas du Pic Rochenoire
+12790 ; Arcanite Champion ; 300 ; Donjon : Bas du Pic Rochenoire
+12784 ; Arcanite Reaper ; 300 ; Donjon : Bas du Pic Rochenoire
+279265 ; Azerothium Legplates ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+250618 ; Bagh Nakh ; 300 ; Réputation : Les Grumegueules révéré, Meilosh
+250601 ; Breastplate of Salvation ; 300 ; Donjon : Repaire des Noiregueules
+266145 ; Dark Iron Brazier ; 300 ; Quête : suite du bâton Taldramir
+20550 ; Darkrune Breastplate ; 300 ; Quête : Textes du crépuscule cryptés, Silithus
+20549 ; Darkrune Gauntlets ; 300 ; Quête : Textes du crépuscule cryptés, Silithus
+20551 ; Darkrune Helm ; 300 ; Quête : Textes du crépuscule cryptés, Silithus
+279263 ; Depleted Thorium Sabatons ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+18262 ; Elemental Sharpening Stone ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+12618 ; Enchanted Thorium Breastplate ; 300 ; Quête : Enchanted Thorium Platemail: Volume I
+12620 ; Enchanted Thorium Helm ; 300 ; Quête : Enchanted Thorium Platemail: Volume III
+12619 ; Enchanted Thorium Leggings ; 300 ; Quête : Enchanted Thorium Platemail: Volume II
+250595 ; Enriched Thorium Breastplate ; 300 ; Faveur du marchand : Gor'mak, 120 faveurs
+250597 ; Enriched Thorium Helm ; 300 ; Faveur du marchand : Gor'mak, 120 faveurs
+250596 ; Enriched Thorium Leggings ; 300 ; Faveur du marchand : Gor'mak, 120 faveurs
+279262 ; Evergreen Shield ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+279260 ; Forest Defender's Axe ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+12797 ; Frostguard ; 300 ; Monstre : Foreman Marcrid, Maleterres de l'ouest
+273945 ; Gauntlets of Glory ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+19057 ; Gloves of the Dawn ; 300 ; Réputation : Aube d'argent révéré, Quartermaster Miranda Breechlock
+273947 ; Greaves of Glory ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+279261 ; Greenhammer ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+12796 ; Hammer of the Titans ; 300 ; Donjon : Stratholme (porte de service)
+273949 ; Handguards of Glory ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+12783 ; Heartseeker ; 300 ; Donjon : Stratholme
+279264 ; Heavy Thorium Gauntlets ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+279259 ; Ironwood Blade ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+273914 ; Justice Epaulets ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273909 ; Justice Gauntlets ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273913 ; Justice Gloves ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273911 ; Justice Greaves ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273917 ; Justice Handguards ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273908 ; Justice Leggings ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273916 ; Justice Legguards ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273912 ; Justice Legplates ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273918 ; Justice Pauldrons ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273919 ; Justice Sabatons ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273910 ; Justice Spaulders ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273915 ; Justice Treads ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273948 ; Legguards of Glory ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+250619 ; Legionite Glaive ; 300 ; Faveur du marchand : Gor'mak, 120 faveurs
+273944 ; Legplates of Glory ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+12640 ; Lionheart Helm ; 300 ; Butin aléatoire
+250600 ; Martyr's Legplates ; 300 ; Monstre : Gordok Brute, Hache-Tripes
+279955 ; Master Forge ; 300 ; Donjon : Profondeurs de Rochenoire
+12794 ; Masterwork Stormhammer ; 300 ; Donjon : Bas du Pic Rochenoire
+273950 ; Pauldrons of Glory ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+22384 ; Persuader ; 300 ; Butin aléatoire
+273951 ; Sabatons of Glory ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+22383 ; Sageblade ; 300 ; Butin aléatoire
+273946 ; Shoulders of Glory ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+250599 ; Stalwart Helm ; 300 ; Monstre : Bloodaxe Veteran, Pic Rochenoire
+250617 ; Stormcarver ; 300 ; Réputation : Les Grumegueules révéré, Meilosh
+12639 ; Stronghold Gauntlets ; 300 ; Butin aléatoire
+
+# --- ENCHANTEMENT ---
+[333]
+247786 ; Dust to Motes ; 1 ; Apprise avec le métier
+0 ; Enchant Bracer - Inferior Stamina ; 1 ; Apprise avec le métier
+0 ; Enchant Bracer - Minor Deflect ; 1 ; Apprise avec le métier
+247789 ; Novice's Practice Wand ; 1 ; Apprise avec le métier
+6218 ; Runed Copper Rod ; 1 ; Apprise avec le métier
+20744 ; Minor Wizard Oil ; 5 ; Vendeur : Jessara Cordell, Hurlevent
+11287 ; Lesser Magic Wand ; 10 ; Maître de métier
+0 ; Enchant Chest - Inferior Stamina ; 15 ; Maître de métier
+0 ; Enchant Chest - Minor Intellect ; 20 ; Vendeur : Jessara Cordell
+279976 ; Enchanted Lute ; 20 ; Maître de métier
+0 ; Enchant Chest - Minor Absorption ; 40 ; Maître de métier
+0 ; Enchant Cloak - Minor Resistance ; 45 ; Maître de métier
+0 ; Enchant Bracer - Minor Stamina ; 50 ; Maître de métier
+0 ; Enchant Bracer - Minor Spirit ; 60 ; Donjon : Salle des Thanes, Ruines de Lordaeron
+0 ; Enchant Chest - Lesser Stamina ; 60 ; Maître de métier
+0 ; Enchant Bracer - Minor Intellect ; 70 ; Butin aléatoire
+0 ; Enchant Cloak - Minor Protection ; 70 ; Maître de métier
+11288 ; Greater Magic Wand ; 70 ; Maître de métier
+0 ; Enchant Bracer - Minor Agility ; 80 ; Maître de métier
+0 ; Enchant Bracer - Minor Strength ; 80 ; Butin aléatoire
+0 ; Enchant Chest - Lesser Intellect ; 80 ; Vendeur : Kithas, Orgrimmar
+0 ; Enchant Bracer - Minor Healing Power ; 90 ; Monstre : Dark Strand Cultist, Orneval
+0 ; Enchant Weapon - Minor Beastslayer ; 90 ; Butin aléatoire
+0 ; Enchant Weapon - Minor Striking ; 90 ; Maître de métier
+0 ; Enchant 2H Weapon - Lesser Intellect ; 100 ; Vendeur : Kithas, Orgrimmar
+0 ; Enchant 2H Weapon - Minor Impact ; 100 ; Maître de métier
+6339 ; Runed Silver Rod ; 100 ; Maître de métier
+0 ; Enchant Shield - Minor Stamina ; 105 ; Maître de métier
+0 ; Enchant 2H Weapon - Lesser Spirit ; 110 ; Butin aléatoire
+0 ; Enchant Cloak - Minor Agility ; 110 ; Vendeur : Kulwia, Les Serres-Rocheuses
+0 ; Enchant Cloak - Lesser Protection ; 115 ; Maître de métier
+0 ; Enchant Shield - Lesser Protection ; 115 ; Butin aléatoire
+0 ; Enchant Bracer - Lesser Spirit ; 120 ; Butin aléatoire
+0 ; Enchant Chest - Stamina ; 120 ; Maître de métier
+0 ; Enchant Boots - Minor Agility ; 125 ; Vendeur : Nata Dawnstrider, Les Pitons du Tonnerre
+0 ; Enchant Boots - Minor Stamina ; 125 ; Maître de métier
+0 ; Enchant Cloak - Lesser Fire Resistance ; 125 ; Maître de métier
+0 ; Enchant Bracer - Lesser Stamina ; 130 ; Maître de métier
+0 ; Enchant Shield - Lesser Spirit ; 130 ; Maître de métier
+249396 ; Mystic Mushroom ; 130 ; Faveur du marchand : Beneris, 45 faveurs
+249398 ; Polished Driftwood Icon ; 130 ; Faveur du marchand : Beneris, 45 faveurs
+249397 ; Tenets of the Silver Hand ; 130 ; Faveur du marchand : Beneris, 45 faveurs
+0 ; Enchant Cloak - Lesser Shadow Resistance ; 135 ; Donjon : Kraal de Tranchebauge
+279985 ; Arcane Salvager ; 140 ; Donjon : Ruines de Lordaeron, Dalaran, Kraal de Tranchebauge
+0 ; Enchant Bracer - Lesser Agility ; 140 ; Réputation : Centaures Magram exalté, Gorhak
+0 ; Enchant Bracer - Lesser Strength ; 140 ; Vendeur : Kulwia, Les Serres-Rocheuses
+0 ; Enchant Chest - Lesser Absorption ; 140 ; Maître de métier
+0 ; Enchant Weapon - Insight ; 140 ; Faveur du marchand : Beneris, 45 faveurs
+0 ; Enchant Weapon - Lesser Striking ; 140 ; Maître de métier
+0 ; Enchant Weapon - Recovery ; 140 ; Faveur du marchand : Beneris, 45 faveurs
+0 ; Enchant Weapon - Revelation ; 140 ; Faveur du marchand : Beneris, 45 faveurs
+249392 ; Glimmering Staff ; 140 ; Faveur du marchand : Beneris, 45 faveurs
+249394 ; Orb of Mystic Insight ; 140 ; Faveur du marchand : Beneris, 45 faveurs
+249395 ; Orb of Souls ; 140 ; Faveur du marchand : Beneris, 45 faveurs
+249393 ; Soulstaff ; 140 ; Faveur du marchand : Beneris, 45 faveurs
+0 ; Enchant 2H Weapon - Lesser Impact ; 145 ; Maître de métier
+0 ; Enchant Chest - Intellect ; 145 ; Maître de métier
+0 ; Enchant Gloves - Fishing ; 145 ; Monstre : Torn Fin Muckdweller, Contreforts de Hautebrande
+0 ; Enchant Gloves - Herbalism ; 145 ; Monstre : Blackened Ancient, Les Serres-Rocheuses
+0 ; Enchant Gloves - Mining ; 145 ; Monstre : Dark Iron Saboteur, Les Paluns
+0 ; Enchant Bracer - Lesser Intellect ; 150 ; Maître de métier
+0 ; Enchant Chest - Minor Stats ; 150 ; Maître de métier
+20745 ; Minor Mana Oil ; 150 ; Vendeur : Jessara Cordell, Hurlevent
+11130 ; Runed Golden Rod ; 150 ; Maître de métier
+0 ; Enchant Cloak - Defense ; 155 ; Maître de métier
+0 ; Enchant Shield - Lesser Stamina ; 155 ; Maître de métier
+11289 ; Lesser Mystic Wand ; 155 ; Maître de métier
+0 ; Enchant Boots - Lesser Agility ; 160 ; Maître de métier
+0 ; Enchant Chest - Greater Stamina ; 160 ; Maître de métier
+0 ; Enchant Bracer - Spirit ; 165 ; Maître de métier
+0 ; Enchant Boots - Lesser Stamina ; 170 ; Maître de métier
+0 ; Enchant Bracer - Lesser Deflection ; 170 ; Vendeur : Keena, Hautes-terres d'Arathi
+0 ; Enchant Bracer - Stamina ; 170 ; Maître de métier
+0 ; Enchant Cloak - Fire Resistance ; 175 ; Maître de métier
+0 ; Enchant Weapon - Lesser Beastslayer ; 175 ; Butin aléatoire
+0 ; Enchant Weapon - Lesser Elemental Slayer ; 175 ; Donjon : Gnomeregan
+217287 ; Greater Mystic Wand ; 175 ; Maître de métier
+0 ; Enchant Bracer - Strength ; 180 ; Maître de métier
+0 ; Enchant Shield - Spirit ; 180 ; Maître de métier
+0 ; Enchant Chest - Greater Intellect ; 185 ; Maître de métier
+249144 ; Twisted Nether Wand ; 185 ; Monstre : Boulderfist Magus, Hautes-terres d'Arathi
+0 ; Enchant Boots - Lesser Spirit ; 190 ; Butin aléatoire
+0 ; Enchant Bracer - Agility ; 190 ; Monstre : Mage Hunter, Désolace
+0 ; Enchant Weapon - Winter's Might ; 190 ; Quête
+0 ; Enchant Shield - Lesser Block ; 195 ; Butin aléatoire
+0 ; Enchant Weapon - Striking ; 195 ; Maître de métier
+0 ; Enchant 2H Weapon - Impact ; 200 ; Maître de métier
+0 ; Enchant Chest - Lesser Stats ; 200 ; Maître de métier
+0 ; Enchant Gloves - Skinning ; 200 ; Monstre : Witherbark Headhunter, Hautes-terres d'Arathi
+20746 ; Lesser Wizard Oil ; 200 ; Vendeur : Jessara Cordell, Hurlevent
+11145 ; Runed Truesilver Rod ; 200 ; Maître de métier
+0 ; Enchant Bracer - Lesser Healing Power ; 205 ; Réputation : Centaures Magram exalté, Gorhak
+0 ; Enchant Cloak - Greater Defense ; 205 ; Maître de métier
+0 ; Enchant Cloak - Resistance ; 205 ; Maître de métier
+0 ; Enchant 2H Weapon - Lesser Agility ; 210 ; Monstre : Firemane Scout, Marécage d'Âprefange
+0 ; Enchant Bracer - Intellect ; 210 ; Maître de métier
+0 ; Enchant Gloves - Agility ; 210 ; Maître de métier
+0 ; Enchant Necklace - Agility ; 210 ; Faveur du marchand : Beneris, 120 faveurs
+0 ; Enchant Necklace - Deflection ; 210 ; Faveur du marchand : Beneris, 120 faveurs
+0 ; Enchant Necklace - Healing Power ; 210 ; Faveur du marchand : Beneris, 120 faveurs
+0 ; Enchant Necklace - Spell Power ; 210 ; Faveur du marchand : Beneris, 120 faveurs
+0 ; Enchant Necklace - Strength ; 210 ; Faveur du marchand : Beneris, 120 faveurs
+0 ; Enchant Shield - Stamina ; 210 ; Butin aléatoire
+249442 ; Libram of Invocation ; 210 ; Faveur du marchand : Beneris, 120 faveurs
+249441 ; Talons of Wrath ; 210 ; Faveur du marchand : Beneris, 120 faveurs
+249443 ; Totem of Ancestral Protection ; 210 ; Faveur du marchand : Beneris, 120 faveurs
+249234 ; Dreambough Wand ; 215 ; Monstre : Dustbelcher Ogre Mage, Terres ingrates
+0 ; Enchant Boots - Stamina ; 215 ; Maître de métier
+0 ; Enchant Gloves - Advanced Mining ; 215 ; Monstre : Venture Co. Strip Miner, Vallée de Strangleronce
+249454 ; Dreamstaff ; 220 ; Faveur du marchand : Beneris, 120 faveurs
+0 ; Enchant 2H Weapon - Lesser Strength ; 220 ; Monstre : Hatecrest Sorceress, Féralas
+0 ; Enchant Bracer - Greater Spirit ; 220 ; Butin aléatoire
+0 ; Enchant Chest - Absorption ; 220 ; Faveur du marchand : Beneris, 120 faveurs
+0 ; Enchant Chest - Superior Stamina ; 220 ; Maître de métier
+249453 ; Radiant Staff ; 220 ; Faveur du marchand : Beneris, 120 faveurs
+249455 ; Truesilver Conduit ; 220 ; Faveur du marchand : Beneris, 120 faveurs
+249456 ; Twisting Essence Jar ; 220 ; Faveur du marchand : Beneris, 120 faveurs
+0 ; Enchant Boots - Minor Speed ; 225 ; Maître de métier
+0 ; Enchant Cloak - Lesser Agility ; 225 ; Monstre : Syndicate Assassin, Montagnes d'Alterac
+0 ; Enchant Gloves - Advanced Herbalism ; 225 ; Monstre : Swampwalker, Marais des Chagrins
+0 ; Enchant Gloves - Strength ; 225 ; Maître de métier
+0 ; Enchant Weapon - Demonslaying ; 230 ; Butin aléatoire
+0 ; Enchant Bracer - Deflection ; 235 ; Vendeur : Banalash, Marais des Chagrins
+0 ; Enchant Shield - Frost Resistance ; 235 ; Butin aléatoire
+0 ; Enchant Bracer - Greater Agility ; 240 ; Monstre : Deadwood Gardener, Gangrebois
+0 ; Enchant Bracer - Greater Stamina ; 245 ; Butin aléatoire
+249232 ; Lesser Eternal Wand ; 245 ; Monstre : Muculent Ooze, Cratère d'Un'Goro
+0 ; Enchant Chest - Superior Intellect ; 250 ; Maître de métier
+0 ; Enchant Gloves - Advanced Skinning ; 250 ; Monstre : Spitelash Myrmidon, Azshara
+0 ; Enchant Gloves - Riding Skill ; 250 ; Butin aléatoire
+0 ; Enchant Shield - Greater Spirit ; 250 ; Maître de métier
+12810 ; Enchanted Leather ; 250 ; Maître de métier
+12655 ; Enchanted Thorium Bar ; 250 ; Maître de métier
+20747 ; Lesser Mana Oil ; 250 ; Vendeur : Kania, Silithus
+0 ; Enchant Boots - Agility ; 255 ; Maître de métier
+0 ; Enchant Bracer - Greater Intellect ; 255 ; Monstre : Vilebranch Shadowcaster, Les Hinterlands
+0 ; Enchant 2H Weapon - Greater Impact ; 260 ; Maître de métier
+0 ; Enchant Boots - Greater Stamina ; 260 ; Butin aléatoire
+0 ; Enchant Bracer - Greater Strength ; 260 ; Maître de métier
+249473 ; Dormant Heart of the Mountain ; 265 ; Donjon : Bas du Pic Rochenoire
+0 ; Enchant Chest - Stats ; 265 ; Maître de métier
+0 ; Enchant Cloak - Greater Resistance ; 265 ; Donjon : Temple englouti
+0 ; Enchant Shield - Greater Stamina ; 265 ; Vendeur : Daniel Bartlett, Clairières de Tirisfal
+0 ; Enchant Weapon - Fiery Weapon ; 265 ; Donjon : Profondeurs de Rochenoire
+0 ; Enchant Weapon - Greater Striking ; 265 ; Maître de métier
+249469 ; Frozen Heart of the Mountain ; 265 ; Donjon : Sommet du Pic Rochenoire
+249470 ; Molten Heart of the Mountain ; 265 ; Donjon : Bas du Pic Rochenoire
+11811 ; Smoking Heart of the Mountain ; 265 ; Donjon : Profondeurs de Rochenoire
+0 ; Enchant Bracer - Superior Spirit ; 270 ; Butin aléatoire
+0 ; Enchant Gloves - Greater Agility ; 270 ; Monstre : Legashi Rogue, Azshara
+0 ; Enchant Gloves - Minor Haste ; 270 ; Maître de métier
+249385 ; Brilliant Wand ; 275 ; Faveur du marchand : Beneris, 180 faveurs
+0 ; Enchant Boots - Spirit ; 275 ; Butin aléatoire
+0 ; Enchant Chest - Major Stamina ; 275 ; Vendeur : Qia, Berceau-de-l'Hiver
+249237 ; Greater Eternal Wand ; 275 ; Monstre : Flamekin Torcher, Steppes ardentes
+20750 ; Wizard Oil ; 275 ; Vendeur : Kania, Silithus
+0 ; Enchant Boots - Speed ; 280 ; Faveur du marchand : Beneris, 180 faveurs
+0 ; Enchant Shield - Superior Spirit ; 280 ; Monstre : Scarlet Warder, Maleterres de l'est
+0 ; Enchant Cloak - Superior Defense ; 285 ; Vendeur : Lorelae Wintersong, Reflet-de-Lune
+0 ; Enchant Weapon - Icy Chill ; 285 ; Monstre : Anguished Highborne, Berceau-de-l'Hiver
+0 ; Enchant 2H Weapon - Agility ; 290 ; Réputation : Les Grumegueules amical, Meilosh
+0 ; Enchant 2H Weapon - Strength ; 290 ; Donjon : Scholomance
+0 ; Enchant Bracer - Mana Regeneration ; 290 ; Réputation : Aube d'argent honoré, Quartermaster Miranda Breechlock
+0 ; Enchant Chest - Major Intellect ; 290 ; Monstre : Scarlet Enchanter, Maleterres de l'est
+0 ; Enchant Weapon - Agility ; 290 ; Réputation : Les Grumegueules honoré, Meilosh
+16207 ; Runed Arcanite Rod ; 290 ; Vendeur : Lorelae Wintersong, Reflet-de-Lune
+0 ; Enchant 2H Weapon - Superior Impact ; 295 ; Donjon : Bas du Pic Rochenoire, Sommet du Pic Rochenoire
+0 ; Enchant Boots - Greater Agility ; 295 ; Butin aléatoire
+0 ; Enchant Bracer - Superior Agility ; 295 ; Donjon : Stratholme, Stratholme (porte de service)
+0 ; Enchant Bracer - Superior Strength ; 295 ; Monstre : Deadwind Warlock, Terres foudroyées
+0 ; Enchant Gloves - Greater Strength ; 295 ; Donjon : Bas du Pic Rochenoire
+0 ; Enchant Gloves - Lotus Claw ; 295 ; Réputation : Barkskin Burrow honoré, Dala Fairmaw
+0 ; Enchant Weapon - Unholy Weapon ; 295 ; Donjon : Stratholme, Stratholme (porte de service)
+279987 ; Arcane Forge ; 300 ; Donjon : Terrasse du Façonneur
+0 ; Enchant 2H Weapon - Major Intellect ; 300 ; Donjon : Stratholme, Stratholme (porte de service)
+0 ; Enchant 2H Weapon - Major Spirit ; 300 ; Donjon : Scholomance
+0 ; Enchant 2H Weapon - Mighty Healing Power ; 300 ; Faveur du marchand : Beneris, 240 faveurs
+0 ; Enchant 2H Weapon - Mighty Spell Power ; 300 ; Faveur du marchand : Beneris, 240 faveurs
+0 ; Enchant 2H Weapon - Spellblasting ; 300 ; Faveur du marchand : Beneris, 240 faveurs
+0 ; Enchant Bracer - Greater Spellpower ; 300 ; Faveur du marchand : Beneris, 240 faveurs
+0 ; Enchant Bracer - Healing Power ; 300 ; Réputation : Aube d'argent révéré, Quartermaster Miranda Breechlock
+0 ; Enchant Bracer - Superior Deflection ; 300 ; Faveur du marchand : Beneris, 240 faveurs
+0 ; Enchant Bracer - Superior Intellect ; 300 ; Faveur du marchand : Beneris, 240 faveurs
+0 ; Enchant Bracer - Superior Stamina ; 300 ; Donjon : Terrasse du Façonneur, Stratholme
+0 ; Enchant Chest - Greater Stats ; 300 ; Butin aléatoire
+0 ; Enchant Cloak - Agility ; 300 ; Faveur du marchand : Beneris, 240 faveurs
+0 ; Enchant Cloak - Greater Fire Resistance ; 300 ; Réputation : Cercle cénarien amical, Kania
+0 ; Enchant Cloak - Greater Nature Resistance ; 300 ; Réputation : Cercle cénarien honoré, Kania
+0 ; Enchant Gloves - Arcane Power ; 300 ; Faveur du marchand : Beneris, 240 faveurs
+0 ; Enchant Gloves - Holy Power ; 300 ; Faveur du marchand : Beneris, 240 faveurs
+0 ; Enchant Gloves - Natural Power ; 300 ; Faveur du marchand : Beneris, 240 faveurs
+0 ; Enchant Gloves - Superior Strength ; 300 ; Faveur du marchand : Beneris, 240 faveurs
+0 ; Enchant Off-Hand - Excellent Spirit ; 300 ; Quête : Dust to Dust
+0 ; Enchant Off-Hand - Superior Intellect ; 300 ; Quête : Dust to Dust
+0 ; Enchant Off-Hand - Wisdom ; 300 ; Faveur du marchand : Beneris, 240 faveurs
+0 ; Enchant Shield - Critical Strike ; 300 ; Quête : Dust to Dust
+0 ; Enchant Shield - Excellent Stamina ; 300 ; Quête : Dust to Dust
+0 ; Enchant Weapon - Crusader ; 300 ; Monstre : Scarlet Spellbinder, Maleterres de l'ouest
+0 ; Enchant Weapon - Healing Power ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+0 ; Enchant Weapon - Lifestealing ; 300 ; Donjon : Scholomance
+0 ; Enchant Weapon - Spell Power ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+0 ; Enchant Weapon - Superior Striking ; 300 ; Donjon : Bas du Pic Rochenoire
+279250 ; Idol of Swiftness ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+220606 ; Idol of the Dream ; 300 ; Faveur du marchand : Beneris, 240 faveurs
+279251 ; Idol of the Ursine Twins ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+228175 ; Libram of Holy Alacrity ; 300 ; Faveur du marchand : Beneris, 240 faveurs
+279248 ; Libram of Infusion ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+279247 ; Steadfast Libram ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+279246 ; Torch of Light ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+228176 ; Totem of Thunder ; 300 ; Faveur du marchand : Beneris, 240 faveurs
+279249 ; Totem of Urgency ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+266146 ; Wisplight Lantern ; 300 ; Quête : suite du bâton Taldramir
+
+# --- INGENIERIE ---
+[202]
+8067 ; Crafted Light Shot ; 1 ; Apprise avec le métier
+4357 ; Rough Blasting Powder ; 1 ; Apprise avec le métier
+4358 ; Rough Dynamite ; 1 ; Apprise avec le métier
+279950 ; Reagent Bot ; 20 ; Maître de métier
+260792 ; SAF-T Dynamite ; 25 ; Faveur du marchand : Fizzlefuse, 45 faveurs
+260784 ; SAF-T Tabs ; 25 ; Faveur du marchand : Fizzlefuse, 45 faveurs
+4359 ; Handful of Copper Bolts ; 30 ; Maître de métier
+4360 ; Rough Copper Bomb ; 30 ; Maître de métier
+6219 ; Arclight Spanner ; 50 ; Maître de métier
+4361 ; Copper Tube ; 50 ; Maître de métier
+4362 ; Rough Boomstick ; 50 ; Maître de métier
+260793 ; SAF-T Copper Bomb ; 55 ; Faveur du marchand : Fizzlefuse, 45 faveurs
+4405 ; Crude Scope ; 60 ; Maître de métier
+4363 ; Copper Modulator ; 65 ; Maître de métier
+277132 ; Harvester Override Signalcaster ; 65 ; Quête : Harvesting the Harvesters, côté Alliance ; Alliance
+4364 ; Coarse Blasting Powder ; 75 ; Maître de métier
+4365 ; Coarse Dynamite ; 75 ; Maître de métier
+8068 ; Crafted Heavy Shot ; 75 ; Maître de métier
+4401 ; Mechanical Squirrel ; 75 ; Donjon : Gouffre de Ragefeu, Gnomeregan
+285275 ; Satchel of Copper Bombs ; 85 ; Faveur du marchand : Fizzlefuse, 45 faveurs
+4366 ; Target Dummy ; 85 ; Maître de métier
+4404 ; Silver Contact ; 90 ; Maître de métier
+6714 ; EZ-Thro Dynamite ; 100 ; Donjon : Donjon d'Ombrecroc, Gnomeregan
+260794 ; EZ-Thro Wrap ; 100 ; Faveur du marchand : Fizzlefuse, 45 faveurs
+4368 ; Flying Tiger Goggles ; 100 ; Maître de métier
+6712 ; Practice Lock ; 100 ; Maître de métier
+4367 ; Small Seaforium Charge ; 100 ; Donjon : Gnomeregan
+4371 ; Bronze Tube ; 105 ; Maître de métier
+4369 ; Deadly Blunderbuss ; 105 ; Maître de métier
+4370 ; Large Copper Bomb ; 105 ; Maître de métier
+4406 ; Standard Scope ; 110 ; Maître de métier
+4372 ; Lovingly Crafted Boomstick ; 120 ; Vendeur : Jinky Twizzlefixxit, Mille pointes
+249432 ; Sandpaper ; 120 ; Maître de métier
+4373 ; Shadow Goggles ; 120 ; Donjon : Cavernes des lamentations, Gnomeregan
+4374 ; Small Bronze Bomb ; 120 ; Maître de métier
+274048 ; 9-60 Battery Pack ; 125 ; Donjon : Gnomeregan
+8069 ; Crafted Solid Shot ; 125 ; Maître de métier
+4376 ; Flame Deflector ; 125 ; Donjon : Gnomeregan
+7506 ; Gnomish Universal Remote ; 125 ; Vendeur : Jinky Twizzlefixxit, Mille pointes
+4377 ; Heavy Blasting Powder ; 125 ; Maître de métier
+4378 ; Heavy Dynamite ; 125 ; Maître de métier
+4375 ; Whirring Bronze Gizmo ; 125 ; Maître de métier
+260795 ; EZ-Thro Copper Bomb XL ; 130 ; Faveur du marchand : Fizzlefuse, 45 faveurs
+7189 ; Goblin Rocket Boots ; 130 ; Donjon : Gnomeregan
+4379 ; Silver-plated Shotgun ; 130 ; Maître de métier
+5507 ; Ornate Spyglass ; 135 ; Maître de métier
+4380 ; Big Bronze Bomb ; 140 ; Maître de métier
+269902 ; Hoof-Shaped Foot Pedal ; 140 ; Réputation : Centaures Magram amical, Gorhak
+4381 ; Minor Recombobulator ; 140 ; Vendeur : Fradd Swiftgear, Les Paluns, côté Alliance (plan parfois à l'HV)
+279949 ; Repair Bot ; 140 ; Donjon : Mortemines
+4382 ; Bronze Framework ; 145 ; Maître de métier
+4383 ; Moonsight Rifle ; 145 ; Donjon : Gnomeregan
+260796 ; No Slip SAF-T Padding ; 145 ; Faveur du marchand : Fizzlefuse, 45 faveurs
+260797 ; SAF-T Bronze Bomb ; 145 ; Monstre : Scarlet Scout, Clairières de Tirisfal
+6533 ; Aquadynamic Fish Attractor ; 150 ; Maître de métier
+9312 ; Blue Firework ; 150 ; Vendeur : Gearcutter Cogspinner, Forgefer, côté Alliance (plan parfois à l'HV)
+4384 ; Explosive Sheep ; 150 ; Maître de métier
+10558 ; Gold Power Core ; 150 ; Maître de métier
+9313 ; Green Firework ; 150 ; Vendeur : Gagsprocket, Les Tarides
+4385 ; Green Tinted Goggles ; 150 ; Maître de métier
+9318 ; Red Firework ; 150 ; Vendeur : Sovik, Orgrimmar
+260798 ; SAF-T Jumbo Dynamite ; 150 ; Monstre : Dark Iron Demolitionist, Les Paluns
+4386 ; Ice Deflector ; 155 ; Vendeur : Super-Seller 680, Désolace
+4388 ; Discombobulator Ray ; 160 ; Donjon : Gnomeregan
+4387 ; Iron Strut ; 160 ; Maître de métier
+7148 ; Goblin Jumper Cables ; 165 ; Vendeur : Super-Seller 680, Désolace
+4403 ; Portable Bronze Mortar ; 165 ; Donjon : Gnomeregan
+285276 ; Satchel of Bronze Bombs ; 165 ; Faveur du marchand : Fizzlefuse, 180 faveurs
+4389 ; Gyrochronatom ; 170 ; Maître de métier
+10499 ; Bright-Eye Goggles ; 175 ; Butin aléatoire
+280308 ; Clanking Cord ; 175 ; Faveur du marchand : Fizzlefuse, 180 faveurs
+4391 ; Compact Harvest Reaper Kit ; 175 ; Maître de métier
+280307 ; Gizmo Girdle ; 175 ; Faveur du marchand : Fizzlefuse, 180 faveurs
+10498 ; Gyromatic Micro-Adjustor ; 175 ; Maître de métier
+4390 ; Iron Grenade ; 175 ; Maître de métier
+260799 ; SAF-T Bell ; 175 ; Faveur du marchand : Fizzlefuse, 180 faveurs
+260800 ; Shafety Sheep ; 175 ; Monstre : Venture Co. Miner, Vallée de Strangleronce
+10505 ; Solid Blasting Powder ; 175 ; Maître de métier
+10507 ; Solid Dynamite ; 175 ; Maître de métier
+280306 ; Whimsical Waistwrap ; 175 ; Faveur du marchand : Fizzlefuse, 180 faveurs
+4407 ; Accurate Scope ; 180 ; Vendeur : Super-Seller 680, Désolace
+4392 ; Advanced Target Dummy ; 185 ; Maître de métier
+4393 ; Craftsman's Monocle ; 185 ; Donjon : Gnomeregan
+4852 ; Flash Bomb ; 185 ; Quête : Flash Bomb Recipe
+4394 ; Big Iron Bomb ; 190 ; Maître de métier
+269900 ; Centaur Banner Deployment Device ; 190 ; Réputation : Centaures Magram amical, Gorhak
+260802 ; EZ-Thro Bronze Mortar ; 190 ; Monstre : Boulderfist Shaman, Hautes-terres d'Arathi
+260801 ; EZ-Thro Fireproof Fuse ; 190 ; Faveur du marchand : Fizzlefuse, 180 faveurs
+17716 ; Snowmaster 9000 ; 190 ; Quête
+4395 ; Goblin Land Mine ; 195 ; Donjon : Gnomeregan
+10559 ; Mithril Tube ; 195 ; Maître de métier
+280311 ; Bent Goggles ; 200 ; Faveur du marchand : Fizzlefuse, 180 faveurs
+280313 ; Dented Goggles ; 200 ; Faveur du marchand : Fizzlefuse, 180 faveurs
+18588 ; EZ-Thro Dynamite II ; 200 ; Vendeur : Blizrik Buckshot, Tanaris
+260803 ; EZ-Thro Grenade ; 200 ; Monstre : Shadowforge Geologist, Uldaman
+280310 ; Floppy Goggles ; 200 ; Faveur du marchand : Fizzlefuse, 180 faveurs
+4397 ; Gnomish Cloaking Device ; 200 ; Vendeur : Zan Shivsproket, Montagnes d'Alterac
+4398 ; Large Seaforium Charge ; 200 ; Donjon : Gnomeregan
+4396 ; Mechanical Dragonling ; 200 ; Vendeur
+11590 ; Mechanical Repair Kit ; 200 ; Maître de métier
+280312 ; Stuckbutton Goggles ; 200 ; Faveur du marchand : Fizzlefuse, 180 faveurs
+10560 ; Unstable Trigger ; 200 ; Maître de métier
+10500 ; Fire Goggles ; 205 ; Maître de métier
+10725 ; Gnomish Battle Chicken ; 205 ; Maître de métier
+10645 ; Gnomish Death Ray ; 205 ; Maître de métier
+10545 ; Gnomish Goggles ; 205 ; Maître de métier
+10721 ; Gnomish Harm Prevention Belt ; 205 ; Maître de métier
+10726 ; Gnomish Mind Control Cap ; 205 ; Maître de métier
+10720 ; Gnomish Net-o-Matic Projector ; 205 ; Maître de métier
+10724 ; Gnomish Rocket Boots ; 205 ; Maître de métier
+10716 ; Gnomish Shrink Ray ; 205 ; Maître de métier
+10587 ; Goblin Bomb Dispenser ; 205 ; Maître de métier
+10543 ; Goblin Construction Helmet ; 205 ; Maître de métier
+10727 ; Goblin Dragon Gun ; 205 ; Maître de métier
+10542 ; Goblin Mining Helmet ; 205 ; Maître de métier
+10577 ; Goblin Mortar ; 205 ; Maître ingénieur gobelin
+10644 ; Goblin Rocket Fuel Recipe ; 205 ; Maître de métier
+10588 ; Goblin Rocket Helmet ; 205 ; Maître de métier
+10646 ; Goblin Sapper Charge ; 205 ; Maître de métier
+10713 ; Inlaid Mithril Cylinder Plans ; 205 ; Maître de métier
+11826 ; Lil' Smoky ; 205 ; Donjon : Gnomeregan
+10508 ; Mithril Blunderbuss ; 205 ; Maître de métier
+11825 ; Pet Bombling ; 205 ; Donjon : Gnomeregan
+10586 ; The Big One ; 205 ; Maître de métier
+10577 ; The Mortar: Reloaded ; 205 ; Maître ingénieur gobelin
+10546 ; Deadly Scope ; 210 ; Vendeur : Yuka Screwspigot, Steppes ardentes
+10512 ; Hi-Impact Mithril Slugs ; 210 ; Maître de métier
+10561 ; Mithril Casing ; 215 ; Maître de métier
+10514 ; Mithril Frag Bomb ; 215 ; Maître de métier
+260805 ; SAF-T Bomb ; 215 ; Monstre : Wastewander Thief, Tanaris
+260804 ; SAF-T Casing ; 215 ; Monstre : Dark Iron Geologist, Gorge des Vents brûlants
+10501 ; Catseye Ultra Goggles ; 220 ; Butin aléatoire
+10510 ; Mithril Heavy-bore Rifle ; 220 ; Butin aléatoire
+260807 ; Compact Critter Carrier ; 225 ; Faveur du marchand : Fizzlefuse, 270 faveurs
+260806 ; Emergency Field Cloak ; 225 ; Faveur du marchand : Fizzlefuse, 270 faveurs
+10518 ; Parachute Cloak ; 225 ; Butin aléatoire
+10502 ; Spellpower Goggles Xtreme ; 225 ; Butin aléatoire
+10506 ; Deepdive Helmet ; 230 ; Vendeur
+10503 ; Rose Colored Goggles ; 230 ; Maître de métier
+285277 ; Satchel of Iron Bombs ; 230 ; Faveur du marchand : Fizzlefuse, 270 faveurs
+10562 ; Hi-Explosive Bomb ; 235 ; Maître de métier
+260808 ; EZ-Thro Tru-Trigger ; 240 ; Monstre : Jade Ooze, Les Hinterlands
+10548 ; Sniper Scope ; 240 ; Butin aléatoire
+260809 ; Tru-Trigger Frag Bomb ; 240 ; Monstre : Dunemaul Brute, Tanaris
+10504 ; Green Lens ; 245 ; Maître de métier
+10513 ; Mithril Gyro-Shot ; 245 ; Maître de métier
+15992 ; Dense Blasting Powder ; 250 ; Maître de métier
+18641 ; Dense Dynamite ; 250 ; Maître de métier
+260811 ; Gnomish Army Knife ; 250 ; Faveur du marchand : Fizzlefuse, 270 faveurs
+10576 ; Mithril Mechanical Dragonling ; 250 ; Vendeur : Ruppo Zipcoil, Les Hinterlands
+260810 ; SAF-T Disposable Parachute ; 250 ; Faveur du marchand : Fizzlefuse, 270 faveurs
+15846 ; Salt Shaker ; 250 ; Maître de métier
+19026 ; Snake Burst Firework ; 250 ; Vendeur : Zorbin Fandazzle, Féralas
+18634 ; Gyrofreeze Ice Reflector ; 260 ; Vendeur : Xizzer Fizzbolt, Berceau-de-l'Hiver
+15993 ; Thorium Grenade ; 260 ; Vendeur : Sovik, Orgrimmar
+15995 ; Thorium Rifle ; 260 ; Donjon : Bastion Krol'dok
+15994 ; Thorium Widget ; 260 ; Vendeur : Sovik, Orgrimmar
+18631 ; Truesilver Transformer ; 260 ; Vendeur : Mazk Snipeshot, Vallée de Strangleronce
+284869 ; Unsanctified Grenade ; 260 ; Monstre : Crushridge Warmonger, Montagnes d'Alterac
+18660 ; World Enlarger ; 260 ; Donjon : Profondeurs de Rochenoire
+18645 ; Alarm-O-Bot ; 265 ; Donjon : Profondeurs de Rochenoire
+18587 ; Goblin Jumper Cables XL ; 265 ; Donjon : Profondeurs de Rochenoire
+15996 ; Lifelike Mechanical Toad ; 265 ; Butin aléatoire
+15999 ; Spellpower Goggles Xtreme Plus ; 270 ; Monstre : Spitelash Siren, Azshara
+16004 ; Dark Iron Rifle ; 275 ; Donjon : Profondeurs de Rochenoire
+260812 ; Loot-A-Rang ; 275 ; Faveur du marchand : Fizzlefuse, 270 faveurs
+18637 ; Major Recombobulator ; 275 ; Donjon : Hache-Tripes nord
+16023 ; Masterwork Target Dummy ; 275 ; Vendeur : Xizzer Fizzbolt, Berceau-de-l'Hiver
+18594 ; Powerful Seaforium Charge ; 275 ; Vendeur : Xizzer Fizzbolt, Berceau-de-l'Hiver
+260814 ; SAF-T Clever Dynamite ; 275 ; Monstre : Firegut Ogre, Steppes ardentes
+260813 ; SAF-T Tube ; 275 ; Monstre : Thaurissan Firewalker, Steppes ardentes
+22728 ; Steam Tonk Controller ; 275 ; Vendeur : Gelvas Grimegate
+16000 ; Thorium Tube ; 275 ; Vendeur : Xizzer Fizzbolt, Berceau-de-l'Hiver
+16005 ; Dark Iron Bomb ; 285 ; Donjon : Profondeurs de Rochenoire
+16006 ; Delicate Arcanite Converter ; 285 ; Vendeur : Xizzer Fizzbolt, Berceau-de-l'Hiver
+18984 ; Dimensional Ripper - Everlook ; 285 ; Vendeur
+260815 ; EZ-Thro Shell ; 285 ; Monstre : Deadwind Warlock, Défilé de Deuillevent
+260816 ; EZ-Thro Thorium Grenade ; 285 ; Monstre : Scourge Guard, Maleterres de l'est
+285278 ; Satchel of Dark Iron Bombs ; 285 ; Faveur du marchand : Fizzlefuse, 270 faveurs
+15997 ; Thorium Shells ; 285 ; Donjon : Repaire des Noiregueules
+18986 ; Ultrasafe Transporter - Gadgetzan ; 285 ; Vendeur
+18638 ; Hyper-Radiant Flame Reflector ; 290 ; Donjon : Sommet du Pic Rochenoire
+16008 ; Master Engineer's Goggles ; 290 ; Donjon : Profondeurs de Rochenoire
+16009 ; Voice Amplification Modulator ; 290 ; Donjon : Stratholme, Stratholme (porte de service)
+279989 ; Anarchist's Workbench ; 300 ; Donjon : Stratholme
+16040 ; Arcane Bomb ; 300 ; Butin aléatoire
+16022 ; Arcanite Dragonling ; 300 ; Monstre : Cobalt Mageweaver, Berceau-de-l'Hiver
+260823 ; Dimensional Transporter - Mt. Hyjal ; 300 ; Vendeur : Pexmit, Mont Hyjal
+260821 ; EZ and SAF Field Transporter: Mt. Hyjal ; 300 ; Donjon : Repaire des Noiregueules
+260817 ; EZ-Thro Dark Bomb ; 300 ; Monstre : Abomination, Maleterres de l'est
+260819 ; EZ-Thro Field Transporter: Gadgetzan ; 300 ; Donjon : Scholomance
+260818 ; EZ-Thro Mana Bomb ; 300 ; Monstre : Jaedenar Legionnaire, Gangrebois
+18232 ; Field Repair Bot 74A ; 300 ; Objet à ramasser : Profondeurs de Rochenoire
+16007 ; Flawless Arcanite Rifle ; 300 ; Monstre : Mossflayer Shadowhunter, Maleterres de l'est
+18168 ; Force Reactive Disk ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+260824 ; Gnomish Poultryizer ; 300 ; Faveur du marchand : Fizzlefuse, 360 faveurs
+279273 ; Hyper Deluxe Sniper Rifle Mk XVII ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+266147 ; Moongazer's Lens ; 300 ; Quête : suite du bâton Taldramir
+260820 ; SAF-T Emergency Ripper: Everlook ; 300 ; Monstre : Crimson Inquisitor, Stratholme
+279272 ; SAF-T Ultra Precision Scope ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+260827 ; Stealthman 52 ; 300 ; Faveur du marchand : Fizzlefuse, 360 faveurs
+274387 ; Swiftfeather Arrow ; 300 ; Quête : Choice Ammunition
+274388 ; Swiftstrike Shot ; 300 ; Quête : Choice Ammunition
+18639 ; Ultra-Flash Shadow Reflector ; 300 ; Donjon : Stratholme, Stratholme (porte de service)
+260825 ; Ultralight Goblin Glider ; 300 ; Faveur du marchand : Fizzlefuse, 360 faveurs
+260822 ; Ultrasafe Rechargeable Battery ; 300 ; Faveur du marchand : Fizzlefuse, 360 faveurs
+21277 ; Tranquil Mechanical Yeti ; 320 ; Quête
+
+# --- TRAVAIL DU CUIR ---
+[165]
+2302 ; Handstitched Leather Boots ; 1 ; Apprise avec le métier
+7277 ; Handstitched Leather Bracers ; 1 ; Apprise avec le métier
+7276 ; Handstitched Leather Cloak ; 1 ; Apprise avec le métier
+5957 ; Handstitched Leather Vest ; 1 ; Apprise avec le métier
+2304 ; Light Armor Kit ; 1 ; Apprise avec le métier
+2318 ; Light Leather ; 1 ; Apprise avec le métier
+2303 ; Handstitched Leather Pants ; 15 ; Maître de métier
+279978 ; Camp Tent ; 20 ; Maître de métier
+4237 ; Handstitched Leather Belt ; 25 ; Maître de métier
+7278 ; Light Leather Quiver ; 25 ; Maître de métier
+7279 ; Small Leather Ammo Pouch ; 25 ; Maître de métier
+4231 ; Cured Light Hide ; 30 ; Maître de métier
+277715 ; Light Leather Reagent Bag ; 30 ; Vendeur : Saenorion, Darnassus, côté Alliance
+7280 ; Rugged Leather Pants ; 30 ; Butin aléatoire
+252424 ; Black Whelp Slippers ; 35 ; Maître de métier
+252425 ; Dark Leather Boots ; 35 ; Maître de métier
+2300 ; Embossed Leather Vest ; 35 ; Maître de métier
+5081 ; Kodo Hide Bag ; 35 ; Quête : Kodo Hide Bag
+252427 ; Moonglow Boots ; 35 ; Maître de métier
+252426 ; Murloc Scale Shoes ; 35 ; Maître de métier
+2310 ; Embossed Leather Cloak ; 40 ; Maître de métier
+4239 ; Embossed Leather Gloves ; 40 ; Maître de métier
+2311 ; White Leather Jerkin ; 40 ; Butin aléatoire
+7281 ; Light Leather Bracers ; 45 ; Maître de métier
+277025 ; Azure Gustwoven Belt ; 50 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+277023 ; Azure Gustwoven Bracers ; 50 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+277029 ; Azure Windraveled Armguards ; 50 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+277031 ; Azure Windraveled Strap ; 50 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+277001 ; Cloudy Gustwoven Belt ; 50 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+276999 ; Cloudy Gustwoven Bracers ; 50 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+277005 ; Cloudy Windraveled Armguards ; 50 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+277007 ; Cloudy Windraveled Strap ; 50 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+2309 ; Embossed Leather Boots ; 50 ; Maître de métier
+4242 ; Embossed Leather Pants ; 50 ; Maître de métier
+2308 ; Fine Leather Cloak ; 50 ; Maître de métier
+2312 ; Fine Leather Gloves ; 50 ; Donjon : Gouffre de Ragefeu
+277027 ; Azure Gustwoven Boots ; 55 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+277024 ; Azure Gustwoven Gloves ; 55 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+277033 ; Azure Windraveled Footwraps ; 55 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+277030 ; Azure Windraveled Mitts ; 55 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+277003 ; Cloudy Gustwoven Boots ; 55 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+277000 ; Cloudy Gustwoven Gloves ; 55 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+277009 ; Cloudy Windraveled Footwraps ; 55 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+277006 ; Cloudy Windraveled Mitts ; 55 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+4246 ; Fine Leather Belt ; 55 ; Maître de métier
+277022 ; Azure Gustwoven Harness ; 60 ; Réputation : Nightclaw Druids honoré, Vayn Moongaze
+277026 ; Azure Gustwoven Trousers ; 60 ; Réputation : Nightclaw Druids honoré, Vayn Moongaze
+277028 ; Azure Windraveled Jerkin ; 60 ; Réputation : Nightclaw Druids honoré, Vayn Moongaze
+277032 ; Azure Windraveled Pants ; 60 ; Réputation : Nightclaw Druids honoré, Vayn Moongaze
+252428 ; Brawler's Leather Belt ; 60 ; Faveur du marchand : Pawani, 30 faveurs
+276998 ; Cloudy Gustwoven Harness ; 60 ; Réputation : Nightclaw Druids honoré, Vayn Moongaze
+277002 ; Cloudy Gustwoven Trousers ; 60 ; Réputation : Nightclaw Druids honoré, Vayn Moongaze
+277004 ; Cloudy Windraveled Jerkin ; 60 ; Réputation : Nightclaw Druids honoré, Vayn Moongaze
+277008 ; Cloudy Windraveled Pants ; 60 ; Réputation : Nightclaw Druids honoré, Vayn Moongaze
+252430 ; Defender's Leather Belt ; 60 ; Faveur du marchand : Pawani, 30 faveurs
+4243 ; Fine Leather Tunic ; 60 ; Maître de métier
+252432 ; Stormrider's Leather Belt ; 60 ; Faveur du marchand : Pawani, 30 faveurs
+252431 ; Totemic Leather Belt ; 60 ; Faveur du marchand : Pawani, 30 faveurs
+252429 ; Trapper's Leather Belt ; 60 ; Faveur du marchand : Pawani, 30 faveurs
+252433 ; Wisdom's Leather Belt ; 60 ; Faveur du marchand : Pawani, 30 faveurs
+6466 ; Deviate Scale Cloak ; 65 ; Vendeur : Kalldan Felmoon, Les Tarides
+2307 ; Fine Leather Boots ; 65 ; Butin aléatoire
+6709 ; Moonglow Vest ; 65 ; Quête : Moonglow Vest, côté Alliance (plan parfois à l'HV)
+5780 ; Murloc Scale Belt ; 65 ; Vendeur : Andrew Hilbert, Forêt des Pins argentés
+7282 ; Light Leather Pants ; 70 ; Maître de métier
+5781 ; Murloc Scale Breastplate ; 70 ; Vendeur : Andrew Hilbert, Forêt des Pins argentés
+7283 ; Black Whelp Cloak ; 75 ; Vendeur : Clyde Ranthal, Les Carmines, côté Alliance (plan parfois à l'HV)
+20575 ; Black Whelp Tunic ; 75 ; Vendeur : Amy Davenport, Les Carmines, côté Alliance (plan parfois à l'HV)
+252490 ; Brawler's Leather Armor ; 75 ; Donjon : Gouffre de Ragefeu
+252494 ; Brawler's Leather Gloves ; 75 ; Faveur du marchand : Pawani, 30 faveurs
+4233 ; Cured Medium Hide ; 75 ; Maître de métier
+2317 ; Dark Leather Tunic ; 75 ; Butin aléatoire
+252434 ; Defender's Leather Armor ; 75 ; Donjon : Gouffre de Ragefeu
+252496 ; Defender's Leather Gloves ; 75 ; Faveur du marchand : Pawani, 30 faveurs
+2315 ; Gray Leather Boots ; 75 ; Maître de métier
+4244 ; Hillman's Leather Vest ; 75 ; Butin aléatoire
+2313 ; Medium Armor Kit ; 75 ; Maître de métier
+2319 ; Medium Leather ; 75 ; Maître de métier
+252492 ; Stormrider's Leather Armor ; 75 ; Donjon : Donjon d'Ombrecroc
+252498 ; Stormrider's Leather Gloves ; 75 ; Faveur du marchand : Pawani, 30 faveurs
+252435 ; Totemic Leather Armor ; 75 ; Donjon : Mortemines
+252497 ; Totemic Leather Gloves ; 75 ; Faveur du marchand : Pawani, 30 faveurs
+252491 ; Trapper's Leather Armor ; 75 ; Donjon : Gouffre de Ragefeu
+252495 ; Trapper's Leather Gloves ; 75 ; Faveur du marchand : Pawani, 30 faveurs
+252493 ; Wisdom's Leather Armor ; 75 ; Donjon : Gouffre de Ragefeu
+252499 ; Wisdom's Leather Gloves ; 75 ; Faveur du marchand : Pawani, 30 faveurs
+6467 ; Deviate Scale Gloves ; 80 ; Vendeur : Kalldan Felmoon, Les Tarides
+5958 ; Fine Leather Pants ; 80 ; Donjon : Gouffre de Ragefeu, Salle des Thanes
+252437 ; Forceful Medium Armor Kit ; 80 ; Vendeur, côté Alliance (plan parfois à l'HV)
+252436 ; Mystic Medium Armor Kit ; 80 ; Vendeur, côté Alliance (plan parfois à l'HV)
+252439 ; Brawler's Leather Boots ; 85 ; Faveur du marchand : Pawani, 30 faveurs
+2316 ; Dark Leather Cloak ; 85 ; Maître de métier
+252441 ; Defender's Leather Boots ; 85 ; Faveur du marchand : Pawani, 30 faveurs
+252443 ; Stormrider's Leather Boots ; 85 ; Faveur du marchand : Pawani, 30 faveurs
+252442 ; Totemic Leather Boots ; 85 ; Faveur du marchand : Pawani, 30 faveurs
+252440 ; Trapper's Leather Boots ; 85 ; Faveur du marchand : Pawani, 30 faveurs
+252444 ; Wisdom's Leather Boots ; 85 ; Faveur du marchand : Daniel Stitchsong, 30 faveurs
+5961 ; Dark Leather Pants ; 90 ; Maître de métier
+6468 ; Deviate Scale Belt ; 90 ; Quête : Deviate Eradication
+4248 ; Dark Leather Gloves ; 95 ; Butin aléatoire
+4250 ; Hillman's Belt ; 95 ; Butin aléatoire
+7285 ; Nimble Leather Gloves ; 95 ; Maître de métier
+7284 ; Red Whelp Gloves ; 95 ; Vendeur : Wenna Silkbeard, Les Paluns, côté Alliance (plan parfois à l'HV)
+2314 ; Toughened Leather Armor ; 95 ; Maître de métier
+252504 ; Brawler's Leather Hood ; 100 ; Faveur du marchand : Pawani, 30 faveurs
+252500 ; Brawler's Leather Pants ; 100 ; Donjon : Cavernes des lamentations
+4249 ; Dark Leather Belt ; 100 ; Maître de métier
+252447 ; Defender's Leather Hood ; 100 ; Faveur du marchand : Pawani, 30 faveurs
+252445 ; Defender's Leather Pants ; 100 ; Monstre : Edwin VanCleef, Mortemines
+7348 ; Fletcher's Gloves ; 100 ; Maître de métier
+252506 ; Stormrider's Leather Hood ; 100 ; Faveur du marchand : Pawani, 30 faveurs
+252502 ; Stormrider's Leather Pants ; 100 ; Monstre : Edwin VanCleef, Mortemines
+252448 ; Totemic Leather Hood ; 100 ; Faveur du marchand : Pawani, 30 faveurs
+252446 ; Totemic Leather Pants ; 100 ; Monstre : Edwin VanCleef, Mortemines
+252505 ; Trapper's Leather Hood ; 100 ; Faveur du marchand : Pawani, 30 faveurs
+252501 ; Trapper's Leather Pants ; 100 ; Donjon : Mortemines
+252507 ; Wisdom's Leather Hood ; 100 ; Faveur du marchand : Pawani, 30 faveurs
+252503 ; Wisdom's Leather Pants ; 100 ; Monstre : Edwin VanCleef, Mortemines
+4251 ; Hillman's Shoulders ; 105 ; Maître de métier
+252508 ; Brawler's Leather Tunic ; 110 ; Faveur du marchand : Pawani, 30 faveurs
+252450 ; Defender's Leather Tunic ; 110 ; Faveur du marchand : Pawani, 30 faveurs
+7352 ; Earthen Leather Shoulders ; 110 ; Vendeur : Zixil, Contreforts de Hautebrande
+7349 ; Herbalist's Gloves ; 110 ; Monstre : Shadethicket Raincaller, Orneval
+252449 ; Hillman's Leather Boots ; 110 ; Butin aléatoire
+252510 ; Stormrider's Leather Tunic ; 110 ; Faveur du marchand : Pawani, 30 faveurs
+252451 ; Totemic Leather Tunic ; 110 ; Faveur du marchand : Pawani, 30 faveurs
+4253 ; Toughened Leather Gloves ; 110 ; Maître de métier
+252509 ; Trapper's Leather Tunic ; 110 ; Faveur du marchand : Pawani, 30 faveurs
+252511 ; Wisdom's Leather Tunic ; 110 ; Faveur du marchand : Pawani, 30 faveurs
+4252 ; Dark Leather Shoulders ; 115 ; Butin aléatoire
+7358 ; Pilferer's Gloves ; 115 ; Butin aléatoire
+7359 ; Heavy Earthen Gloves ; 120 ; Butin aléatoire
+4247 ; Hillman's Leather Gloves ; 120 ; Maître de métier
+4254 ; Barbaric Gloves ; 125 ; Donjon : Cavernes des lamentations
+252512 ; Brawler's Leather Helm ; 125 ; Butin
+252516 ; Brawler's Leather Legguards ; 125 ; Faveur du marchand : Pawani, 30 faveurs
+4236 ; Cured Heavy Hide ; 125 ; Maître de métier
+252455 ; Defender's Leather Helm ; 125 ; Monstre : Roogug, Kraal de Tranchebauge
+252457 ; Defender's Leather Kilt ; 125 ; Faveur du marchand : Pawani, 30 faveurs
+4265 ; Heavy Armor Kit ; 125 ; Maître de métier
+4234 ; Heavy Leather ; 125 ; Maître de métier
+7372 ; Heavy Leather Ammo Pouch ; 125 ; Maître de métier
+18662 ; Heavy Leather Ball ; 125 ; Vendeur : Tamar, Orgrimmar
+7371 ; Heavy Quiver ; 125 ; Maître de métier
+3719 ; Hillman's Cloak ; 125 ; Maître de métier
+252514 ; Stormrider's Leather Helm ; 125 ; Butin
+252518 ; Stormrider's Leather Kilt ; 125 ; Faveur du marchand : Pawani, 30 faveurs
+279941 ; Tanning Rack ; 125 ; Donjon : Donjon d'Ombrecroc
+252456 ; Totemic Leather Helm ; 125 ; Monstre : Bosses, Profondeurs de Brassenoire
+252458 ; Totemic Leather Leggings ; 125 ; Faveur du marchand : Pawani, 30 faveurs
+252513 ; Trapper's Leather Helm ; 125 ; Donjon : Profondeurs de Brassenoire
+252517 ; Trapper's Leather Legguards ; 125 ; Faveur du marchand : Pawani, 30 faveurs
+252515 ; Wisdom's Leather Helm ; 125 ; Butin
+252519 ; Wisdom's Leather Leggings ; 125 ; Faveur du marchand : Pawani, 30 faveurs
+18948 ; Barbaric Bracers ; 130 ; Vendeur : Joseph Moore, Clairières de Tirisfal
+4255 ; Green Leather Armor ; 130 ; Vendeur : Vendor-Tron 1000, Désolace
+252453 ; Forceful Heavy Armor Kit ; 135 ; Vendeur : Mahu, Les Pitons du Tonnerre
+4257 ; Green Leather Belt ; 135 ; Maître de métier
+5962 ; Guardian Pants ; 135 ; Maître de métier
+252452 ; Mystic Heavy Armor Kit ; 135 ; Vendeur : Mahu, Les Pitons du Tonnerre
+7373 ; Dusky Leather Leggings ; 140 ; Butin aléatoire
+4456 ; Raptor Hide Belt ; 140 ; Vendeur : Androd Fadran, Hautes-terres d'Arathi, côté Alliance (plan parfois à l'HV)
+4455 ; Raptor Hide Harness ; 140 ; Vendeur : Tunkk, Hautes-terres d'Arathi
+5963 ; Barbaric Leggings ; 145 ; Vendeur : Vendor-Tron 1000, Désolace
+4258 ; Guardian Belt ; 145 ; Butin aléatoire
+5782 ; Thick Murloc Armor ; 145 ; Vendeur : Christoph Jeffcoat, Contreforts de Hautebrande
+5964 ; Barbaric Shoulders ; 150 ; Maître de métier
+7374 ; Dusky Leather Armor ; 150 ; Maître de métier
+7375 ; Green Whelp Armor ; 150 ; Butin aléatoire
+4256 ; Guardian Armor ; 150 ; Donjon : Kraal de Tranchebauge
+252523 ; Mender's Leather Belt ; 150 ; Maître de métier
+252459 ; Prowler's Leather Belt ; 150 ; Maître de métier
+252461 ; Skirmisher's Leather Belt ; 150 ; Maître de métier
+252520 ; Skulker's Leather Belt ; 150 ; Maître de métier
+252522 ; Skycaller's Leather Belt ; 150 ; Maître de métier
+252521 ; Stalker's Leather Belt ; 150 ; Maître de métier
+252460 ; Warden's Leather Belt ; 150 ; Maître de métier
+7377 ; Frost Leather Cloak ; 155 ; Maître de métier
+4259 ; Green Leather Bracers ; 155 ; Maître de métier
+7378 ; Dusky Bracers ; 160 ; Maître de métier
+4262 ; Gem-studded Leather Belt ; 160 ; Vendeur : Rikqiz, Vallée de Strangleronce
+5965 ; Guardian Cloak ; 160 ; Donjon : Souilles de Tranchebauge
+5739 ; Barbaric Harness ; 165 ; Maître de métier
+274490 ; Centaur Hoofwarmers ; 165 ; Réputation : Centaures Magram, Gorhak
+17721 ; Gloves of the Greatfather ; 165 ; Quête
+7386 ; Green Whelp Bracers ; 165 ; Vendeur : Vendor-Tron 1000, Désolace
+5966 ; Guardian Gloves ; 165 ; Maître de métier
+5783 ; Murloc Scale Bracers ; 165 ; Vendeur : Blixrez Goodstitch, Vallée de Strangleronce
+7387 ; Dusky Belt ; 170 ; Maître de métier
+4260 ; Guardian Leather Bracers ; 170 ; Donjon : Kraal de Tranchebauge
+277050 ; Azure Gustwoven Hood ; 175 ; Réputation : Kirin Tor amical, Archmage Alvareaux
+277051 ; Azure Gustwoven Spaulders ; 175 ; Réputation : Kirin Tor amical, Archmage Alvareaux
+277052 ; Azure Windraveled Cover ; 175 ; Réputation : Kirin Tor amical, Archmage Alvareaux
+277053 ; Azure Windraveled Drapes ; 175 ; Réputation : Kirin Tor amical, Archmage Alvareaux
+4264 ; Barbaric Belt ; 175 ; Butin aléatoire
+277042 ; Cloudy Gustwoven Hood ; 175 ; Réputation : Cercle terrestre amical, Sutara Plainstalker ; Horde
+277043 ; Cloudy Gustwoven Spaulders ; 175 ; Réputation : Cercle terrestre amical, Sutara Plainstalker ; Horde
+277044 ; Cloudy Windraveled Cover ; 175 ; Réputation : Cercle terrestre amical, Sutara Plainstalker ; Horde
+277045 ; Cloudy Windraveled Drapes ; 175 ; Réputation : Cercle terrestre amical, Sutara Plainstalker ; Horde
+8174 ; Comfortable Leather Hat ; 175 ; Butin aléatoire
+8172 ; Cured Thick Hide ; 175 ; Maître de métier
+7390 ; Dusky Boots ; 175 ; Butin aléatoire
+252530 ; Mender's Leather Gloves ; 175 ; Faveur du marchand : Pawani, 60 faveurs
+252524 ; Prowler's Leather Gloves ; 175 ; Faveur du marchand : Pawani, 60 faveurs
+18238 ; Shadowskin Gloves ; 175 ; Vendeur : Rikqiz, Vallée de Strangleronce
+252528 ; Skirmisher's Leather Gloves ; 175 ; Faveur du marchand : Pawani, 60 faveurs
+252525 ; Skulker's Leather Gloves ; 175 ; Faveur du marchand : Pawani, 60 faveurs
+252529 ; Skycaller's Leather Gloves ; 175 ; Faveur du marchand : Pawani, 60 faveurs
+252526 ; Stalker's Leather Gloves ; 175 ; Faveur du marchand : Pawani, 60 faveurs
+7391 ; Swift Boots ; 175 ; Butin aléatoire
+8173 ; Thick Armor Kit ; 175 ; Maître de métier
+4304 ; Thick Leather ; 175 ; Maître de métier
+252527 ; Warden's Leather Gloves ; 175 ; Faveur du marchand : Pawani, 60 faveurs
+8176 ; Nightscape Headband ; 180 ; Maître de métier
+8175 ; Nightscape Tunic ; 180 ; Maître de métier
+8187 ; Turtle Scale Gloves ; 180 ; Vendeur : Jangdor Swiftstrider, Féralas
+252463 ; Forceful Thick Armor Kit ; 185 ; Faveur du marchand : Pawani, 60 faveurs
+252462 ; Mystic Thick Armor Kit ; 185 ; Réputation : Centaures Magram exalté, Gorhak
+8192 ; Nightscape Shoulders ; 185 ; Vendeur : Jangdor Swiftstrider, Féralas
+8198 ; Turtle Scale Bracers ; 185 ; Maître de métier
+8189 ; Turtle Scale Breastplate ; 185 ; Maître de métier
+8200 ; Big Voodoo Robe ; 190 ; Butin aléatoire
+8201 ; Big Voodoo Mask ; 195 ; Butin aléatoire
+8205 ; Tough Scorpid Bracers ; 195 ; Monstre : Wastewander Shadow Mage, Tanaris
+8203 ; Tough Scorpid Breastplate ; 195 ; Monstre : Wastewander Bandit, Tanaris
+8210 ; Wild Leather Shoulders ; 195 ; Quête : Wild Leather Shoulders
+252533 ; Mender's Leather Shoes ; 200 ; Donjon : Monastère Écarlate (cathédrale)
+252565 ; Mender's Mail Boots ; 200 ; Monstre : Herod, Monastère écarlate
+252465 ; Prowler's Leather Shoes ; 200 ; Donjon : Souilles de Tranchebauge
+8217 ; Quickdraw Quiver ; 200 ; Maître de métier
+252564 ; Skirmisher's Mail Boots ; 200 ; Donjon : Souilles de Tranchebauge
+252531 ; Skulker's Leather Shoes ; 200 ; Monstre : Herod, Monastère écarlate
+252532 ; Skycaller's Leather Shoes ; 200 ; Donjon : Monastère Écarlate (cathédrale)
+252563 ; Skycaller's Mail Boots ; 200 ; Monstre : Herod, Monastère écarlate
+252562 ; Stalker's Mail Boots ; 200 ; Monstre : Herod, Monastère écarlate
+8218 ; Thick Leather Ammo Pouch ; 200 ; Maître de métier
+8204 ; Tough Scorpid Gloves ; 200 ; Monstre : Wastewander Thief, Tanaris
+252466 ; Warden's Leather Shoes ; 200 ; Donjon : Monastère Écarlate (cathédrale), Uldaman
+8214 ; Wild Leather Helmet ; 200 ; Quête : Wild Leather Helmet
+8211 ; Wild Leather Vest ; 200 ; Quête : Wild Leather Vest
+8195 ; Nightscape Cloak ; 205 ; Monstre : Bristleback Skullcrusher, Shen'dralas
+8193 ; Nightscape Pants ; 205 ; Maître de métier
+8191 ; Turtle Scale Helm ; 205 ; Maître de métier
+252538 ; Mender's Leather Shoulders ; 210 ; Faveur du marchand : Pawani, 60 faveurs
+252569 ; Mender's Mail Shoulders ; 210 ; Faveur du marchand : Pawani, 60 faveurs
+8197 ; Nightscape Boots ; 210 ; Maître de métier
+252534 ; Prowler's Leather Shoulders ; 210 ; Faveur du marchand : Pawani, 60 faveurs
+252568 ; Skirmisher's Mail Shoulders ; 210 ; Faveur du marchand : Pawani, 60 faveurs
+252535 ; Skulker's Leather Shoulders ; 210 ; Faveur du marchand : Pawani, 60 faveurs
+252537 ; Skycaller's Leather Shoulders ; 210 ; Faveur du marchand : Pawani, 60 faveurs
+252567 ; Skycaller's Mail Shoulders ; 210 ; Faveur du marchand : Pawani, 60 faveurs
+252566 ; Stalker's Mail Shoulders ; 210 ; Faveur du marchand : Pawani, 60 faveurs
+8209 ; Tough Scorpid Boots ; 210 ; Monstre : Wastewander Rogue, Tanaris
+8185 ; Turtle Scale Leggings ; 210 ; Maître de métier
+252536 ; Warden's Leather Shoulders ; 210 ; Faveur du marchand : Pawani, 60 faveurs
+8216 ; Big Voodoo Cloak ; 215 ; Donjon : Cité submergée, Zul’Farrak
+8202 ; Big Voodoo Pants ; 215 ; Butin aléatoire
+8207 ; Tough Scorpid Shoulders ; 215 ; Monstre : Wastewander Scofflaw, Tanaris
+8347 ; Dragonscale Gauntlets ; 220 ; Maître de métier
+8206 ; Tough Scorpid Leggings ; 220 ; Monstre : Wastewander Rogue, Tanaris
+8213 ; Wild Leather Boots ; 220 ; Quête : Wild Leather Boots
+8345 ; Wolfshead Helm ; 220 ; Maître de métier
+15407 ; Cured Rugged Hide ; 225 ; Maître de métier
+8346 ; Gauntlets of the Sea ; 225 ; Maître de métier
+252543 ; Mender's Leather Bracers ; 225 ; Faveur du marchand : Pawani, 90 faveurs
+252573 ; Mender's Mail Bracers ; 225 ; Faveur du marchand : Pawani, 90 faveurs
+252539 ; Prowler's Leather Bracers ; 225 ; Faveur du marchand : Pawani, 90 faveurs
+15564 ; Rugged Armor Kit ; 225 ; Maître de métier
+8170 ; Rugged Leather ; 225 ; Maître de métier
+252572 ; Skirmisher's Mail Bracers ; 225 ; Faveur du marchand : Pawani, 90 faveurs
+252540 ; Skulker's Leather Bracers ; 225 ; Faveur du marchand : Pawani, 90 faveurs
+252542 ; Skycaller's Leather Bracers ; 225 ; Faveur du marchand : Pawani, 90 faveurs
+252571 ; Skycaller's Mail Bracers ; 225 ; Faveur du marchand : Pawani, 90 faveurs
+252570 ; Stalker's Mail Bracers ; 225 ; Faveur du marchand : Pawani, 90 faveurs
+8208 ; Tough Scorpid Helm ; 225 ; Monstre : Wastewander Assassin, Tanaris
+252541 ; Warden's Leather Bracers ; 225 ; Faveur du marchand : Pawani, 90 faveurs
+8215 ; Wild Leather Cloak ; 225 ; Quête : Master of the Wild Leather
+8212 ; Wild Leather Leggings ; 225 ; Quête : Wild Leather Leggings
+252575 ; Charged Scorpid Belt ; 230 ; Monstre : Rage Scar Yeti, Féralas
+252574 ; Supple Scorpid Boots ; 230 ; Monstre : Dunemaul Ogre, Tanaris
+252467 ; Blue Suede Shoes ; 235 ; Monstre : Dark Iron Taskmaster, Gorge des Vents brûlants
+252488 ; Forceful Rugged Armor Kit ; 235 ; Vendeur : Jangdor Swiftstrider, Féralas
+15045 ; Green Dragonscale Breastplate ; 235 ; Vendeur : Masat T'andr, Marais des Chagrins, côté Alliance (plan parfois à l'HV)
+252472 ; Mender's Leather Boots ; 235 ; Faveur du marchand : Pawani, 90 faveurs
+252579 ; Mender's Mail Sabatons ; 235 ; Faveur du marchand : Pawani, 90 faveurs
+252487 ; Mystic Rugged Armor Kit ; 235 ; Faveur du marchand : Pawani, 90 faveurs
+252468 ; Prowler's Leather Boots ; 235 ; Faveur du marchand : Pawani, 90 faveurs
+252578 ; Skirmisher's Mail Sabatons ; 235 ; Faveur du marchand : Pawani, 90 faveurs
+252469 ; Skulker's Leather Boots ; 235 ; Faveur du marchand : Pawani, 90 faveurs
+252471 ; Skycaller's Leather Boots ; 235 ; Faveur du marchand : Pawani, 90 faveurs
+252577 ; Skycaller's Mail Sabatons ; 235 ; Faveur du marchand : Pawani, 90 faveurs
+252576 ; Stalker's Mail Sabatons ; 235 ; Faveur du marchand : Pawani, 90 faveurs
+252544 ; Tooled Leather Belt ; 235 ; Monstre : Highborne Apparition, Azshara
+252470 ; Warden's Leather Boots ; 235 ; Faveur du marchand : Pawani, 90 faveurs
+15083 ; Wicked Leather Gauntlets ; 235 ; Vendeur : Werg Thickblade, Clairières de Tirisfal
+252546 ; Blue Suede Gloves ; 240 ; Monstre : Deadwood Warrior, Gangrebois
+252581 ; Charged Scorpid Helm ; 240 ; Monstre : Incendosaur, Gorge des Vents brûlants
+15074 ; Chimeric Gloves ; 240 ; Vendeur
+15076 ; Heavy Scorpid Vest ; 240 ; Monstre : Portal Seeker, Terres foudroyées
+252580 ; Supple Scorpid Leggings ; 240 ; Monstre : Ravasaur, Cratère d'Un'Goro
+252545 ; Tooled Leather Boots ; 240 ; Monstre : Deadwood Shaman, Gangrebois
+15084 ; Wicked Leather Bracers ; 240 ; Monstre : Legashi Rogue, Azshara
+8349 ; Feathered Breastplate ; 245 ; Maître de métier
+15046 ; Green Dragonscale Leggings ; 245 ; Donjon : Temple englouti
+8348 ; Helm of Fire ; 245 ; Maître de métier
+15067 ; Ironfeather Shoulders ; 245 ; Vendeur : Gigget Zipcoil, Les Hinterlands
+15061 ; Living Shoulders ; 245 ; Vendeur : Jangdor Swiftstrider, Féralas
+15091 ; Runic Leather Gauntlets ; 245 ; Butin aléatoire
+15054 ; Volcanic Leggings ; 245 ; Monstre : Firegut Brute, Steppes ardentes
+12624 ; Wildthorn Mail ; 245 ; Butin aléatoire
+252583 ; Charged Scorpid Shoulders ; 250 ; Monstre : Swamp Talker, Marais des Chagrins
+15073 ; Chimeric Boots ; 250 ; Butin aléatoire
+8367 ; Dragonscale Breastplate ; 250 ; Maître de métier
+15071 ; Frostsaber Boots ; 250 ; Vendeur : Qia, Berceau-de-l'Hiver
+15078 ; Heavy Scorpid Gauntlets ; 250 ; Monstre : Blackrock Soldier, Steppes ardentes
+252551 ; Mender's Leather Gauntlets ; 250 ; Monstre : Atal'alarion, Temple englouti
+252477 ; Mender's Leather Waistguard ; 250 ; Faveur du marchand : Pawani, 90 faveurs
+252591 ; Mender's Mail Belt ; 250 ; Faveur du marchand : Pawani, 90 faveurs
+252587 ; Mender's Mail Gauntlets ; 250 ; Donjon : Zul’Farrak
+252547 ; Prowler's Leather Gauntlets ; 250 ; Butin
+252473 ; Prowler's Leather Waistguard ; 250 ; Faveur du marchand : Pawani, 90 faveurs
+15092 ; Runic Leather Bracers ; 250 ; Monstre : Jaedenar Cultist, Gangrebois
+252590 ; Skirmisher's Mail Belt ; 250 ; Faveur du marchand : Pawani, 90 faveurs
+252586 ; Skirmisher's Mail Gauntlets ; 250 ; Donjon : Uldaman
+252548 ; Skulker's Leather Gauntlets ; 250 ; Donjon : Temple englouti
+252474 ; Skulker's Leather Waistguard ; 250 ; Faveur du marchand : Pawani, 90 faveurs
+252550 ; Skycaller's Leather Gauntlets ; 250 ; Donjon : Maraudon
+252476 ; Skycaller's Leather Waistguard ; 250 ; Faveur du marchand : Pawani, 90 faveurs
+252589 ; Skycaller's Mail Belt ; 250 ; Faveur du marchand : Pawani, 90 faveurs
+252585 ; Skycaller's Mail Gauntlets ; 250 ; Butin
+252588 ; Stalker's Mail Belt ; 250 ; Faveur du marchand : Pawani, 90 faveurs
+252584 ; Stalker's Mail Gauntlets ; 250 ; Donjon : Uldaman, Profondeurs de Rochenoire
+15057 ; Stormshroud Pants ; 250 ; Vendeur : Werg Thickblade, Clairières de Tirisfal
+252582 ; Supple Scorpid Bracers ; 250 ; Monstre : Groddoc Thunderer, Féralas
+15064 ; Warbear Harness ; 250 ; Réputation : Les Grumegueules, Meilosh
+252549 ; Warden's Leather Gauntlets ; 250 ; Donjon : Temple englouti
+252475 ; Warden's Leather Waistguard ; 250 ; Faveur du marchand : Pawani, 90 faveurs
+252478 ; Blue Suede Pants ; 255 ; Monstre : Primal Ooze, Cratère d'Un'Goro
+252593 ; Charged Scorpid Bracers ; 255 ; Monstre : Tar Creeper, Cratère d'Un'Goro
+252596 ; Charged Scorpid Gauntlets ; 255 ; Monstre : Skeletal Sorcerer, Maleterres de l'ouest
+15072 ; Chimeric Leggings ; 255 ; Donjon : Bas du Pic Rochenoire
+15082 ; Heavy Scorpid Belt ; 255 ; Butin aléatoire
+252594 ; Heavy Scorpid Boots ; 255 ; Monstre : Shadowsworn Cultist, Terres foudroyées
+15077 ; Heavy Scorpid Bracers ; 255 ; Vendeur : Zannok Hidepiercer, Silithus
+15093 ; Runic Leather Belt ; 255 ; Butin aléatoire
+252595 ; Supple Scorpid Belt ; 255 ; Monstre : Blood Elf Defender, Azshara
+252592 ; Supple Scorpid Shoulders ; 255 ; Monstre : Jaedenar Adept, Gangrebois
+252552 ; Tooled Leather Armor ; 255 ; Vendeur : Pexmit, Mont Hyjal
+15086 ; Wicked Leather Headband ; 255 ; Monstre : Jadefire Trickster, Gangrebois
+15048 ; Blue Dragonscale Breastplate ; 260 ; Vendeur
+252554 ; Blue Suede Shoulders ; 260 ; Monstre : Scarlet Hunter, Maleterres de l'ouest
+252598 ; Charged Scorpid Vest ; 260 ; Monstre : Spitelash Siren, Azshara
+15069 ; Frostsaber Leggings ; 260 ; Monstre : Winterfall Den Watcher, Berceau-de-l'Hiver
+15079 ; Heavy Scorpid Leggings ; 260 ; Monstre : Blackrock Slayer, Steppes ardentes
+15060 ; Living Leggings ; 260 ; Monstre : Deadwood Shaman, Gangrebois
+15056 ; Stormshroud Armor ; 260 ; Monstre : Arkkoran Oracle, Azshara
+252597 ; Supple Scorpid Helm ; 260 ; Monstre : Shadowsworn Adept, Terres foudroyées
+252553 ; Tooled Leather Gauntlets ; 260 ; Monstre : Carrion Vulture, Maleterres de l'ouest
+15053 ; Volcanic Breastplate ; 260 ; Donjon : Bas du Pic Rochenoire
+15065 ; Warbear Woolies ; 260 ; Réputation : Les Grumegueules amical, Meilosh
+252479 ; Wicked Leather Boots ; 260 ; Monstre : Entropic Beast, Gangrebois
+15050 ; Black Dragonscale Breastplate ; 265 ; Vendeur : Plugger Spazzring, Profondeurs de Rochenoire
+252480 ; Blue Suede Armor ; 265 ; Quête : Leather Technique
+15075 ; Chimeric Vest ; 265 ; Butin aléatoire
+19052 ; Dawn Treaders ; 265 ; Réputation : Aube d'argent honoré, Quartermaster Miranda Breechlock
+15063 ; Devilsaur Gauntlets ; 265 ; Vendeur : Nergal, Cratère d'Un'Goro
+19043 ; Heavy Timbermaw Belt ; 265 ; Réputation : Les Grumegueules honoré, Meilosh
+15066 ; Ironfeather Breastplate ; 265 ; Monstre : Vilebranch Hideskinner, Les Hinterlands
+19044 ; Might of the Timbermaw ; 265 ; Réputation : Les Grumegueules honoré, Meilosh
+15094 ; Runic Leather Headband ; 265 ; Vendeur : Jase Farlane, Maleterres de l'est
+252555 ; Tooled Leather Crown ; 265 ; Monstre : Scorching Elemental, Cratère d'Un'Goro
+15087 ; Wicked Leather Pants ; 265 ; Donjon : Stratholme (porte de service)
+15051 ; Black Dragonscale Shoulders ; 270 ; Donjon : Profondeurs de Rochenoire
+15049 ; Blue Dragonscale Shoulders ; 270 ; Monstre : Cliff Breaker, Azshara
+252481 ; Blue Suede Belt ; 270 ; Monstre : Spitelash Battlemaster, Azshara
+252600 ; Charged Scorpid Leggings ; 270 ; Monstre : Unliving Mossflayer, Maleterres de l'est
+15070 ; Frostsaber Gloves ; 270 ; Monstre : Winterfall Totemic, Berceau-de-l'Hiver
+15080 ; Heavy Scorpid Helm ; 270 ; Vendeur : Zannok Hidepiercer, Silithus
+12632 ; Storm Gauntlets ; 270 ; Vendeur : Magnus Frostwake, Maleterres de l'ouest
+15058 ; Stormshroud Shoulders ; 270 ; Monstre : Son of Arkkoroc, Azshara
+252599 ; Supple Scorpid Vest ; 270 ; Vendeur : Pexmit, Mont Hyjal
+252557 ; Tooled Leather Bracers ; 270 ; Monstre : Putrid Gargoyle, Maleterres de l'est
+252556 ; Wicked Leather Shoulders ; 270 ; Monstre : Scourge Soldier, Maleterres de l'est
+252559 ; Blue Suede Bracers ; 275 ; Monstre : Blackrock Soldier, Steppes ardentes
+20296 ; Green Dragonscale Gauntlets ; 275 ; Maître de métier
+15095 ; Runic Leather Pants ; 275 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+252558 ; Tooled Leather Epaulets ; 275 ; Monstre : Flamekin Sprite, Steppes ardentes
+15088 ; Wicked Leather Belt ; 275 ; Donjon : Stratholme, Stratholme (porte de service)
+252482 ; Blue Suede Hat ; 280 ; Monstre : Winterfall Den Watcher, Berceau-de-l'Hiver
+252602 ; Charged Scorpid Boots ; 280 ; Monstre : Deadwind Ogre Mage, Défilé de Deuillevent
+15081 ; Heavy Scorpid Shoulders ; 280 ; Monstre : Blackrock Battlemaster, Steppes ardentes
+252601 ; Supple Scorpid Sabatons ; 280 ; Monstre : Plaguehound, Maleterres de l'est
+252560 ; Tooled Leather Pants ; 280 ; Monstre : Sky Shadow, Défilé de Deuillevent
+15055 ; Volcanic Shoulders ; 280 ; Donjon : Bas du Pic Rochenoire
+15085 ; Wicked Leather Armor ; 280 ; Donjon : Scholomance
+275610 ; Bileblister Claws ; 285 ; Réputation : Cercle cénarien amical, Aendel Windspear
+275619 ; Broodwatcher's Clenchers ; 285 ; Réputation : Cercle cénarien amical, Aendel Windspear
+18258 ; Gordok Ogre Suit ; 285 ; Quête : Hache-Tripes nord
+275613 ; Hivethrasher's Claws ; 285 ; Réputation : Cercle cénarien amical, Aendel Windspear
+15090 ; Runic Leather Armor ; 285 ; Donjon : Scholomance
+15096 ; Runic Leather Shoulders ; 285 ; Donjon : Stratholme, Stratholme (porte de service)
+275616 ; Scalegut Clenchers ; 285 ; Réputation : Cercle cénarien amical, Aendel Windspear
+34086 ; Winter Boots ; 285 ; Vendeur : Penney Copperpinch
+275611 ; Bileblister Girdle ; 290 ; Réputation : Cercle cénarien honoré, Aendel Windspear
+15052 ; Black Dragonscale Leggings ; 290 ; Donjon : Profondeurs de Rochenoire
+275620 ; Broodwatcher's Belt ; 290 ; Réputation : Cercle cénarien honoré, Aendel Windspear
+15062 ; Devilsaur Leggings ; 290 ; Monstre : Glutinous Ooze, Cratère d'Un'Goro
+15068 ; Frostsaber Tunic ; 290 ; Monstre : Winterfall Ursa, Berceau-de-l'Hiver
+18504 ; Girdle of Insight ; 290 ; Donjon : Hache-Tripes nord
+12636 ; Helm of the Great Chief ; 290 ; Butin aléatoire
+275614 ; Hivethrasher's Girdle ; 290 ; Réputation : Cercle cénarien honoré, Aendel Windspear
+15059 ; Living Breastplate ; 290 ; Monstre : Decaying Horror, Maleterres de l'ouest
+18506 ; Mongoose Boots ; 290 ; Donjon : Hache-Tripes nord
+15047 ; Red Dragonscale Breastplate ; 290 ; Donjon : Sommet du Pic Rochenoire
+275617 ; Scalegut Belt ; 290 ; Réputation : Cercle cénarien honoré, Aendel Windspear
+21278 ; Stormshroud Gloves ; 290 ; Monstre : The Windreaver, Silithus
+18508 ; Swift Flight Bracers ; 290 ; Donjon : Hache-Tripes nord
+275612 ; Bileblister Boots ; 295 ; Réputation : Cercle cénarien honoré, Aendel Windspear
+275621 ; Broodwatcher's Treaders ; 295 ; Réputation : Cercle cénarien honoré, Aendel Windspear
+19058 ; Golden Mantle of the Dawn ; 295 ; Réputation : Aube d'argent révéré, Quartermaster Miranda Breechlock
+19048 ; Heavy Timbermaw Boots ; 295 ; Réputation : Les Grumegueules révéré, Meilosh
+275615 ; Hivethrasher's Boots ; 295 ; Réputation : Cercle cénarien honoré, Aendel Windspear
+12641 ; Invulnerable Mail ; 295 ; Donjon : Bas du Pic Rochenoire
+275618 ; Scalegut Treaders ; 295 ; Réputation : Cercle cénarien honoré, Aendel Windspear
+19049 ; Timbermaw Brawlers ; 295 ; Réputation : Les Grumegueules révéré, Meilosh
+252605 ; Black Dragonscale Helm ; 300 ; Donjon : Sommet du Pic Rochenoire
+252604 ; Blue Dragonscale Helm ; 300 ; Monstre : Trash mobs, Terrasse du Façonneur
+18509 ; Chromatic Cloak ; 300 ; Donjon : Hache-Tripes nord
+252483 ; Dawn Armor ; 300 ; Monstre : Gordok Ogre-Mage, Féralas
+266149 ; Drums of Glory ; 300 ; Quête : suite du bâton Taldramir
+279254 ; Elderwild Pants ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+279252 ; Elderwild Waistcord ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+279255 ; Eternity Pauldrons ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+273931 ; Grimstitch Boots ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273929 ; Grimstitch Gloves ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273928 ; Grimstitch Pants ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273930 ; Grimstitch Spaulders ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273895 ; Grovekeeper Boots ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273897 ; Grovekeeper Gauntlets ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273885 ; Grovekeeper Grips ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273893 ; Grovekeeper Handguards ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273888 ; Grovekeeper Kilt ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273896 ; Grovekeeper Leggings ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273892 ; Grovekeeper Legguards ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273890 ; Grovekeeper Mantle ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273889 ; Grovekeeper Mitts ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273894 ; Grovekeeper Pauldrons ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273891 ; Grovekeeper Sandals ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273886 ; Grovekeeper Shoulderpads ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273898 ; Grovekeeper Spaulders ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273887 ; Grovekeeper Stompers ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273899 ; Grovekeeper Treads ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273884 ; Grovekeeper Trousers ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+18510 ; Hide of the Wild ; 300 ; Donjon : Hache-Tripes nord
+252486 ; Ironfeather Leggings ; 300 ; Monstre : Firebrand Invoker, Pic Rochenoire
+252561 ; Living Crown ; 300 ; Monstre : Warpwood Treant, Hache-Tripes
+279257 ; Mourning Handguards ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+279253 ; Outlaw's Collar ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+252606 ; Pristine Scorpid Leggings ; 300 ; Donjon : Scholomance
+252603 ; Red Dragonscale Leggings ; 300 ; Donjon : Stratholme, Stratholme (porte de service)
+279945 ; Sewing Machine ; 300 ; Donjon : Scholomance
+18511 ; Shifting Cloak ; 300 ; Donjon : Hache-Tripes nord
+276541 ; Spiritcaller Boots ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273938 ; Spiritcaller Epaulets ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273937 ; Spiritcaller Gauntlets ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+276539 ; Spiritcaller Gloves ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273939 ; Spiritcaller Greaves ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273933 ; Spiritcaller Grips ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+276538 ; Spiritcaller Kilt ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273932 ; Spiritcaller Leggings ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+276540 ; Spiritcaller Mantle ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273936 ; Spiritcaller Pants ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273934 ; Spiritcaller Spaulders ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273935 ; Spiritcaller Treads ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+252484 ; Timbermaw Tunic ; 300 ; Donjon : Repaire des Noiregueules
+279256 ; Tranquil Wristguards ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+252485 ; Warbear Helm ; 300 ; Monstre : Eldreth Seether, Hache-Tripes
+279258 ; Wild Leather Armor Kit ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+273901 ; Wildstalker's Gauntlets ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273903 ; Wildstalker's Greaves ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273900 ; Wildstalker's Legguards ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273902 ; Wildstalker's Spaulders ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+20295 ; Blue Dragonscale Leggings ; 310 ; Maître de métier
+15138 ; Onyxia Scale Cloak ; 320 ; Quête
+
+# --- COUTURE ---
+[197]
+2996 ; Bolt of Linen Cloth ; 1 ; Apprise avec le métier
+4344 ; Brown Linen Shirt ; 1 ; Apprise avec le métier
+2570 ; Linen Cloak ; 1 ; Apprise avec le métier
+10045 ; Simple Linen Pants ; 1 ; Apprise avec le métier
+2576 ; White Linen Shirt ; 1 ; Maître de métier
+4238 ; Linen Bag ; 5 ; Maître de métier
+253664 ; Linen Reagent Bag ; 5 ; Vendeur : Lohgan Eva, Bois de la Pénombre, côté Alliance (plan parfois à l'HV)
+2568 ; Brown Linen Vest ; 10 ; Maître de métier
+7026 ; Linen Belt ; 15 ; Maître de métier
+279972 ; Faction Banner ; 20 ; Maître de métier
+10046 ; Simple Linen Boots ; 20 ; Maître de métier
+2577 ; Blue Linen Shirt ; 25 ; Maître de métier
+4343 ; Brown Linen Pants ; 25 ; Maître de métier
+6238 ; Brown Linen Robe ; 25 ; Maître de métier
+4307 ; Heavy Linen Gloves ; 25 ; Maître de métier
+2572 ; Red Linen Robe ; 25 ; Butin aléatoire
+2575 ; Red Linen Shirt ; 25 ; Maître de métier
+6786 ; Simple Dress ; 25 ; Maître de métier
+6241 ; White Linen Robe ; 25 ; Maître de métier
+6240 ; Blue Linen Vest ; 35 ; Vendeur : Borya, Orgrimmar
+4308 ; Green Linen Bracers ; 35 ; Maître de métier
+253885 ; Novice Arcanist's Sash ; 35 ; Maître de métier
+253887 ; Novice Ardent's Sash ; 35 ; Maître de métier
+6239 ; Red Linen Vest ; 35 ; Butin aléatoire
+2580 ; Reinforced Linen Cape ; 35 ; Maître de métier
+2578 ; Barbaric Linen Vest ; 40 ; Maître de métier
+2579 ; Green Linen Shirt ; 40 ; Maître de métier
+2569 ; Linen Boots ; 40 ; Maître de métier
+6242 ; Blue Linen Robe ; 45 ; Vendeur : Ranik, Les Tarides
+4309 ; Handstitched Linen Britches ; 45 ; Maître de métier
+277037 ; Azure Stormsewn Cord ; 50 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+277035 ; Azure Stormsewn Cuffs ; 50 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+277013 ; Cloudy Stormsewn Cord ; 50 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+277011 ; Cloudy Stormsewn Cuffs ; 50 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+5762 ; Red Linen Bag ; 50 ; Vendeur : Mahu, Les Pitons du Tonnerre
+10047 ; Simple Kilt ; 50 ; Maître de métier
+4240 ; Woolen Bag ; 50 ; Maître de métier
+277036 ; Azure Stormsewn Handwraps ; 55 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+277039 ; Azure Stormsewn Shoes ; 55 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+2997 ; Bolt of Woolen Cloth ; 55 ; Maître de métier
+277012 ; Cloudy Stormsewn Handwraps ; 55 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+277015 ; Cloudy Stormsewn Shoes ; 55 ; Réputation : Nightclaw Druids amical, Vayn Moongaze
+4312 ; Soft-soled Linen Boots ; 55 ; Maître de métier
+2584 ; Woolen Cape ; 55 ; Maître de métier
+277038 ; Azure Stormsewn Leggings ; 60 ; Réputation : Nightclaw Druids honoré, Vayn Moongaze
+277034 ; Azure Stormsewn Vest ; 60 ; Réputation : Nightclaw Druids honoré, Vayn Moongaze
+277014 ; Cloudy Stormsewn Leggings ; 60 ; Réputation : Nightclaw Druids honoré, Vayn Moongaze
+277010 ; Cloudy Stormsewn Vest ; 60 ; Réputation : Nightclaw Druids honoré, Vayn Moongaze
+253893 ; Flame Boots ; 60 ; Faveur du marchand : Jim'bek, 30 faveurs
+2582 ; Green Woolen Vest ; 60 ; Maître de métier
+4310 ; Heavy Woolen Gloves ; 60 ; Maître de métier
+253897 ; Pearly Boots ; 60 ; Faveur du marchand : Jim'bek, 30 faveurs
+253889 ; Pristine Boots ; 60 ; Faveur du marchand : Jim'bek, 30 faveurs
+253895 ; Shadow Boots ; 60 ; Faveur du marchand : Jim'bek, 30 faveurs
+253899 ; Shining Boots ; 60 ; Faveur du marchand : Jim'bek, 30 faveurs
+253891 ; Silky Boots ; 60 ; Faveur du marchand : Jim'bek, 30 faveurs
+10048 ; Colorful Kilt ; 70 ; Butin aléatoire
+5542 ; Pearl-clasped Cloak ; 70 ; Maître de métier
+2583 ; Woolen Boots ; 70 ; Maître de métier
+253667 ; Woolen Reagent Bag ; 70 ; Vendeur : Lohgan Eva, Bois de la Pénombre, côté Alliance (plan parfois à l'HV)
+6263 ; Blue Overalls ; 75 ; Vendeur : Borya, Orgrimmar
+253905 ; Filigreed Flame Gown ; 75 ; Donjon : Mortemines, Gouffre de Ragefeu
+253909 ; Filigreed Pearly Gown ; 75 ; Donjon : Gouffre de Ragefeu
+253901 ; Filigreed Pristine Gown ; 75 ; Donjon : Mortemines
+253907 ; Filigreed Shadow Gown ; 75 ; Donjon : Gouffre de Ragefeu
+253911 ; Filigreed Shining Gown ; 75 ; Donjon : Mortemines, Donjon d'Ombrecroc
+253903 ; Filigreed Silky Gown ; 75 ; Donjon : Mortemines
+253917 ; Flame Gloves ; 75 ; Faveur du marchand : Jim'bek, 30 faveurs
+4241 ; Green Woolen Bag ; 75 ; Butin aléatoire
+253921 ; Pearly Gloves ; 75 ; Faveur du marchand : Jim'bek, 30 faveurs
+253913 ; Pristine Gloves ; 75 ; Faveur du marchand : Jim'bek, 30 faveurs
+4313 ; Red Woolen Boots ; 75 ; Butin aléatoire
+253919 ; Shadow Gloves ; 75 ; Faveur du marchand : Jim'bek, 30 faveurs
+253923 ; Shining Gloves ; 75 ; Faveur du marchand : Jim'bek, 30 faveurs
+253915 ; Silky Gloves ; 75 ; Faveur du marchand : Jim'bek, 30 faveurs
+2585 ; Gray Woolen Robe ; 80 ; Butin aléatoire
+2587 ; Gray Woolen Shirt ; 80 ; Maître de métier
+4311 ; Heavy Woolen Cloak ; 80 ; Butin aléatoire
+4314 ; Double-stitched Woolen Shoulders ; 85 ; Maître de métier
+253929 ; Flame Sash ; 85 ; Faveur du marchand : Jim'bek, 30 faveurs
+4316 ; Heavy Woolen Pants ; 85 ; Maître de métier
+253933 ; Pearly Sash ; 85 ; Faveur du marchand : Jim'bek, 30 faveurs
+253925 ; Pristine Sash ; 85 ; Faveur du marchand : Jim'bek, 30 faveurs
+253931 ; Shadow Sash ; 85 ; Faveur du marchand : Jim'bek, 30 faveurs
+253935 ; Shining Sash ; 85 ; Faveur du marchand : Jim'bek, 30 faveurs
+253927 ; Silky Sash ; 85 ; Faveur du marchand : Jim'bek, 30 faveurs
+4330 ; Stylish Red Shirt ; 85 ; Maître de métier
+6787 ; White Woolen Dress ; 85 ; Maître de métier
+6264 ; Greater Adept's Robe ; 90 ; Vendeur : Ranik, Les Tarides
+5763 ; Red Woolen Bag ; 90 ; Vendeur : Borya, Orgrimmar
+4315 ; Reinforced Woolen Shoulders ; 95 ; Butin aléatoire
+6384 ; Stylish Blue Shirt ; 95 ; Butin aléatoire
+6385 ; Stylish Green Shirt ; 95 ; Butin aléatoire
+4305 ; Bolt of Silk Cloth ; 100 ; Maître de métier
+253941 ; Filigreed Flame Leggings ; 100 ; Donjon : Prison de Hurlevent, Profondeurs de Brassenoire
+253945 ; Filigreed Pearly Leggings ; 100 ; Butin aléatoire
+253937 ; Filigreed Pristine Leggings ; 100 ; Donjon : Mortemines, Profondeurs de Brassenoire
+253943 ; Filigreed Shadow Leggings ; 100 ; Donjon : Profondeurs de Brassenoire
+253947 ; Filigreed Shining Leggings ; 100 ; Donjon : Mortemines
+253939 ; Filigreed Silky Leggings ; 100 ; Donjon : Profondeurs de Brassenoire, Prison de Hurlevent
+253953 ; Flame Circlet ; 100 ; Faveur du marchand : Jim'bek, 30 faveurs
+253957 ; Pearly Circlet ; 100 ; Faveur du marchand : Jim'bek, 30 faveurs
+4331 ; Phoenix Gloves ; 100 ; Butin aléatoire
+4317 ; Phoenix Pants ; 100 ; Butin aléatoire
+253949 ; Pristine Circlet ; 100 ; Faveur du marchand : Jim'bek, 30 faveurs
+253955 ; Shadow Circlet ; 100 ; Faveur du marchand : Jim'bek, 30 faveurs
+253959 ; Shining Circlet ; 100 ; Faveur du marchand : Jim'bek, 30 faveurs
+253951 ; Silky Circlet ; 100 ; Faveur du marchand : Jim'bek, 30 faveurs
+4320 ; Spidersilk Boots ; 100 ; Maître de métier
+4318 ; Gloves of Meditation ; 105 ; Maître de métier
+4332 ; Bright Yellow Shirt ; 110 ; Vendeur : Danielle Zipstitch, Bois de la Pénombre, côté Alliance ; Alliance
+253965 ; Flame Gown ; 110 ; Faveur du marchand : Jim'bek, 30 faveurs
+5766 ; Lesser Wizard's Robe ; 110 ; Maître de métier
+253969 ; Pearly Gown ; 110 ; Faveur du marchand : Jim'bek, 30 faveurs
+253961 ; Pristine Gown ; 110 ; Faveur du marchand : Jim'bek, 30 faveurs
+253967 ; Shadow Gown ; 110 ; Faveur du marchand : Jim'bek, 30 faveurs
+253971 ; Shining Gown ; 110 ; Faveur du marchand : Jim'bek, 30 faveurs
+253963 ; Silky Gown ; 110 ; Faveur du marchand : Jim'bek, 30 faveurs
+7046 ; Azure Silk Pants ; 115 ; Maître de métier
+4321 ; Spider Silk Slippers ; 115 ; Butin aléatoire
+4319 ; Azure Silk Gloves ; 120 ; Vendeur : Kireena, Désolace
+7048 ; Azure Silk Hood ; 120 ; Maître de métier
+4333 ; Dark Silk Shirt ; 120 ; Vendeur : Super-Seller 680, Désolace
+7047 ; Hands of Darkness ; 120 ; Butin aléatoire
+4324 ; Azure Silk Vest ; 125 ; Maître de métier
+253979 ; Filigreed Flame Circlet ; 125 ; Donjon : Profondeurs de Brassenoire
+253983 ; Filigreed Pearly Circlet ; 125 ; Donjon : Profondeurs de Brassenoire
+253975 ; Filigreed Pristine Circlet ; 125 ; Donjon : Monastère Écarlate (cimetière), Prison de Hurlevent
+253981 ; Filigreed Shadow Circlet ; 125 ; Donjon : Profondeurs de Brassenoire, Gnomeregan
+253985 ; Filigreed Shining Circlet ; 125 ; Donjon : Prison de Hurlevent
+253977 ; Filigreed Silky Circlet ; 125 ; Donjon : Profondeurs de Brassenoire, Prison de Hurlevent
+253991 ; Flame Leggings ; 125 ; Faveur du marchand : Jim'bek, 30 faveurs
+253995 ; Pearly Leggings ; 125 ; Faveur du marchand : Jim'bek, 30 faveurs
+210781 ; Phoenix Bindings ; 125 ; Monstre : Burning Blade Augur, Désolace
+253987 ; Pristine Leggings ; 125 ; Faveur du marchand : Jim'bek, 30 faveurs
+5770 ; Robes of Arcana ; 125 ; Monstre : Dark Strand Voidcaller, Sombrivage
+253993 ; Shadow Leggings ; 125 ; Faveur du marchand : Jim'bek, 30 faveurs
+253997 ; Shining Leggings ; 125 ; Faveur du marchand : Jim'bek, 30 faveurs
+7050 ; Silk Headband ; 125 ; Maître de métier
+253973 ; Silk Reagent Bag ; 125 ; Réputation : Centaures Magram exalté, Gorhak
+253989 ; Silky Leggings ; 125 ; Faveur du marchand : Jim'bek, 30 faveurs
+4245 ; Small Silk Pack ; 125 ; Maître de métier
+7049 ; Truefaith Gloves ; 125 ; Butin aléatoire
+6795 ; White Swashbuckler's Shirt ; 125 ; Maître de métier
+4322 ; Enchanter's Cowl ; 130 ; Vendeur : Super-Seller 680, Désolace
+7065 ; Green Silk Armor ; 130 ; Donjon : Profondeurs de Brassenoire
+7051 ; Earthen Vest ; 135 ; Maître de métier
+4334 ; Formal White Shirt ; 135 ; Maître de métier
+4323 ; Shadow Hood ; 135 ; Butin aléatoire
+7052 ; Azure Silk Belt ; 140 ; Maître de métier
+7053 ; Azure Silk Cloak ; 140 ; Vendeur : Jun'ha, Hautes-terres d'Arathi
+254007 ; Black Slippers ; 140 ; Maître de métier
+4339 ; Bolt of Mageweave ; 140 ; Maître de métier
+4325 ; Boots of the Enchanter ; 140 ; Donjon : Donjon d'Ombrecroc, Gnomeregan
+7055 ; Crimson Silk Belt ; 140 ; Maître de métier
+253999 ; Earthen Leggings ; 140 ; Monstre : Gravelsnout Surveyor, Mille pointes
+254005 ; Fiery Slippers ; 140 ; Maître de métier
+254003 ; Frothing Slippers ; 140 ; Maître de métier
+254001 ; Gilded Slippers ; 140 ; Maître de métier
+254009 ; Golden Slippers ; 140 ; Maître de métier
+5764 ; Green Silk Pack ; 140 ; Butin aléatoire
+254011 ; Radiant Slippers ; 140 ; Maître de métier
+6796 ; Red Swashbuckler's Shirt ; 140 ; Maître de métier
+279943 ; Spinning Wheel ; 140 ; Donjon : Dalaran
+10036 ; Tuxedo Jacket ; 140 ; Vendeur : Millie Gregorian, Fossoyeuse
+10035 ; Tuxedo Pants ; 140 ; Vendeur : Millie Gregorian, Fossoyeuse
+10040 ; White Wedding Dress ; 140 ; Vendeur : Mahu, Les Pitons du Tonnerre
+7056 ; Crimson Silk Cloak ; 145 ; Vendeur : Super-Seller 680, Désolace
+254013 ; Earthen Silk Slippers ; 145 ; Monstre : Witherbark Troll, Hautes-terres d'Arathi
+7057 ; Green Silken Shoulders ; 145 ; Maître de métier
+4328 ; Spider Belt ; 145 ; Butin aléatoire
+5765 ; Black Silk Pack ; 150 ; Monstre : Syndicate Spy, Montagnes d'Alterac
+7058 ; Crimson Silk Vest ; 150 ; Maître de métier
+254015 ; Earthen Silk Hood ; 150 ; Monstre : Slitherblade Sea Witch, Désolace
+215366 ; Invoker's Cord ; 150 ; Vendeur : Borya
+215365 ; Invoker's Mantle ; 150 ; Vendeur : Borya
+4326 ; Long Silken Cloak ; 150 ; Maître de métier
+4335 ; Rich Purple Silk Shirt ; 150 ; Butin aléatoire
+7060 ; Azure Shoulders ; 155 ; Butin aléatoire
+7059 ; Crimson Silk Shoulders ; 155 ; Butin aléatoire
+17723 ; Green Holiday Shirt ; 155 ; Quête
+7054 ; Robe of Power ; 155 ; Maître de métier
+7062 ; Crimson Silk Pantaloons ; 160 ; Maître de métier
+7061 ; Earthen Silk Belt ; 160 ; Donjon : Monastère Écarlate (bibliothèque)
+254017 ; Earthen Silk Gloves ; 160 ; Monstre : Bloodscalp Mystic, Vallée de Strangleronce
+254027 ; Black Handwraps ; 165 ; Faveur du marchand : Jim'bek, 60 faveurs
+4336 ; Black Swashbuckler's Shirt ; 165 ; Vendeur : Narkk, Vallée de Strangleronce
+254019 ; Earthen Silk Cuffs ; 165 ; Monstre : Mirefin Murloc, Marécage d'Âprefange
+254025 ; Fiery Handwraps ; 165 ; Faveur du marchand : Jim'bek, 60 faveurs
+254023 ; Frothing Handwraps ; 165 ; Faveur du marchand : Jim'bek, 60 faveurs
+254021 ; Gilded Handwraps ; 165 ; Monstre : Saltscale Oracle, Vallée de Strangleronce
+254029 ; Golden Handwraps ; 165 ; Faveur du marchand : Jim'bek, 60 faveurs
+4327 ; Icy Cloak ; 165 ; Vendeur : Ghok'kah, Marécage d'Âprefange
+254031 ; Radiant Handwraps ; 165 ; Faveur du marchand : Jim'bek, 60 faveurs
+4329 ; Star Belt ; 165 ; Butin aléatoire
+9999 ; Black Mageweave Leggings ; 170 ; Maître de métier
+9998 ; Black Mageweave Vest ; 170 ; Maître de métier
+7063 ; Crimson Silk Robe ; 170 ; Vendeur : Vizzklick, Tanaris
+254033 ; Earthen Silk Shoulders ; 170 ; Monstre : Dustbelcher Mystic, Terres ingrates
+277054 ; Azure Stormsewn Cowl ; 175 ; Réputation : Kirin Tor amical, Archmage Alvareaux
+277055 ; Azure Stormsewn Epaulets ; 175 ; Réputation : Kirin Tor amical, Archmage Alvareaux
+10001 ; Black Mageweave Robe ; 175 ; Maître de métier
+277046 ; Cloudy Stormsewn Cowl ; 175 ; Réputation : Cercle terrestre amical, Sutara Plainstalker ; Horde
+277047 ; Cloudy Stormsewn Epaulets ; 175 ; Réputation : Cercle terrestre amical, Sutara Plainstalker ; Horde
+7064 ; Crimson Silk Gloves ; 175 ; Maître de métier
+10003 ; Black Mageweave Gloves ; 180 ; Maître de métier
+10056 ; Orange Mageweave Shirt ; 180 ; Maître de métier
+10009 ; Red Mageweave Pants ; 180 ; Butin aléatoire
+10007 ; Red Mageweave Vest ; 180 ; Butin aléatoire
+10008 ; White Bandit Mask ; 180 ; Donjon : Souilles de Tranchebauge
+10052 ; Orange Martial Shirt ; 185 ; Vendeur : Mahu, Les Pitons du Tonnerre
+10011 ; Stormcloth Gloves ; 185 ; Réputation : Centaures Magram exalté, Gorhak
+10010 ; Stormcloth Pants ; 185 ; Monstre : Maraudine Stormer, Désolace
+254043 ; Black Cord ; 190 ; Monstre : Herod, Monastère écarlate
+10026 ; Black Mageweave Boots ; 190 ; Maître de métier
+10024 ; Black Mageweave Headband ; 190 ; Maître de métier
+10027 ; Black Mageweave Shoulders ; 190 ; Maître de métier
+10042 ; Cindercloth Robe ; 190 ; Maître de métier
+10019 ; Dreamweave Gloves ; 190 ; Maître de métier
+10021 ; Dreamweave Vest ; 190 ; Maître de métier
+22246 ; Enchanted Mageweave Pouch ; 190 ; Vendeur : Jessara Cordell, Hurlevent
+254041 ; Fiery Cord ; 190 ; Donjon : Souilles de Tranchebauge, Monastère Écarlate (cathédrale)
+254039 ; Frothing Cord ; 190 ; Donjon : Souilles de Tranchebauge
+254037 ; Gilded Cord ; 190 ; Donjon : Zul’Farrak
+254045 ; Golden Cord ; 190 ; Donjon : Uldaman
+10054 ; Lavender Mageweave Shirt ; 190 ; Vendeur : Borya, Orgrimmar
+10050 ; Mageweave Bag ; 190 ; Maître de métier
+254035 ; Mageweave Reagent Bag ; 190 ; Faveur du marchand : Jim'bek, 60 faveurs
+254047 ; Radiant Cord ; 190 ; Donjon : Monastère Écarlate (cathédrale)
+10018 ; Red Mageweave Gloves ; 190 ; Donjon : Monastère Écarlate (cimetière)
+10002 ; Shadoweave Pants ; 190 ; Maître de métier
+254053 ; Netherflame Shoulders ; 195 ; Faveur du marchand : Jim'bek, 60 faveurs
+254051 ; Netherfroth Shoulders ; 195 ; Faveur du marchand : Jim'bek, 60 faveurs
+254049 ; Nethergeld Shoulders ; 195 ; Faveur du marchand : Jim'bek, 60 faveurs
+254059 ; Netherlight Shoulders ; 195 ; Faveur du marchand : Jim'bek, 60 faveurs
+254055 ; Netherpearl Shoulders ; 195 ; Faveur du marchand : Jim'bek, 60 faveurs
+254057 ; Nethershine Shoulders ; 195 ; Faveur du marchand : Jim'bek, 60 faveurs
+10055 ; Pink Mageweave Shirt ; 195 ; Vendeur : Borya, Orgrimmar
+10051 ; Red Mageweave Bag ; 195 ; Maître de métier
+10029 ; Red Mageweave Shoulders ; 195 ; Butin aléatoire
+10004 ; Shadoweave Robe ; 195 ; Maître de métier
+10053 ; Simple Black Dress ; 195 ; Maître de métier
+10030 ; Admiral's Hat ; 200 ; Vendeur : Cowardly Crosby, Vallée de Strangleronce
+10044 ; Cindercloth Boots ; 200 ; Maître de métier
+10033 ; Red Mageweave Headband ; 200 ; Butin aléatoire
+10025 ; Shadoweave Mask ; 200 ; Quête : The Undermarket
+10032 ; Stormcloth Headband ; 200 ; Monstre : Firemane Flamecaller, Marécage d'Âprefange
+10038 ; Stormcloth Shoulders ; 200 ; Monstre : Glassweb Spider, Gorge des Vents brûlants
+10034 ; Tuxedo Shirt ; 200 ; Vendeur : Millie Gregorian, Fossoyeuse
+14048 ; Bolt of Runecloth ; 205 ; Maître de métier
+10041 ; Dreamweave Circlet ; 205 ; Maître de métier
+254065 ; Netherflame Cuffs ; 205 ; Faveur du marchand : Jim'bek, 60 faveurs
+254063 ; Netherfroth Cuffs ; 205 ; Faveur du marchand : Jim'bek, 60 faveurs
+254061 ; Nethergeld Cuffs ; 205 ; Faveur du marchand : Jim'bek, 60 faveurs
+254071 ; Netherlight Cuffs ; 205 ; Faveur du marchand : Jim'bek, 60 faveurs
+254067 ; Netherpearl Cuffs ; 205 ; Faveur du marchand : Jim'bek, 60 faveurs
+254069 ; Nethershine Cuffs ; 205 ; Faveur du marchand : Jim'bek, 60 faveurs
+10023 ; Shadoweave Gloves ; 205 ; Maître de métier
+10039 ; Stormcloth Boots ; 205 ; Monstre : Hatecrest Serpent Guard, Féralas
+13868 ; Frostweave Robe ; 210 ; Butin aléatoire
+13869 ; Frostweave Tunic ; 210 ; Butin aléatoire
+13856 ; Runecloth Belt ; 210 ; Maître de métier
+10028 ; Shadoweave Shoulders ; 210 ; Maître de métier
+254087 ; Black Waistcord ; 215 ; Faveur du marchand : Jim'bek, 60 faveurs
+14042 ; Cindercloth Vest ; 215 ; Monstre : Twilight Fire Guard, Gorge des Vents brûlants
+254077 ; Earthenweave Cord ; 215 ; Monstre : Vilebranch Soothsayer, Les Hinterlands
+254075 ; Earthenweave Gloves ; 215 ; Monstre : Inferno Elemental, Gorge des Vents brûlants
+254085 ; Fiery Waistcord ; 215 ; Faveur du marchand : Jim'bek, 60 faveurs
+13870 ; Frostweave Gloves ; 215 ; Butin aléatoire
+254083 ; Frothing Waistcord ; 215 ; Faveur du marchand : Jim'bek, 60 faveurs
+254073 ; Ghostweave Cord ; 215 ; Monstre : Haldarr Trickster, Azshara
+254081 ; Gilded Waistcord ; 215 ; Faveur du marchand : Jim'bek, 60 faveurs
+254089 ; Golden Waistcord ; 215 ; Faveur du marchand : Jim'bek, 60 faveurs
+254091 ; Radiant Waistcord ; 215 ; Faveur du marchand : Jim'bek, 60 faveurs
+14046 ; Runecloth Bag ; 215 ; Vendeur : Qia, Berceau-de-l'Hiver
+254079 ; Runecloth Reagent Bag ; 215 ; Faveur du marchand : Jim'bek, 60 faveurs
+13858 ; Runecloth Robe ; 215 ; Vendeur : Darnall, Reflet-de-Lune
+13857 ; Runecloth Tunic ; 215 ; Butin aléatoire
+10031 ; Shadoweave Boots ; 215 ; Maître de métier
+21340 ; Soul Pouch ; 215 ; Vendeur : Vizzklick, Tanaris
+14143 ; Ghostweave Belt ; 220 ; Monstre : Lingering Highborne, Azshara
+13860 ; Runecloth Cloak ; 220 ; Vendeur : Darnall, Reflet-de-Lune
+14101 ; Brightcloth Gloves ; 225 ; Butin aléatoire
+14100 ; Brightcloth Robe ; 225 ; Butin aléatoire
+14043 ; Cindercloth Gloves ; 225 ; Monstre : Twilight Fire Guard, Gorge des Vents brûlants
+254093 ; Earthenweave Boots ; 225 ; Monstre : Elder Rage Scar, Féralas
+14142 ; Ghostweave Gloves ; 225 ; Monstre : Lingering Highborne, Azshara
+14141 ; Ghostweave Vest ; 225 ; Monstre : Unseen Servant, Maleterres de l'est
+14103 ; Brightcloth Cloak ; 230 ; Butin aléatoire
+22251 ; Cenarion Herb Bag ; 230 ; Réputation : Cercle cénarien amical, Mishta
+14044 ; Cindercloth Cloak ; 230 ; Monstre : Thaurissan Firewalker, Steppes ardentes
+22248 ; Enchanted Runecloth Bag ; 230 ; Vendeur : Kania, Silithus
+14107 ; Felcloth Pants ; 230 ; Vendeur : Lorelae Wintersong, Reflet-de-Lune
+14342 ; Mooncloth ; 230 ; Vendeur : Qia, Berceau-de-l'Hiver
+13863 ; Runecloth Gloves ; 230 ; Vendeur : Qia, Berceau-de-l'Hiver
+14132 ; Wizardweave Leggings ; 230 ; Monstre : Dark Summoner, Maleterres de l'est
+254101 ; Black Gloves ; 235 ; Donjon : Profondeurs de Rochenoire
+254113 ; Black Sandals ; 235 ; Faveur du marchand : Jim'bek, 90 faveurs
+14045 ; Cindercloth Pants ; 235 ; Monstre : Thaurissan Firewalker, Steppes ardentes
+14134 ; Cloak of Fire ; 235 ; Monstre : Overmaster Pyron, Gorge des Vents brûlants
+254099 ; Fiery Gloves ; 235 ; Donjon : Profondeurs de Rochenoire
+254111 ; Fiery Sandals ; 235 ; Faveur du marchand : Jim'bek, 90 faveurs
+13871 ; Frostweave Pants ; 235 ; Butin aléatoire
+254097 ; Frothing Gloves ; 235 ; Donjon : Maraudon
+254109 ; Frothing Sandals ; 235 ; Faveur du marchand : Jim'bek, 90 faveurs
+254095 ; Gilded Gloves ; 235 ; Donjon : Profondeurs de Rochenoire
+254107 ; Gilded Sandals ; 235 ; Faveur du marchand : Jim'bek, 90 faveurs
+254103 ; Golden Gloves ; 235 ; Donjon : Zul’Farrak
+254115 ; Golden Sandals ; 235 ; Faveur du marchand : Jim'bek, 90 faveurs
+254105 ; Radiant Gloves ; 235 ; Butin
+254117 ; Radiant Sandals ; 235 ; Faveur du marchand : Jim'bek, 90 faveurs
+13864 ; Runecloth Boots ; 235 ; Vendeur : Darnall, Reflet-de-Lune
+254119 ; Earthenweave Mantle ; 240 ; Monstre : Skeletal Terror, Maleterres de l'ouest
+14108 ; Felcloth Boots ; 240 ; Butin aléatoire
+13865 ; Runecloth Pants ; 240 ; Donjon : Scholomance
+14104 ; Brightcloth Pants ; 245 ; Donjon : Profondeurs de Rochenoire, Bas du Pic Rochenoire
+254125 ; Earthenweave Leggings ; 245 ; Monstre : Irontree Stomper, Gangrebois
+14111 ; Felcloth Hood ; 245 ; Butin aléatoire
+14144 ; Ghostweave Pants ; 245 ; Donjon : Stratholme, Stratholme (porte de service)
+14137 ; Mooncloth Leggings ; 245 ; Butin aléatoire
+14136 ; Robe of Winter Night ; 245 ; Monstre : Cobalt Mageweaver, Berceau-de-l'Hiver
+254121 ; Earthenweave Vest ; 250 ; Monstre : Suffering Highborne, Berceau-de-l'Hiver
+254127 ; Ghostweave Mantle ; 250 ; Monstre : Dreadmaul Warlock, Terres foudroyées
+34087 ; Green Winter Clothes ; 250 ; Vendeur : Nardstrum Copperpinch, Fossoyeuse
+34085 ; Red Winter Clothes ; 250 ; Vendeur : Khole Jinglepocket, Hurlevent
+254123 ; Runecloth Cuffs ; 250 ; Vendeur : Pexmit, Mont Hyjal
+13866 ; Runecloth Headband ; 250 ; Donjon : Stratholme (porte de service)
+19056 ; Argent Boots ; 255 ; Réputation : Aube d'argent honoré, Quartermaster Miranda Breechlock
+22249 ; Big Bag of Enchantment ; 255 ; Donjon : Hache-Tripes ouest
+254131 ; Earthenweave Cuffs ; 255 ; Monstre : Tortured Druid, Silithus
+254129 ; Ghostweave Boots ; 255 ; Monstre : Plague Ravager, Maleterres de l'est
+14155 ; Mooncloth Bag ; 255 ; Butin aléatoire
+254133 ; Mooncloth Reagent Bag ; 255 ; Réputation : Barkskin Burrow honoré, Dala Fairmaw
+19047 ; Wisdom of the Timbermaw ; 255 ; Réputation : Les Grumegueules honoré, Meilosh
+14128 ; Wizardweave Robe ; 255 ; Monstre : Dark Caster, Maleterres de l'est
+254137 ; Earthenweave Crown ; 260 ; Monstre : Searing Ghoul, Maleterres de l'ouest
+21341 ; Felcloth Bag ; 260 ; Source inconnue
+14106 ; Felcloth Robe ; 260 ; Donjon : Bas du Pic Rochenoire
+254135 ; Ghostweave Hood ; 260 ; Monstre : Withered Protector, Gangrebois
+13867 ; Runecloth Shoulders ; 260 ; Donjon : Bas du Pic Rochenoire, Profondeurs de Rochenoire
+14130 ; Wizardweave Turban ; 260 ; Monstre : Dark Caster, Maleterres de l'est
+14112 ; Felcloth Shoulders ; 265 ; Donjon : Bas du Pic Rochenoire, Stratholme, Stratholme (porte de service)
+14138 ; Mooncloth Vest ; 270 ; Butin aléatoire
+18486 ; Mooncloth Robe ; 275 ; Vendeur : Shen'dralar Provisioner, Hache-Tripes
+14139 ; Mooncloth Shoulders ; 275 ; Butin aléatoire
+18413 ; Cloak of Warding ; 280 ; Donjon : Hache-Tripes nord
+18407 ; Felcloth Gloves ; 280 ; Donjon : Hache-Tripes nord
+18408 ; Inferno Gloves ; 280 ; Donjon : Hache-Tripes nord
+14140 ; Mooncloth Circlet ; 280 ; Butin aléatoire
+18409 ; Mooncloth Gloves ; 280 ; Donjon : Hache-Tripes nord
+18258 ; Gordok Ogre Suit ; 285 ; Quête : Hache-Tripes nord
+15802 ; Mooncloth Boots ; 285 ; Quête
+20539 ; Runed Stygian Belt ; 285 ; Quête : Textes du crépuscule cryptés, Silithus
+20537 ; Runed Stygian Boots ; 285 ; Quête : Textes du crépuscule cryptés, Silithus
+20538 ; Runed Stygian Leggings ; 285 ; Monstre : Twilight Geolord, Silithus
+275607 ; Swarmtender's Gloves ; 285 ; Réputation : Cercle cénarien amical, Mishta
+275604 ; Venomspew Gloves ; 285 ; Réputation : Cercle cénarien amical, Mishta
+19059 ; Argent Shoulders ; 290 ; Réputation : Aube d'argent révéré, Quartermaster Miranda Breechlock
+19050 ; Mantle of the Timbermaw ; 290 ; Réputation : Les Grumegueules révéré, Meilosh
+275608 ; Swarmtender's Cord ; 290 ; Réputation : Cercle cénarien honoré, Mishta
+275605 ; Venomspew Cord ; 290 ; Réputation : Cercle cénarien honoré, Mishta
+18405 ; Belt of the Archmage ; 295 ; Donjon : Hache-Tripes nord
+14146 ; Gloves of Spell Mastery ; 295 ; Butin aléatoire
+14152 ; Robe of the Archmage ; 295 ; Donjon : Bas du Pic Rochenoire
+14153 ; Robe of the Void ; 295 ; Donjon : Scholomance
+275609 ; Swarmtender's Footpads ; 295 ; Réputation : Cercle cénarien honoré, Mishta
+14154 ; Truefaith Vestments ; 295 ; Donjon : Stratholme
+275606 ; Venomspew Footpads ; 295 ; Réputation : Cercle cénarien honoré, Mishta
+273927 ; Boots of Conviction ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+14156 ; Bottomless Bag ; 300 ; Butin aléatoire
+254139 ; Bottomless Reagent Bag ; 300 ; Donjon : Stratholme, Stratholme (porte de service)
+279270 ; Cloak of Earth and Sky ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+273943 ; Demonheart Boots ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273941 ; Demonheart Gloves ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273940 ; Demonheart Leggings ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273942 ; Demonheart Spaulders ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+279269 ; Fel Cape ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+279271 ; Felblood Soul Bag ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+273921 ; Gloves of Conviction ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273925 ; Handguards of Conviction ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273924 ; Leggings of Conviction ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+279959 ; Loom ; 300 ; Donjon : Stratholme (porte de service)
+279267 ; Mana-infused Cord ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+273907 ; Manaflare Boots ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273905 ; Manaflare Gloves ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273906 ; Manaflare Mantle ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273904 ; Manaflare Pants ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273922 ; Mantle of Conviction ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273920 ; Pants of Conviction ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+273926 ; Pauldrons of Conviction ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+279268 ; Rime-encrusted Boots ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+279266 ; Robes of Fiery Devastation ; 300 ; Raid : Sommet d'Hyjal, Profondeurs des Saisons
+266150 ; Shroud of Stars ; 300 ; Quête : suite du bâton Taldramir
+273923 ; Treads of Conviction ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
+
+# --- SECOURISME ---
+[129]
+1251 ; Linen Bandage ; 1 ; Apprise avec le métier
+118 ; Minor Healing Potion ; 1 ; Maître de métier
+279968 ; First Aid Kit ; 20 ; Maître de métier
+2581 ; Heavy Linen Bandage ; 40 ; Maître de métier
+858 ; Lesser Healing Potion ; 55 ; Maître de métier
+6452 ; Anti-Venom ; 80 ; Maître de métier
+3530 ; Wool Bandage ; 80 ; Maître de métier
+255716 ; Simple Poultice ; 90 ; Maître de métier
+929 ; Healing Potion ; 110 ; Maître de métier
+3531 ; Heavy Wool Bandage ; 115 ; Maître de métier
+255720 ; Woolen Tourniquet ; 120 ; Maître de métier
+6453 ; Strong Anti-Venom ; 130 ; Butin aléatoire
+255717 ; Clever Poultice ; 140 ; Monstre : Defias Enchanter, Bois de la Pénombre
+279940 ; Toxin Study ; 140 ; Donjon : Donjon d'Ombrecroc
+6450 ; Silk Bandage ; 150 ; Maître de métier
+1710 ; Greater Healing Potion ; 155 ; Monstre : Syndicate Mercenary, Hautes-terres d'Arathi
+6451 ; Heavy Silk Bandage ; 180 ; Vendeur : Balai Lok'Wein, Marécage d'Âprefange
+255721 ; Leather Tourniquet ; 200 ; Monstre : Shadowforge Tunneler, Terres ingrates
+8544 ; Mageweave Bandage ; 210 ; Vendeur : Balai Lok'Wein, Marécage d'Âprefange
+255718 ; Superior Poultice ; 210 ; Monstre : Syndicate Sentry, Montagnes d'Alterac
+255715 ; Potent Anti-Venom ; 215 ; Monstre : Lost One Muckdweller, Marais des Chagrins
+3928 ; Superior Healing Potion ; 215 ; Monstre : Gordunni Shaman, Féralas
+8545 ; Heavy Mageweave Bandage ; 240 ; Maître de métier
+14529 ; Runecloth Bandage ; 260 ; Maître de métier
+255722 ; Surgical Tourniquet ; 265 ; Monstre : Scarlet Trainee, Monastère écarlate
+13446 ; Major Healing Potion ; 275 ; Vendeur : Pexmit, Mont Hyjal
+255719 ; Powerful Poultice ; 280 ; Quête : Transmuted Tincture
+14530 ; Heavy Runecloth Bandage ; 290 ; Maître de métier
+279951 ; Plague Doctor's Laboratory ; 300 ; Donjon : Scholomance
+19440 ; Powerful Anti-Venom ; 300 ; Réputation : Aube d'argent honoré, Quartermaster Miranda Breechlock
+
+# --- MINAGE ---
+[186]
+2840 ; Smelt Copper ; 1 ; Apprise avec le métier
+279960 ; Lodestone ; 20 ; Maître de métier
+2841 ; Smelt Bronze ; 65 ; Maître de métier
+3576 ; Smelt Tin ; 65 ; Maître de métier
+2842 ; Smelt Silver ; 75 ; Maître de métier
+3575 ; Smelt Iron ; 125 ; Maître de métier
+279948 ; Rock Garden ; 140 ; Donjon : Excavations : les Paluns
+3577 ; Smelt Gold ; 155 ; Maître de métier
+3859 ; Smelt Steel ; 165 ; Maître de métier
+3860 ; Smelt Mithril ; 175 ; Maître de métier
+11371 ; Smelt Dark Iron ; 230 ; Quête
+6037 ; Smelt Truesilver ; 230 ; Maître de métier
+12359 ; Smelt Thorium ; 250 ; Maître de métier
+249726 ; Smelt Azerothium ; 275 ; Maître de métier
+279952 ; Molten Foundry ; 300 ; Donjon : Profondeurs de Rochenoire
+251291 ; Smelt Heavy Thorium ; 300 ; Maître de métier
+
+# --- HERBORISTERIE ---
+[182]
+279962 ; Incense Candle ; 20 ; Maître de métier
+279964 ; Greenhouse ; 140 ; Butin
+279947 ; Seed Hybridizer ; 300 ; Butin
+
+# --- DEPECAGE ---
+[393]
+279979 ; Camp Chair ; 20 ; Maître de métier
+279969 ; Field Guide ; 140 ; Butin
+279938 ; Trapper's Workbench ; 300 ; Butin
+
+# --- PECHE ---
+[356]
+279967 ; Fish Bowl ; 20 ; Maître de métier
+279965 ; Fishing Rack ; 140 ; Butin
+279966 ; Fishing Hut ; 300 ; Butin

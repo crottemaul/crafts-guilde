@@ -44,14 +44,14 @@ function Get-Token($id, $secret) {
     return ($web.UploadString($urlToken, 'grant_type=client_credentials') | ConvertFrom-Json).access_token
 }
 
-function Get-Api($chemin, $espace = "profile-forever-$Region") {
+function Get-Api($chemin, $espace = "profile-forever-$Region", $locale = $Langue) {
     # Appelle l'API. Renvoie les donnees, ou $null si la page n'existe pas (404)
     for ($essai = 0; ; $essai++) {
         try {
             $web = New-Object Net.WebClient
             $web.Encoding = [Text.Encoding]::UTF8   # sinon les accents sont abimes
             $web.Headers['Authorization'] = "Bearer $token"
-            $url = "$urlApi${chemin}?namespace=$espace&locale=$Langue"
+            $url = "$urlApi${chemin}?namespace=$espace&locale=$locale"
             return $web.DownloadString($url) | ConvertFrom-Json
         }
         catch {
@@ -314,12 +314,19 @@ function Get-Infobulle($recette, $objet) {
     return "{`"n`":$(Get-Json $nom),`"q`":$(Get-Json $p.quality.type),`"k`":$quantite,`"v`":$([long]$p.sell_price.value),`"l`":[$($l -join ',')],`"r`":[$(@($composants) -join ',')]}"
 }
 
+$recettesLues = @{}
+function Get-Recette($idRecette, $espace) {
+    # La fiche, l'icone et le lien ont besoin de la meme page : on ne la demande qu'une fois
+    if (-not $recettesLues.ContainsKey($idRecette)) { $recettesLues[$idRecette] = Get-Api "/data/wow/recipe/$idRecette" $espace }
+    return $recettesLues[$idRecette]
+}
+
 function Get-Fiche($idMetier, $idRecette) {
     if ($fiches[$idRecette]) { return $fiches[$idRecette] }
     $espace = "static-forever-$Region"
     if ("$($metiersVus[$idMetier].key.href)" -match 'namespace=([^&]+)') { $espace = $Matches[1] }
     try {
-        $recette = Get-Api "/data/wow/recipe/$idRecette" $espace
+        $recette = Get-Recette $idRecette $espace
         if (-not $recette) { return '?' }
         $objet = $null
         $lie = '?'
@@ -385,7 +392,7 @@ function Get-Icone($idMetier, $idRecette) {
     try {
         # L'icone de l'objet fabrique, sinon celle de la recette (enchantements)
         $adresse = ''
-        $idObjet = (Get-Api "/data/wow/recipe/$idRecette" $espace).crafted_item.id
+        $idObjet = (Get-Recette $idRecette $espace).crafted_item.id
         if ($idObjet) { $adresse = Get-AdresseIcone "/data/wow/media/item/$idObjet" $espace }
         if (-not $adresse) { $adresse = Get-AdresseIcone "/data/wow/media/recipe/$idRecette" $espace }
     }
@@ -424,7 +431,7 @@ function Get-IdObjet($idMetier, $idRecette) {
     if ($null -ne $objets[$idRecette]) { return [int]$objets[$idRecette] }
     $espace = "static-forever-$Region"
     if ("$($metiersVus[$idMetier].key.href)" -match 'namespace=([^&]+)') { $espace = $Matches[1] }
-    try { $recette = Get-Api "/data/wow/recipe/$idRecette" $espace } catch { return 0 }
+    try { $recette = Get-Recette $idRecette $espace } catch { return 0 }
     if (-not $recette) { return 0 }
     $objets[$idRecette] = [int]$recette.crafted_item.id
     return $objets[$idRecette]
@@ -517,6 +524,89 @@ if ($lies) { Write-Host "Retires car lies quand ramasses ($($lies.Count)) : $($l
 if ($nonVerifies) { Write-Host "Liaison non verifiee, gardes ($($nonVerifies.Count)) : $($nonVerifies -join ', ')" -ForegroundColor Yellow }
 if ($personne) { Write-Host "Connus de personne pour l'instant ($($personne.Count)) : $($personne -join ', ')" }
 
+# --- 6 ter. Recettes manquantes : presentes en jeu, mais connues de personne ---
+function Get-CleNom($texte) { return ((Get-Cle $texte) -replace '[^a-z0-9]+', ' ').Trim() }   # "Off Hand" = "Off-Hand"
+function Get-Camp {
+    # HORDE ou ALLIANCE, d'apres la fiche de la guilde ; '' si Blizzard ne le dit pas
+    $camp = "$($roster.guild.faction.type)"
+    if (-not $camp) { try { $camp = "$((Get-Api "/data/wow/guild/$([Uri]::EscapeDataString($slug))").faction.type)" } catch { } }
+    return $camp.ToUpperInvariant()
+}
+function Find-Manquantes {
+    # recettes_disponibles.txt dit ce qui existe vraiment en jeu : le catalogue de Blizzard,
+    # lui, contient aussi des recettes d'autres versions ou de raids pas encore ouverts.
+    $fichierDispo = Join-Path $PSScriptRoot 'recettes_disponibles.txt'
+    if (-not (Test-Path $fichierDispo)) { Write-Host 'recettes_disponibles.txt absent : pas de recettes manquantes.' -ForegroundColor Yellow; return }
+    $camp = Get-Camp
+    Write-Host "Camp de la guilde : $(if ($camp) { $camp } else { 'inconnu, aucun tri par camp' })"
+    $dispo = @{}
+    $idMetier = ''
+    $autreCamp = 0
+    foreach ($ligne in (Read-Liste $fichierDispo)) {
+        if ($ligne -match '^\[(\d+)\]$') { $idMetier = $Matches[1]; $dispo[$idMetier] = New-Object Collections.Generic.List[object]; continue }
+        $c = @($ligne -split '\s*;\s*')
+        if (-not $idMetier -or $c.Count -lt 2 -or $c[0] -notmatch '^\d+$') { Write-Host "Ligne ignoree dans recettes_disponibles.txt : $ligne" -ForegroundColor Yellow; continue }
+        $dispo[$idMetier].Add([pscustomobject]@{ Objet = [int]$c[0]; Nom = $c[1]; Cle = Get-CleNom $c[1]; Niveau = [int]"0$($c[2])"; Source = "$($c[3])"; Camp = "$($c[4])".ToUpperInvariant(); Vu = $false })
+    }
+
+    $introuvables = @(); $exclues = 0
+    foreach ($idMetier in @($dispo.Keys | Where-Object { $metiersVus[$_] })) {
+        $espace = "static-forever-$Region"
+        if ("$($metiersVus[$idMetier].key.href)" -match 'namespace=([^&]+)') { $espace = $Matches[1] }
+        # Tout le catalogue du metier, avec les noms anglais
+        $catalogue = @{}
+        try {
+            foreach ($palier in (Get-Api "/data/wow/profession/$idMetier" $espace 'en_US').skill_tiers) {
+                foreach ($categorie in (Get-Api "/data/wow/profession/$idMetier/skill-tier/$($palier.id)" $espace 'en_US').categories) {
+                    foreach ($recette in $categorie.recipes) { $catalogue[[string]$recette.id] = "$($recette.name)" }
+                }
+            }
+        }
+        catch { Write-Host "Catalogue illisible : metier $idMetier (code $(Get-CodeHttp $_))" -ForegroundColor Yellow; continue }
+
+        # Les recettes connues prennent leur ligne d'abord, puis les autres. Meme objet et meme
+        # nom, sinon meme objet s'il n'y a qu'une ligne pour lui, sinon meme nom sans objet.
+        $parObjet = $dispo[$idMetier] | Where-Object { $_.Objet } | Group-Object Objet -AsHashTable -AsString
+        if (-not $parObjet) { $parObjet = @{} }
+        $parNom = $dispo[$idMetier] | Group-Object Cle -AsHashTable -AsString
+        $ids = @($catalogue.Keys | Where-Object { $rangs -notcontains $catalogue[$_] } | Sort-Object { -not $parRecette.ContainsKey($_) }, { -[int]$_ })
+        $connues = @($parRecette.Keys | Where-Object { $parRecette[$_][0].IdMetier -eq $idMetier -and -not $catalogue.ContainsKey($_) })
+        foreach ($passe in 1, 2, 3) {
+            foreach ($idRecette in $connues + $ids) {
+                if (-not $idRecette -or $trouvees[$idRecette]) { continue }
+                $connue = $parRecette.ContainsKey($idRecette)
+                $nomAnglais = if ($connue) { $parRecette[$idRecette][0].'Nom anglais' } else { $catalogue[$idRecette] }
+                $cle = Get-CleNom $nomAnglais
+                $objet = Get-IdObjet $idMetier $idRecette
+                $memeObjet = @(if ($objet) { $parObjet[[string]$objet] })
+                $lignesDispo = switch ($passe) {
+                    1 { @($memeObjet | Where-Object { $_.Cle -eq $cle }) }
+                    2 { if ($memeObjet.Count -eq 1) { $memeObjet } }
+                    3 { @($parNom[$cle] | Where-Object { $_ -and (-not $_.Objet -or -not $objet) }) }
+                }
+                $d = @($lignesDispo | Where-Object { $_ -and -not $_.Vu })[0]
+                if (-not $d) { continue }
+                $d.Vu = $true
+                $trouvees[$idRecette] = $true
+                if ($connue) { continue }
+                if ($d.Camp -and $camp -and $d.Camp -ne $camp) { $autreCamp++; continue }
+                $traduit = $nomsRecettes[$idRecette]
+                [pscustomobject]@{
+                    Id = $idRecette; IdMetier = $idMetier; Niveau = $d.Niveau; Source = $d.Source
+                    'Nom anglais' = $nomAnglais; Recette = $(if ($traduit) { $traduit } else { $nomAnglais })
+                }
+            }
+        }
+        $exclues += @($ids | Where-Object { -not $trouvees[$_] -and -not $parRecette.ContainsKey($_) }).Count
+        $introuvables += @($dispo[$idMetier] | Where-Object { -not $_.Vu } | ForEach-Object { $_.Nom })
+        Save-Objets
+    }
+    Write-Host "Recettes du catalogue laissees de cote (absentes de recettes_disponibles.txt) : $exclues"
+    if ($autreCamp) { Write-Host "Impossibles pour ce camp : $autreCamp" }
+    if ($introuvables) { Write-Host "Pas dans le catalogue de Blizzard ($($introuvables.Count)) : $($introuvables -join ', ')" -ForegroundColor Yellow }
+}
+$trouvees = @{}
+
 # --- 6 bis. Mini-site : remplace le bloc de donnees dans crafts_guilde.html ---
 if ($Site) {
     $fichierSite = Join-Path $PSScriptRoot 'crafts_guilde.html'
@@ -548,15 +638,11 @@ if ($Site) {
     $sansIcone = 0
     $jsonObjets = New-Object Collections.Generic.List[string]
     New-Item -ItemType Directory -Force $dossierIcones | Out-Null
-    $jsonCrafts = foreach ($idRecette in @($parRecette.Keys | Sort-Object { [int]$_ })) {
-        $n++
-        $l = $parRecette[$idRecette][0]
-        if ($rangs -contains $l.'Nom anglais') { continue }
-        Write-Progress -Activity 'Mini-site : lecture des objets et des icones (long la premiere fois)' -Status "$n/$($parRecette.Count)" -PercentComplete (100 * $n / $parRecette.Count)
+    function Add-Craft($l, $idRecette) {
+        # Icone, infobulle et lien d'une recette. Renvoie l'icone et : 1 = objet lie quand ramasse, 0 = non, null = inconnu
         $fiche = Get-Fiche $l.IdMetier $idRecette
         $icone = Get-Icone $l.IdMetier $idRecette
-        if ($icone) { $jsonIcones.Add("`"${idRecette}`":`"$icone`""); $images[$icone] = $true } else { $sansIcone++ }
-        if ($n % 100 -eq 0) { Save-Fiches; Save-Icones; Save-Objets }
+        if ($icone) { $jsonIcones.Add("`"${idRecette}`":`"$icone`"") }
         if ($l.'Nom anglais' -notlike 'Enchant *') {
             $idObjet = Get-IdObjet $l.IdMetier $idRecette
             if ($idObjet) { $jsonObjets.Add("`"${idRecette}`":$idObjet") }
@@ -565,10 +651,47 @@ if ($Site) {
         $lieJson = $fiche.Substring(0, 1)
         if ($l.'Nom anglais' -like 'Enchant *') { $lieJson = '0' }   # un enchantement ne cree pas d'objet
         elseif ($lieJson -eq '?') { $lieJson = 'null' }
+        return @{ Icone = $icone; Lie = $lieJson }
+    }
+    $jsonCrafts = foreach ($idRecette in @($parRecette.Keys | Sort-Object { [int]$_ })) {
+        $n++
+        $l = $parRecette[$idRecette][0]
+        if ($rangs -contains $l.'Nom anglais') { continue }
+        Write-Progress -Activity 'Mini-site : lecture des objets et des icones (long la premiere fois)' -Status "$n/$($parRecette.Count)" -PercentComplete (100 * $n / $parRecette.Count)
+        $craft = Add-Craft $l $idRecette
+        if ($craft.Icone) { $images[$craft.Icone] = $true } else { $sansIcone++ }
+        $lieJson = $craft.Lie
+        if ($n % 100 -eq 0) { Save-Fiches; Save-Icones; Save-Objets }
         $quiJson = @($parRecette[$idRecette] | ForEach-Object { $numPerso[$_.Personnage] } | Sort-Object -Unique) -join ','
         "[$idRecette,$($numMetier[$l.IdMetier]),$(Get-Json $l.Recette),$(Get-Json $l.'Nom anglais'),$(Get-Json (Get-Emplacement $l).Section),$([int][bool]$utiles[$idRecette]),$lieJson,[$quiJson]]"
     }
     Write-Progress -Activity 'Mini-site : lecture des objets et des icones (long la premiere fois)' -Completed
+
+    # Recettes presentes en jeu que personne ne connait (bouton "Recettes manquantes")
+    $manquantes = @(Find-Manquantes)
+    $indexManque = @{}
+    foreach ($m in $manquantes) {
+        foreach ($cle in $m.Id, (Get-Cle $m.Recette), (Get-Cle $m.'Nom anglais')) { if (-not $indexManque[$cle]) { $indexManque[$cle] = $m.Id } }
+    }
+    function Find-Manque($entree) {
+        # Comme Find-Recette, mais parmi les recettes manquantes
+        if ($entree -match '^(\d+)\s*(;|$)') { return $indexManque[$Matches[1]] }
+        $cle = Get-Cle $entree
+        if ($indexManque[$cle]) { return $indexManque[$cle] }
+        return $indexManque[($cle -replace ' kit$', '')]
+    }
+    $utilesManque = @{}
+    foreach ($entree in $entrees) { $idRecette = Find-Manque $entree; if ($idRecette) { $utilesManque[$idRecette] = $true } }
+    $n = 0
+    $jsonManquants = foreach ($m in $manquantes) {
+        $n++
+        Write-Progress -Activity 'Mini-site : recettes manquantes (long la premiere fois)' -Status "$n/$($manquantes.Count)" -PercentComplete (100 * $n / $manquantes.Count)
+        $craft = Add-Craft $m $m.Id
+        if (-not $craft.Icone) { $sansIcone++ }
+        if ($n % 100 -eq 0) { Save-Fiches; Save-Icones; Save-Objets; Write-Host "  recettes manquantes : $n/$($manquantes.Count)" }
+        "[$($m.Id),$($numMetier[$m.IdMetier]),$(Get-Json $m.Recette),$(Get-Json $m.'Nom anglais'),$(Get-Json (Get-Emplacement $m).Section),$([int][bool]$utilesManque[$m.Id]),$($craft.Lie),$([int]$m.Niveau),$(Get-Json $m.Source)]"
+    }
+    Write-Progress -Activity 'Mini-site : recettes manquantes (long la premiere fois)' -Completed
     Save-Fiches
     Save-Icones
     Save-Objets
@@ -584,9 +707,10 @@ if ($Site) {
     if (Test-Path $fichierCamp) {
         foreach ($entree in (Read-Liste $fichierCamp)) {
             $idRecette = Find-Recette $entree
+            if (-not $idRecette) { $idRecette = Find-Manque $entree }
             if ($idRecette -and $campement -notcontains $idRecette) { $campement += $idRecette }
         }
-        Write-Host "Campement : $($campement.Count) objets connus."
+        Write-Host "Campement : $($campement.Count) objets."
     }
     # Sons de la crotte : tous les fichiers prout*.mp3 places a cote du script
     $jsonSons = foreach ($son in (Get-ChildItem $PSScriptRoot -Filter 'prout*.mp3' -File | Sort-Object Name)) {
@@ -595,7 +719,7 @@ if ($Site) {
         "`"$([Convert]::ToBase64String([IO.File]::ReadAllBytes($son.FullName)))`""
     }
     $quand = (Get-Date).ToString('dd/MM/yyyy HH:mm', [Globalization.CultureInfo]::InvariantCulture)
-    $json = "{`"maj`":`"$quand`",`"guilde`":$(Get-Json $Guilde),`"prives`":$($inaccessibles.Count),`n`"metiers`":[$(@($jsonMetiers) -join ',')],`n`"campement`":[$($campement -join ',')],`n`"sons`":[$(@($jsonSons) -join ',')],`n`"persos`":[`n$(@($jsonPersos) -join ",`n")],`n`"crafts`":[`n$(@($jsonCrafts) -join ",`n")],`n`"fiches`":{`n$($jsonFiches -join ",`n")},`n`"objets`":{$($jsonObjets -join ',')},`n`"icones`":{$($jsonIcones -join ',')},`n`"images`":{`n$(@($jsonImages) -join ",`n")}}"
+    $json = "{`"maj`":`"$quand`",`"guilde`":$(Get-Json $Guilde),`"prives`":$($inaccessibles.Count),`n`"metiers`":[$(@($jsonMetiers) -join ',')],`n`"campement`":[$($campement -join ',')],`n`"sons`":[$(@($jsonSons) -join ',')],`n`"persos`":[`n$(@($jsonPersos) -join ",`n")],`n`"crafts`":[`n$(@($jsonCrafts) -join ",`n")],`n`"manquants`":[`n$(@($jsonManquants) -join ",`n")],`n`"fiches`":{`n$($jsonFiches -join ",`n")},`n`"objets`":{$($jsonObjets -join ',')},`n`"icones`":{$($jsonIcones -join ',')},`n`"images`":{`n$(@($jsonImages) -join ",`n")}}"
 
     $html = [IO.File]::ReadAllText($fichierSite, $utf8)
     $balise = '<script type="application/json" id="donnees">'
@@ -606,7 +730,7 @@ if ($Site) {
         exit 1
     }
     [IO.File]::WriteAllText($fichierSite, $html.Substring(0, $debut + $balise.Length) + $json + $html.Substring($fin), $utf8)
-    Write-Host "Mini-site mis a jour : $(@($jsonCrafts).Count) crafts, $($jsonFiches.Count) infobulles, $($jsonIcones.Count) icones, $($jsonObjets.Count) liens d'objets" -ForegroundColor Green
+    Write-Host "Mini-site mis a jour : $(@($jsonCrafts).Count) crafts, $($manquantes.Count) recettes manquantes, $($jsonFiches.Count) infobulles, $($jsonIcones.Count) icones, $($jsonObjets.Count) liens d'objets" -ForegroundColor Green
     Write-Host "  -> $fichierSite"
     if ($sansIcone) { Write-Host "$sansIcone crafts sans icone chez Blizzard." -ForegroundColor Yellow }
 }
