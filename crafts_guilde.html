@@ -460,12 +460,14 @@ addEventListener('hashchange', route);
 $('guilde').textContent = D.guilde;
 $('idees').insertAdjacentHTML('beforeend', ['Etoffe lunaire', 'Flacon', 'Croisé', 'Sac en étoffe', 'Transmutation'].filter(t => crafts.some(c => c.n.includes(net(t)))).map(t => `<button type="button" data-q="${ech(t)}">${ech(t)}</button>`).join(''));
 // Dernières trouvailles : une ligne par artisan et par jour, 5 au plus.
+// Masquées pour le moment : mettre true pour les afficher. Le script continue de les noter.
+const MONTRE_TROUVAILLES = false;
 // Le script ne garde que les recettes qui ne s'apprennent pas au maître de métier.
 const joursDepuis = jour => { const a = new Date(); a.setHours(0, 0, 0, 0); return Math.round((a - jour) / 864e5); };
 const ilYA = n => n <= 0 ? 'aujourd\'hui' : n === 1 ? 'hier' : `il y a ${n} jours`;
 const parId = new Map(crafts.map(c => [c.id, c]));
 const parJour = new Map();
-for (const [jour, p, id, premiere] of D.trouvailles || []) {
+for (const [jour, p, id, premiere] of MONTRE_TROUVAILLES && D.trouvailles || []) {
   const c = parId.get(id), n = joursDepuis(new Date(Math.floor(jour / 1e4), Math.floor(jour / 100) % 100 - 1, jour % 100));
   if (!c || !D.persos[p] || n > 30) continue;
   const cle = jour + '|' + p;
