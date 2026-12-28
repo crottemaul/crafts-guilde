@@ -588,7 +588,7 @@ function Find-Manquantes {
                 if (-not $d) { continue }
                 $d.Vu = $true
                 $trouvees[$idRecette] = $true
-                if ($connue) { continue }
+                if ($connue) { $niveauxRequis[$idRecette] = $d.Niveau; continue }
                 if ($d.Camp -and $camp -and $d.Camp -ne $camp) { $autreCamp++; continue }
                 $traduit = $nomsRecettes[$idRecette]
                 [pscustomobject]@{
@@ -606,6 +606,7 @@ function Find-Manquantes {
     if ($introuvables) { Write-Host "Pas dans le catalogue de Blizzard ($($introuvables.Count)) : $($introuvables -join ', ')" -ForegroundColor Yellow }
 }
 $trouvees = @{}
+$niveauxRequis = @{}   # niveau demande par les recettes connues, pour le tri du site
 
 # --- 6 bis. Mini-site : remplace le bloc de donnees dans crafts_guilde.html ---
 if ($Site) {
@@ -718,8 +719,9 @@ if ($Site) {
         Write-Host "Son ajoute : $($son.Name)"
         "`"$([Convert]::ToBase64String([IO.File]::ReadAllBytes($son.FullName)))`""
     }
+    $jsonRequis = foreach ($cle in $niveauxRequis.Keys) { "`"${cle}`":$($niveauxRequis[$cle])" }
     $quand = (Get-Date).ToString('dd/MM/yyyy HH:mm', [Globalization.CultureInfo]::InvariantCulture)
-    $json = "{`"maj`":`"$quand`",`"guilde`":$(Get-Json $Guilde),`"prives`":$($inaccessibles.Count),`n`"metiers`":[$(@($jsonMetiers) -join ',')],`n`"campement`":[$($campement -join ',')],`n`"sons`":[$(@($jsonSons) -join ',')],`n`"persos`":[`n$(@($jsonPersos) -join ",`n")],`n`"crafts`":[`n$(@($jsonCrafts) -join ",`n")],`n`"manquants`":[`n$(@($jsonManquants) -join ",`n")],`n`"fiches`":{`n$($jsonFiches -join ",`n")},`n`"objets`":{$($jsonObjets -join ',')},`n`"icones`":{$($jsonIcones -join ',')},`n`"images`":{`n$(@($jsonImages) -join ",`n")}}"
+    $json = "{`"maj`":`"$quand`",`"guilde`":$(Get-Json $Guilde),`"prives`":$($inaccessibles.Count),`n`"metiers`":[$(@($jsonMetiers) -join ',')],`n`"campement`":[$($campement -join ',')],`n`"sons`":[$(@($jsonSons) -join ',')],`n`"persos`":[`n$(@($jsonPersos) -join ",`n")],`n`"crafts`":[`n$(@($jsonCrafts) -join ",`n")],`n`"manquants`":[`n$(@($jsonManquants) -join ",`n")],`n`"requis`":{$($jsonRequis -join ',')},`n`"fiches`":{`n$($jsonFiches -join ",`n")},`n`"objets`":{$($jsonObjets -join ',')},`n`"icones`":{$($jsonIcones -join ',')},`n`"images`":{`n$(@($jsonImages) -join ",`n")}}"
 
     $html = [IO.File]::ReadAllText($fichierSite, $utf8)
     $balise = '<script type="application/json" id="donnees">'

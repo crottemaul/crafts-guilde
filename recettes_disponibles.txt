@@ -130,7 +130,7 @@
 267341 ; Sweetpaw Jam ; 275 ; Réputation : Barkskin Burrow amical, Dala Fairmaw
 250072 ; Swiftstrike Steak ; 275 ; Monstre : Frostsaber Pride Watcher, Berceau-de-l'Hiver
 279982 ; Iron Oven ; 300 ; Donjon : Bas du Pic Rochenoire
-20452 ; Smoked Desert Dumplings ; 325 ; Quête : Sharing the Knowledge
+20452 ; Smoked Desert Dumplings ; 300 ; Quête : Sharing the Knowledge
 
 # --- ALCHIMIE ---
 [171]
@@ -1130,7 +1130,7 @@
 18639 ; Ultra-Flash Shadow Reflector ; 300 ; Donjon : Stratholme, Stratholme (porte de service)
 260825 ; Ultralight Goblin Glider ; 300 ; Faveur du marchand : Fizzlefuse, 360 faveurs
 260822 ; Ultrasafe Rechargeable Battery ; 300 ; Faveur du marchand : Fizzlefuse, 360 faveurs
-21277 ; Tranquil Mechanical Yeti ; 320 ; Quête
+21277 ; Tranquil Mechanical Yeti ; 300 ; Quête
 
 # --- TRAVAIL DU CUIR ---
 [165]
@@ -1616,8 +1616,8 @@
 273903 ; Wildstalker's Greaves ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
 273900 ; Wildstalker's Legguards ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
 273902 ; Wildstalker's Spaulders ; 300 ; Vendeur : Aisarra Nightmeadow, Mont Hyjal
-20295 ; Blue Dragonscale Leggings ; 310 ; Maître de métier
-15138 ; Onyxia Scale Cloak ; 320 ; Quête
+20295 ; Blue Dragonscale Leggings ; 300 ; Maître de métier
+15138 ; Onyxia Scale Cloak ; 300 ; Quête
 
 # --- COUTURE ---
 [197]
