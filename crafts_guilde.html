@@ -465,12 +465,13 @@ const tops = parPerso(crafts).slice(0, 5);
 $('podium').innerHTML = tops.map(([n, i]) => `<li><button type="button" data-perso="${i}"><span>${ech(D.persos[i][0])}</span><b>${nb(n)}</b><i style="width:${(100 * n / tops[0][0]).toFixed(1)}%"></i></button></li>`).join('');
 
 // Un anneau par métier : recettes connues sur le total (connues + manquantes).
-// L'icône est celle d'un craft typique du métier, ou du premier qui en a une.
+// L'icône est celle du métier, sinon celle d'un craft typique, ou du premier qui en a une.
+(D.iconesMetiers || []).forEach((nom, i) => { if (D.images?.[nom] && D.icones) D.icones['m' + i] = nom; });
 const VEDETTES = [9954, 10431, 13056, 11394, 57020, 56770, 8796, 54196, 55076];
 const image = c => !!D.images?.[D.icones?.[c.id]];
 const jauges = D.metiers.map((nom, i) => {
   const siens = crafts.filter(c => c.m === i), n = siens.length, total = n + manquants.filter(c => c.m === i).length;
-  return {nom, i, n, total, c: siens.find(c => VEDETTES.includes(c.id) && image(c)) || siens.find(image)};
+  return {nom, i, n, total, c: [{id: 'm' + i}].find(image) || siens.find(c => VEDETTES.includes(c.id) && image(c)) || siens.find(image)};
 }).filter(j => j.n && j.total >= 10).sort((a, b) => b.n - a.n);   // sans la récolte : 2 ou 3 rangs seulement
 $('parmetier').hidden = !jauges.length || !manquants.length;
 $('jauges').innerHTML = jauges.map(({nom, i, n, total, c}) => {

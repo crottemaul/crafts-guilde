@@ -383,20 +383,8 @@ function Get-AdresseIcone($chemin, $espace) {
     return [string](@($media.assets | Where-Object { $_.key -eq 'icon' })[0].value)
 }
 
-function Get-Icone($idMetier, $idRecette) {
-    # Renvoie le nom de l'image (sans .jpg), ou '' si Blizzard ne la fournit pas
-    $nom = $icones[$idRecette]
-    if ($nom -and (Test-Path (Join-Path $dossierIcones "$nom.jpg"))) { return $nom }
-    $espace = "static-forever-$Region"
-    if ("$($metiersVus[$idMetier].key.href)" -match 'namespace=([^&]+)') { $espace = $Matches[1] }
-    try {
-        # L'icone de l'objet fabrique, sinon celle de la recette (enchantements)
-        $adresse = ''
-        $idObjet = (Get-Recette $idRecette $espace).crafted_item.id
-        if ($idObjet) { $adresse = Get-AdresseIcone "/data/wow/media/item/$idObjet" $espace }
-        if (-not $adresse) { $adresse = Get-AdresseIcone "/data/wow/media/recipe/$idRecette" $espace }
-    }
-    catch { return '' }
+function Save-Image($adresse) {
+    # Telecharge une icone. Renvoie son nom (sans .jpg), ou '' si elle est introuvable
     if ($adresse -notmatch '^https://render\.worldofwarcraft\.com/' -and -not $env:BNET_URL_API) { return '' }
     if ($adresse -notmatch '/([\w-]+)\.jpg$') { return '' }
     $nom = $Matches[1]
@@ -415,7 +403,50 @@ function Get-Icone($idMetier, $idRecette) {
         }
     }
     if (-not (Test-Path $image)) { return '' }
-    $icones[$idRecette] = $nom
+    return $nom
+}
+
+function Get-Icone($idMetier, $idRecette) {
+    # Renvoie le nom de l'image (sans .jpg), ou '' si Blizzard ne la fournit pas
+    $nom = $icones[$idRecette]
+    if ($nom -and (Test-Path (Join-Path $dossierIcones "$nom.jpg"))) { return $nom }
+    $espace = "static-forever-$Region"
+    if ("$($metiersVus[$idMetier].key.href)" -match 'namespace=([^&]+)') { $espace = $Matches[1] }
+    try {
+        # L'icone de l'objet fabrique, sinon celle de la recette (enchantements)
+        $adresse = ''
+        $idObjet = (Get-Recette $idRecette $espace).crafted_item.id
+        if ($idObjet) { $adresse = Get-AdresseIcone "/data/wow/media/item/$idObjet" $espace }
+        if (-not $adresse) { $adresse = Get-AdresseIcone "/data/wow/media/recipe/$idRecette" $espace }
+    }
+    catch { return '' }
+    $nom = Save-Image $adresse
+    if ($nom) { $icones[$idRecette] = $nom }
+    return $nom
+}
+
+# Icones des metiers, pour les anneaux du bas de page : celle que donne Blizzard,
+# sinon l'image classique du jeu, dont le nom est connu.
+$imagesMetiers = @{
+    '171' = 'trade_alchemy'; '164' = 'trade_blacksmithing'; '333' = 'trade_engraving'; '202' = 'trade_engineering'
+    '165' = 'inv_misc_armorkit_17'; '197' = 'trade_tailoring'; '185' = 'inv_misc_food_15'; '129' = 'spell_holy_sealofsacrifice'
+    '186' = 'trade_mining'; '182' = 'trade_herbalism'; '356' = 'trade_fishing'; '393' = 'inv_misc_pelt_wolf_01'
+}
+function Get-IconeMetier($idMetier) {
+    $cle = "metier-$idMetier"
+    $nom = $icones[$cle]
+    if ($nom -and (Test-Path (Join-Path $dossierIcones "$nom.jpg"))) { return $nom }
+    $espace = "static-forever-$Region"
+    if ("$($metiersVus[$idMetier].key.href)" -match 'namespace=([^&]+)') { $espace = $Matches[1] }
+    $nom = ''
+    try { $nom = Save-Image (Get-AdresseIcone "/data/wow/media/profession/$idMetier" $espace) } catch { }
+    $origine = 'Blizzard'
+    if (-not $nom -and $imagesMetiers[$idMetier]) {
+        $nom = Save-Image "https://render.worldofwarcraft.com/us/icons/56/$($imagesMetiers[$idMetier]).jpg"
+        $origine = 'image classique'
+    }
+    if ($nom) { $icones[$cle] = $nom; Write-Host "Icone du metier $idMetier : $nom ($origine)" }
+    else { Write-Host "Icone du metier $idMetier introuvable." -ForegroundColor Yellow }
     return $nom
 }
 
@@ -693,6 +724,11 @@ if ($Site) {
         "[$($m.Id),$($numMetier[$m.IdMetier]),$(Get-Json $m.Recette),$(Get-Json $m.'Nom anglais'),$(Get-Json (Get-Emplacement $m).Section),$([int][bool]$utilesManque[$m.Id]),$($craft.Lie),$([int]$m.Niveau),$(Get-Json $m.Source)]"
     }
     Write-Progress -Activity 'Mini-site : recettes manquantes (long la premiere fois)' -Completed
+    $jsonIconesMetiers = foreach ($idMetier in $idMetiers) {
+        $icone = Get-IconeMetier $idMetier
+        if ($icone) { $images[$icone] = $true }
+        "`"$icone`""
+    }
     Save-Fiches
     Save-Icones
     Save-Objets
@@ -721,7 +757,7 @@ if ($Site) {
     }
     $jsonRequis = foreach ($cle in $niveauxRequis.Keys) { "`"${cle}`":$($niveauxRequis[$cle])" }
     $quand = (Get-Date).ToString('dd/MM/yyyy HH:mm', [Globalization.CultureInfo]::InvariantCulture)
-    $json = "{`"maj`":`"$quand`",`"guilde`":$(Get-Json $Guilde),`"prives`":$($inaccessibles.Count),`n`"metiers`":[$(@($jsonMetiers) -join ',')],`n`"campement`":[$($campement -join ',')],`n`"sons`":[$(@($jsonSons) -join ',')],`n`"persos`":[`n$(@($jsonPersos) -join ",`n")],`n`"crafts`":[`n$(@($jsonCrafts) -join ",`n")],`n`"manquants`":[`n$(@($jsonManquants) -join ",`n")],`n`"requis`":{$($jsonRequis -join ',')},`n`"fiches`":{`n$($jsonFiches -join ",`n")},`n`"objets`":{$($jsonObjets -join ',')},`n`"icones`":{$($jsonIcones -join ',')},`n`"images`":{`n$(@($jsonImages) -join ",`n")}}"
+    $json = "{`"maj`":`"$quand`",`"guilde`":$(Get-Json $Guilde),`"prives`":$($inaccessibles.Count),`n`"metiers`":[$(@($jsonMetiers) -join ',')],`n`"iconesMetiers`":[$(@($jsonIconesMetiers) -join ',')],`n`"campement`":[$($campement -join ',')],`n`"sons`":[$(@($jsonSons) -join ',')],`n`"persos`":[`n$(@($jsonPersos) -join ",`n")],`n`"crafts`":[`n$(@($jsonCrafts) -join ",`n")],`n`"manquants`":[`n$(@($jsonManquants) -join ",`n")],`n`"requis`":{$($jsonRequis -join ',')},`n`"fiches`":{`n$($jsonFiches -join ",`n")},`n`"objets`":{$($jsonObjets -join ',')},`n`"icones`":{$($jsonIcones -join ',')},`n`"images`":{`n$(@($jsonImages) -join ",`n")}}"
 
     $html = [IO.File]::ReadAllText($fichierSite, $utf8)
     $balise = '<script type="application/json" id="donnees">'
