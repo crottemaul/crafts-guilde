@@ -619,7 +619,7 @@ function Find-Manquantes {
                 if (-not $d) { continue }
                 $d.Vu = $true
                 $trouvees[$idRecette] = $true
-                if ($connue) { $niveauxRequis[$idRecette] = $d.Niveau; continue }
+                if ($connue) { $niveauxRequis[$idRecette] = $d.Niveau; $sources[$idRecette] = $d.Source; continue }
                 if ($d.Camp -and $camp -and $d.Camp -ne $camp) { $autreCamp++; continue }
                 $traduit = $nomsRecettes[$idRecette]
                 [pscustomobject]@{
@@ -636,6 +636,58 @@ function Find-Manquantes {
     if ($autreCamp) { Write-Host "Impossibles pour ce camp : $autreCamp" }
     if ($introuvables) { Write-Host "Pas dans le catalogue de Blizzard ($($introuvables.Count)) : $($introuvables -join ', ')" -ForegroundColor Yellow }
 }
+# --- 6 quater. Dernieres trouvailles : recettes apprises depuis la mise a jour precedente ---
+# connues.json garde ce que chaque membre connaissait ; trouvailles.json, les nouveautes.
+$joursAffiches = 30        # au-dela, une trouvaille n'est plus montree
+$niveauTrouvaille = 250    # en dessous, seuls les Top crafts sont montres
+function Test-Maitre($idRecette) { return "$($sources[$idRecette])" -match '^(Ma.tre|Apprise)' }
+function Update-Trouvailles {
+    $fichierConnues = Join-Path $dossier 'connues.json'
+    $fichierTrouvailles = Join-Path $dossier 'trouvailles.json'
+    $connues = @{}; $dejaVues = @{}; $liste = @(); $notees = @{}
+    if (Test-Path $fichierConnues) {
+        ([IO.File]::ReadAllText($fichierConnues, $utf8) | ConvertFrom-Json).PSObject.Properties | ForEach-Object {
+            $connues[$_.Name] = @{}
+            foreach ($id in ("$($_.Value)" -split ',')) { if ($id) { $connues[$_.Name][$id] = $true; $dejaVues[$id] = $true } }
+        }
+    }
+    $limite = [int](Get-Date).AddDays(-2 * $joursAffiches).ToString('yyyyMMdd')
+    if (Test-Path $fichierTrouvailles) {
+        $anciennes = [IO.File]::ReadAllText($fichierTrouvailles, $utf8) | ConvertFrom-Json
+        foreach ($t in $anciennes) { if ($t -and [int]$t.jour -ge $limite) { $liste += $t; $notees["$($t.perso)|$($t.recette)"] = $true } }
+    }
+    $jour = [int](Get-Date).ToString('yyyyMMdd')
+    foreach ($groupe in ($lignes | Group-Object Personnage | Sort-Object Name)) {
+        $perso = $groupe.Name
+        $ids = @($groupe.Group | ForEach-Object { [string]$_.'ID recette' } | Sort-Object -Unique)
+        if ($connues.ContainsKey($perso)) {
+            $nouvelles = @($ids | Where-Object { -not $connues[$perso][$_] -and -not $notees["$perso|$_"] -and -not (Test-Maitre $_) -and ($sources[$_] -or $utiles[$_]) })
+            # Beaucoup d'un coup : un profil ou un metier qui redevient visible, pas des trouvailles
+            if ($nouvelles.Count -le 25) {
+                foreach ($id in $nouvelles) {
+                    $liste += [pscustomobject]@{ jour = $jour; perso = $perso; recette = [int]$id; premiere = [int](-not $dejaVues[$id]) }
+                }
+            }
+        }
+        else { $connues[$perso] = @{} }   # nouveau membre : ce qu'il connait deja ne compte pas
+        foreach ($id in $ids) { $connues[$perso][$id] = $true }
+    }
+    # Rien n'est jamais retire de connues.json : un metier oublie puis repris ne compte pas deux fois
+    $table = @{}
+    foreach ($perso in $connues.Keys) { $table[$perso] = @($connues[$perso].Keys | Sort-Object { [int]$_ }) -join ',' }
+    Save-Table $table $fichierConnues
+    $textes = foreach ($t in $liste) { "{`"jour`":$($t.jour),`"perso`":$(Get-Json $t.perso),`"recette`":$($t.recette),`"premiere`":$($t.premiere)}" }
+    [IO.File]::WriteAllText($fichierTrouvailles, "[`n$(@($textes) -join ",`n")`n]", $utf8)
+
+    # Pour le site : les Top crafts et les recettes de haut niveau, les plus recentes d'abord
+    $debut = [int](Get-Date).AddDays(-$joursAffiches).ToString('yyyyMMdd')
+    return @($liste | Where-Object {
+            $id = [string]$_.recette
+            $_.jour -ge $debut -and $numPerso.ContainsKey($_.perso) -and $parRecette.ContainsKey($id) -and -not (Test-Maitre $id) -and
+            ($utiles[$id] -or ($sources[$id] -and $niveauxRequis[$id] -ge $niveauTrouvaille))
+        } | Sort-Object { -$_.jour }, perso, recette)
+}
+$sources = @{}         # ou s'apprennent les recettes connues, d'apres recettes_disponibles.txt
 $trouvees = @{}
 $niveauxRequis = @{}   # niveau demande par les recettes connues, pour le tri du site
 
@@ -755,9 +807,12 @@ if ($Site) {
         Write-Host "Son ajoute : $($son.Name)"
         "`"$([Convert]::ToBase64String([IO.File]::ReadAllBytes($son.FullName)))`""
     }
+    $trouvailles = @(Update-Trouvailles)
+    $jsonTrouvailles = foreach ($t in $trouvailles) { "[$($t.jour),$($numPerso[$t.perso]),$($t.recette),$($t.premiere)]" }
+    Write-Host "Dernieres trouvailles : $($trouvailles.Count) recette(s) sur $joursAffiches jours."
     $jsonRequis = foreach ($cle in $niveauxRequis.Keys) { "`"${cle}`":$($niveauxRequis[$cle])" }
     $quand = (Get-Date).ToString('dd/MM/yyyy HH:mm', [Globalization.CultureInfo]::InvariantCulture)
-    $json = "{`"maj`":`"$quand`",`"guilde`":$(Get-Json $Guilde),`"prives`":$($inaccessibles.Count),`n`"metiers`":[$(@($jsonMetiers) -join ',')],`n`"iconesMetiers`":[$(@($jsonIconesMetiers) -join ',')],`n`"campement`":[$($campement -join ',')],`n`"sons`":[$(@($jsonSons) -join ',')],`n`"persos`":[`n$(@($jsonPersos) -join ",`n")],`n`"crafts`":[`n$(@($jsonCrafts) -join ",`n")],`n`"manquants`":[`n$(@($jsonManquants) -join ",`n")],`n`"requis`":{$($jsonRequis -join ',')},`n`"fiches`":{`n$($jsonFiches -join ",`n")},`n`"objets`":{$($jsonObjets -join ',')},`n`"icones`":{$($jsonIcones -join ',')},`n`"images`":{`n$(@($jsonImages) -join ",`n")}}"
+    $json = "{`"maj`":`"$quand`",`"guilde`":$(Get-Json $Guilde),`"prives`":$($inaccessibles.Count),`n`"metiers`":[$(@($jsonMetiers) -join ',')],`n`"iconesMetiers`":[$(@($jsonIconesMetiers) -join ',')],`n`"campement`":[$($campement -join ',')],`n`"sons`":[$(@($jsonSons) -join ',')],`n`"persos`":[`n$(@($jsonPersos) -join ",`n")],`n`"crafts`":[`n$(@($jsonCrafts) -join ",`n")],`n`"manquants`":[`n$(@($jsonManquants) -join ",`n")],`n`"trouvailles`":[$(@($jsonTrouvailles) -join ',')],`n`"requis`":{$($jsonRequis -join ',')},`n`"fiches`":{`n$($jsonFiches -join ",`n")},`n`"objets`":{$($jsonObjets -join ',')},`n`"icones`":{$($jsonIcones -join ',')},`n`"images`":{`n$(@($jsonImages) -join ",`n")}}"
 
     $html = [IO.File]::ReadAllText($fichierSite, $utf8)
     $balise = '<script type="application/json" id="donnees">'

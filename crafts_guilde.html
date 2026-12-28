@@ -85,6 +85,14 @@ header svg{position:absolute;right:0;bottom:-1px;height:min(100%,310px);aspect-r
 .filtres button small{color:var(--soft);font-size:12.5px;margin-left:4px}
 #reglages .filtres [aria-pressed=true]{background:var(--sky);color:#fff}.filtres [aria-pressed=true] small{color:#fff}
 #metiers button{display:inline-flex;align-items:center}#metiers .ico{width:20px;height:20px;border:0;border-radius:4px;margin:0 7px 0 -3px}#metiers small{margin:2px 0 0 8px}
+#trouvailles{margin-top:12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:15px}#trouvailles[hidden]{display:none}
+#trouvailles h2{font:600 14px Archivo,system-ui,sans-serif;color:var(--soft)}#trouvailles ul{list-style:none;margin:2px 0 0;padding:0}
+#trouvailles li{display:flex;align-items:center;gap:0 10px;padding-top:6px}#trouvailles li>div{flex:1}
+#trouvailles .ico{width:26px;height:26px;border-width:1px;border-radius:5px}#trouvailles .quand{flex:none;color:var(--soft);font-size:14px}
+#trouvailles button{background:none;min-height:0;padding:1px 0;text-align:left;font-weight:600}#trouvailles button:hover{text-decoration:underline}
+#trouvailles .qui{font-weight:400;color:var(--teal)}#trouvailles .UNCOMMON{color:#1eff00}#trouvailles .RARE{color:#4a9dff}#trouvailles .EPIC{color:#c57bff}#trouvailles .LEGENDARY{color:#ff8f1f}
+#trouvailles .tag{margin:0;background:#ffc24d;color:#24110f}
+@media(max-width:640px){#trouvailles li{display:grid;grid-template-columns:26px minmax(0,1fr);align-items:start;padding-top:9px}#trouvailles li:nth-child(n+4){display:none}#trouvailles .quand{grid-column:2;font-size:13px}#trouvailles .ico{margin-top:3px}}@media(pointer:coarse){#trouvailles button{padding-block:3px}}
 #emplacements:empty,#idees[hidden]{display:none}
 #bas{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px}
 #reglages #options [aria-pressed=true]{background:var(--teal);color:var(--bg)}#options [aria-pressed=true] small{color:inherit}
@@ -124,6 +132,7 @@ header svg{position:absolute;right:0;bottom:-1px;height:min(100%,310px);aspect-r
 </style>
 <main class="in">
 <div id="idees"><span>Par exemple</span></div>
+<section id="trouvailles" hidden><h2>Dernières trouvailles</h2><ul></ul></section>
 <div id="reglages">
 <div id="metiers" class="filtres" role="group" aria-label="Métiers"></div>
 <div id="emplacements" class="filtres" role="group" aria-label="Emplacements d'enchantement"></div>
@@ -353,6 +362,7 @@ function dessine() {
   $('suite').textContent = `Afficher ${Math.min(PAGE, res.length - montre)} ${etat.manque ? 'recettes' : 'crafts'} de plus`;
   $('vide').hidden = !etat.q;
   $('idees').hidden = !!etat.q || etat.manque;
+  $('trouvailles').hidden = !nTrouvailles || !!etat.q || etat.manque || etat.perso >= 0;
   $('rien').hidden = !!res.length;
   if (!res.length) {
     // Personne ne sait le faire, mais la recette existe en jeu : on propose d'aller la voir
@@ -449,6 +459,34 @@ addEventListener('hashchange', route);
 
 $('guilde').textContent = D.guilde;
 $('idees').insertAdjacentHTML('beforeend', ['Etoffe lunaire', 'Flacon', 'Croisé', 'Sac en étoffe', 'Transmutation'].filter(t => crafts.some(c => c.n.includes(net(t)))).map(t => `<button type="button" data-q="${ech(t)}">${ech(t)}</button>`).join(''));
+// Dernières trouvailles : une ligne par artisan et par jour, 5 au plus.
+// Le script ne garde que les recettes qui ne s'apprennent pas au maître de métier.
+const joursDepuis = jour => { const a = new Date(); a.setHours(0, 0, 0, 0); return Math.round((a - jour) / 864e5); };
+const ilYA = n => n <= 0 ? 'aujourd\'hui' : n === 1 ? 'hier' : `il y a ${n} jours`;
+const parId = new Map(crafts.map(c => [c.id, c]));
+const parJour = new Map();
+for (const [jour, p, id, premiere] of D.trouvailles || []) {
+  const c = parId.get(id), n = joursDepuis(new Date(Math.floor(jour / 1e4), Math.floor(jour / 100) % 100 - 1, jour % 100));
+  if (!c || !D.persos[p] || n > 30) continue;
+  const cle = jour + '|' + p;
+  if (!parJour.has(cle)) parJour.set(cle, {p, n, liste: []});
+  parJour.get(cle).liste.push({c, premiere});
+}
+const rangQ = c => QUALITES.indexOf(fiches[c.id]?.q);
+const lignesT = [...parJour.values()].map(g => {
+  // La plus intéressante d'abord : première de la guilde, Top craft, puis qualité
+  g.liste.sort((a, b) => b.premiere - a.premiere || b.c.utile - a.c.utile || rangQ(b.c) - rangQ(a.c) || parNom(a.c, b.c));
+  g.premieres = g.liste.filter(x => x.premiere).length;
+  return g;
+}).sort((a, b) => a.n - b.n || b.premieres - a.premieres || b.liste.length - a.liste.length).slice(0, 5);
+const nTrouvailles = lignesT.length;
+$('trouvailles').querySelector('ul').innerHTML = lignesT.map(({p, n, liste, premieres}) => {
+  const montrees = liste.slice(0, liste.length === 3 ? 3 : 2), reste = liste.length - montrees.length;
+  return `<li>${icone(liste[0].c.id)}<div>${montrees.map(({c}) => `<button type="button" class="${qualite(fiches[c.id])}" data-q="${ech(c.nom)}">${ech(c.nom)}</button>`).join(', ')}`
+    + `${reste ? ` et <button type="button" data-perso="${p}">${reste} autres</button>` : ''} par <button type="button" class="qui" data-perso="${p}">${ech(D.persos[p][0])}</button>`
+    + `${premieres ? ` <span class="tag">${premieres > 1 ? premieres + ' premières' : 'Première'} de la guilde</span>` : ''}</div><span class="quand">${ilYA(n)}</span></li>`;
+}).join('');
+
 // --- Pied de page : chiffres, podium et date ---
 const epiques = crafts.filter(c => fiches[c.id]?.q === 'EPIC').length;
 // Métiers principaux à 300, tous persos confondus (cuisine, pêche et secourisme sont secondaires)
@@ -485,9 +523,7 @@ else $('jauges').classList.add('vu');
 
 const m = /^(\d+)\/(\d+)\/(\d+) (\d+):(\d+)$/.exec(D.maj);
 if (m) {
-  const jour = new Date(+m[3], m[2] - 1, +m[1]), auj = new Date(); auj.setHours(0, 0, 0, 0);
-  const ecoule = Math.round((auj - jour) / 864e5);
-  const quand = ecoule <= 0 ? 'aujourd\'hui' : ecoule === 1 ? 'hier' : `il y a ${ecoule} jours`;
+  const jour = new Date(+m[3], m[2] - 1, +m[1]), quand = ilYA(joursDepuis(jour));
   $('quand').textContent = `Dernière mise à jour : ${jour.toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'})} à ${+m[4]}\u00a0h\u00a0${m[5]} (${quand}).`;
 }
 

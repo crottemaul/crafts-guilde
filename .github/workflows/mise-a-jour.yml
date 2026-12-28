@@ -30,6 +30,8 @@ jobs:
     steps:
       - name: Récupérer les fichiers du projet
         uses: actions/checkout@v7
+        with:
+          ref: main               # la dernière version, avec les données de la mise à jour précédente
 
       - name: Lire la guilde, préparer le site et mettre Discord à jour
         shell: pwsh
