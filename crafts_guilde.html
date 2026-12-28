@@ -84,6 +84,7 @@ header svg{position:absolute;right:0;bottom:-1px;height:min(100%,310px);aspect-r
 .filtres{display:flex;flex-wrap:wrap;gap:6px}
 .filtres button small{color:var(--soft);font-size:12.5px;margin-left:4px}
 #reglages .filtres [aria-pressed=true]{background:var(--sky);color:#fff}.filtres [aria-pressed=true] small{color:#fff}
+#metiers button{display:inline-flex;align-items:center}#metiers .ico{width:20px;height:20px;border:0;border-radius:4px;margin:0 7px 0 -3px}#metiers small{margin:2px 0 0 8px}
 #emplacements:empty,#idees[hidden]{display:none}
 #bas{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px}
 #reglages #options [aria-pressed=true]{background:var(--teal);color:var(--bg)}#options [aria-pressed=true] small{color:inherit}
@@ -305,7 +306,7 @@ function surligne(nom) {
   [...nom].forEach((ch, i) => { if (on[i] !== dans) { h += on[i] ? '<mark>' : '</mark>'; dans = on[i]; } h += ech(ch); });
   return h + (dans ? '</mark>' : '');
 }
-const bouton = (attr, texte, actif, n) => `<button type="button" ${attr} aria-pressed="${actif}">${ech(texte)}${n === undefined ? '' : ` <small>${nb(n)}</small>`}</button>`;
+const bouton = (attr, texte, actif, n, avant = '') => `<button type="button" ${attr} aria-pressed="${actif}">${avant}${ech(texte)}${n === undefined ? '' : ` <small>${nb(n)}</small>`}</button>`;
 
 function ligne(c) {
   const tout = ouverts.has(c.id) || c.p.length <= MAXGENS + 2;
@@ -327,7 +328,7 @@ function dessine() {
   const larges = filtre('m');
   for (const c of larges) parMetier.set(c.m, (parMetier.get(c.m) || 0) + 1);
   $('metiers').innerHTML = bouton('data-m="-1"', 'Tous', etat.m < 0, larges.length)
-    + D.metiers.map((m, i) => parMetier.has(i) || i === etat.m ? bouton(`data-m="${i}"`, m, etat.m === i, parMetier.get(i) || 0) : '').join('');
+    + D.metiers.map((m, i) => parMetier.has(i) || i === etat.m ? bouton(`data-m="${i}"`, m, etat.m === i, parMetier.get(i) || 0, image({id: 'm' + i}) ? icone('m' + i) : '') : '').join('');
   if (etat.m >= 0) for (const c of filtre('place')) if (c.place) parPlace.set(c.place, (parPlace.get(c.place) || 0) + 1);
   const ordre = ['Armes', 'Armes à deux mains', 'Main gauche', 'Boucliers', 'Colliers', 'Capes', 'Plastrons', 'Brassards', 'Gants', 'Bottes', 'Huiles et autres'];
   const places = [...new Set(base().filter(c => c.m === etat.m).map(c => c.place))].filter(Boolean).sort((a, b) => ordre.indexOf(a) - ordre.indexOf(b));
