@@ -140,14 +140,24 @@ header svg{position:absolute;right:0;bottom:-1px;height:min(100%,310px);aspect-r
 
 <style>
 footer{background:var(--earth);color:#fff;margin-top:48px}
-footer .in{padding-block:40px 44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 64px}
+footer .in{padding-block:40px 44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px}
 footer h2{font-size:21px}footer :focus-visible{outline-color:#25cdbd}
-#stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin:0}
-#stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end}#stats dt{color:#f0cfc6;font-size:15px;line-height:1.35}
+#stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
+#stats div{display:flex;flex-direction:column-reverse;justify-content:center;background:#531a1b;border-radius:12px;padding:14px 18px}#stats dt{color:#f0cfc6;font-size:15px;line-height:1.35}
 #stats dd{margin:0;font:400 clamp(32px,4.4vw,46px)/1.1 "Alfa Slab One",Rockwell,Georgia,serif;color:#ffd2a1}
 #podium{list-style:none;margin:14px 0 0;padding:0}#podium li+li{margin-top:8px}
 #podium button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;width:100%;text-align:left;background:none;padding:2px 0;color:#fff}
 #podium button:hover span{text-decoration:underline}#podium i{grid-column:1/-1;height:8px;border-radius:4px;background:#c5331e}
+#parmetier{grid-column:1/-1}#parmetier[hidden]{display:none}#parmetier p{margin:6px 0 0;color:#f0cfc6;font-size:15px}
+#jauges{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:18px 6px}
+#jauges button{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;padding:8px 2px;border-radius:12px;background:none;color:#fff;line-height:1.3}
+#jauges button:hover{background:#531a1b}
+.anneau{position:relative;display:grid;place-items:center;width:88px;height:88px;margin-bottom:6px}
+.anneau svg{position:absolute;inset:0;transform:rotate(-90deg)}.anneau circle{fill:none;stroke-width:7;stroke:#652626}
+.anneau .plein{stroke:#ffc24d;stroke-linecap:round;stroke-dasharray:100;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.7,.2,1)}.fini .plein{stroke:#25cdbd}
+.anneau .ico{width:54px;height:54px;border:0;border-radius:50%}
+#jauges:not(.vu) .plein{stroke-dashoffset:100!important}
+#jauges .n{color:#f0cfc6;font-size:15px}#jauges .n b{font:400 19px "Alfa Slab One",Rockwell,Georgia,serif;color:#ffd2a1}
 #maj{grid-column:1/-1;color:#f0cfc6;margin:0;padding-top:20px;border-top:1px solid #6b2a2a}
 #crotte{position:relative;top:-4px;background:none;padding:4px;margin:-6px 0;display:inline-grid;place-items:center;vertical-align:middle}#crotte.hop>svg{animation:hop .35s ease-out}#maj{position:relative}
 #dit{position:absolute;z-index:3;width:max-content;max-width:100%;padding:8px 13px;border-radius:9px;background:#0b0b0bf2;border:1px solid #5c5c5c;color:#40ff40;font-size:15px;line-height:1.35;text-shadow:1px 1px #000;pointer-events:none;transform-origin:var(--pointe) 100%;animation:pop .28s cubic-bezier(.3,1.7,.5,1)}
@@ -159,6 +169,7 @@ footer h2{font-size:21px}footer :focus-visible{outline-color:#25cdbd}
 @media(max-width:760px){footer .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <footer><div class="in">
+<section id="parmetier" hidden><h2>Recettes connues par métier</h2><p>Sur toutes celles qu'on peut apprendre en jeu. Clique sur un métier pour voir ses crafts.</p><ul id="jauges"></ul></section>
 <dl id="stats"></dl>
 <section><h2>Les plus gros carnets de recettes</h2><ol id="podium"></ol></section>
 <p id="maj"><span id="quand"></span> <button type="button" id="crotte" aria-label="Cliquer dans la crotte"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M21 3c5 3 6 7 3 10 5 0 8 4 6 8 5 1 7 5 6 9-1 5-6 7-16 7S5 35 4 30c-1-4 1-8 6-9-2-4 0-7 4-8 5-1 8-4 7-10z" fill="#b9753f"/><path d="M11 21c5 3 13 3 19 0M15 13c3 1.5 6 1.5 9 0" fill="none" stroke="#7d4a22" stroke-width="2" stroke-linecap="round"/><path d="M9 28c0-2 1-3 3-3.5" fill="none" stroke="#e6b184" stroke-width="2.2" stroke-linecap="round"/></svg></button><span id="dit" role="status" hidden></span></p>
@@ -426,6 +437,7 @@ document.addEventListener('click', e => {
   else if (d.place !== undefined) { change({place: etat.place === d.place ? '' : d.place}, true); garde = `[data-place="${CSS.escape(d.place)}"]`; }
   else if (d.o) { change({...(d.o === 'libre' ? {} : d.o === 'manque' ? {perso: -1, place: ''} : {utile: false, camp: false}), [d.o]: !etat[d.o]}, true); garde = `[data-o="${d.o}"]`; }
   else if (d.perso !== undefined) { $('q').value = ''; change({...vide, perso: +d.perso}, true); history.replaceState(null, '', '#'); }
+  else if (d.metier !== undefined) { $('q').value = ''; change({...vide, m: +d.metier}, true); history.replaceState(null, '', '#' + slug(D.metiers[d.metier])); garde = `[data-m="${d.metier}"]`; }
   else if (d.plus) { ouverts.add(+d.plus); dessine(); }
   else if (d.q !== undefined) chercheur(d.q);
   else if (d.manque !== undefined) change({...vide, q: etat.q, manque: true}, true);
@@ -451,6 +463,23 @@ const parPerso = liste => {
 };
 const tops = parPerso(crafts).slice(0, 5);
 $('podium').innerHTML = tops.map(([n, i]) => `<li><button type="button" data-perso="${i}"><span>${ech(D.persos[i][0])}</span><b>${nb(n)}</b><i style="width:${(100 * n / tops[0][0]).toFixed(1)}%"></i></button></li>`).join('');
+
+// Un anneau par métier : recettes connues sur le total (connues + manquantes).
+// L'icône est celle d'un craft typique du métier, ou du premier qui en a une.
+const VEDETTES = [9954, 10431, 13056, 11394, 57020, 56770, 8796, 54196, 55076];
+const image = c => !!D.images?.[D.icones?.[c.id]];
+const jauges = D.metiers.map((nom, i) => {
+  const siens = crafts.filter(c => c.m === i), n = siens.length, total = n + manquants.filter(c => c.m === i).length;
+  return {nom, i, n, total, c: siens.find(c => VEDETTES.includes(c.id) && image(c)) || siens.find(image)};
+}).filter(j => j.n && j.total >= 10).sort((a, b) => b.n - a.n);   // sans la récolte : 2 ou 3 rangs seulement
+$('parmetier').hidden = !jauges.length || !manquants.length;
+$('jauges').innerHTML = jauges.map(({nom, i, n, total, c}) => {
+  const part = 100 * n / total;
+  return `<li><button type="button" data-metier="${i}" class="${n === total ? 'fini' : ''}" title="${Math.floor(part)} %"><span class="anneau"><svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="39"/><circle class="plein" cx="44" cy="44" r="39" pathLength="100" style="stroke-dashoffset:${(100 - part).toFixed(1)}"/></svg>${c ? icone(c.id) : ''}</span><span>${ech(nom)}</span><span class="n"><b>${nb(n)}</b> / ${nb(total)}</span></button></li>`;
+}).join('');
+// Les anneaux se remplissent quand on arrive dessus
+if ('IntersectionObserver' in window) new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { $('jauges').classList.add('vu'); o.disconnect(); } }, {threshold: .3}).observe($('jauges'));
+else $('jauges').classList.add('vu');
 
 const m = /^(\d+)\/(\d+)\/(\d+) (\d+):(\d+)$/.exec(D.maj);
 if (m) {
