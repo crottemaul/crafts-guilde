@@ -14,12 +14,11 @@ Wicked Smoothie
 Steaming Stag Steak
 54497 ; Steak de frappe rapide
 Flank au Poivre
-10249 ; Saumon solécaille poché
 10246 ; Calmar grillé
 Dirge's Kickin' Chimaerok Chops
 54493 ; Ragoût de tortue savoureux
-59518 ; Poisson cuirassé
 54492 ; Hachis de chauve-souris
+8623 ; Chili de souffle de dragon
 
 # --- ENCHANTEMENT ---
 11394 ; Ench. d'arme (Croisé)
@@ -69,6 +68,15 @@ Steadfast Libram
 Totem of Urgency
 13140 ; Huile de mana inférieure
 13141 ; Huile de sorcier
+Enchant Weapon - Healing Power
+12719 ; Ench. de bracelets (Régénération de mana)
+Enchant Bracer - Superior Intellect
+13127 ; Ench. de cape (Résistance au Feu supérieure)
+11374 ; Ench. de bottes (Endurance supérieure)
+11379 ; Ench. de bottes (Esprit)
+51801 ; Enchantement d’objet en main gauche (Intelligence excellente)
+9598 ; Thorium enchanté
+9597 ; Cuir enchanté
 
 # --- TRAVAIL DU CUIR ---
 55027 ; Renfort d’armure robuste mystique
@@ -103,6 +111,24 @@ Grimstitch Spaulders
 Grimstitch Gloves
 Grimstitch Pants
 Grimstitch Boots
+Timbermaw Brawlers
+Broodwatcher's Treaders
+Living Shoulders
+Stormshroud Armor
+Stormshroud Pants
+Stormshroud Shoulders
+Red Dragonscale Breastplate
+Onyxia Scale Cloak
+Grovekeeper Kilt
+Grovekeeper Leggings
+Grovekeeper Legguards
+Grovekeeper Trousers
+Spiritcaller Kilt
+Spiritcaller Leggings
+Spiritcaller Pants
+8056 ; Carquois de tir rapide
+8057 ; Giberne en cuir épais
+10756 ; Peau robuste traitée
 
 # --- COUTURE ---
 10487 ; Etoffe lunaire
@@ -136,6 +162,15 @@ Bottomless Bag
 10431 ; Sac en étoffe lunaire
 55547 ; Sac de composants en étoffe lunaire
 Shroud of Stars
+Robe of Winter Night
+10439 ; Epaulières en gangrétoffe
+12344 ; Cape de sauvegarde
+Mooncloth Boots
+13398 ; Sac en gangrétoffe
+Felblood Soul Bag
+13813 ; Grand sac d'enchantement
+Cenarion Herb Bag
+12325 ; Tenue d'ogre gordok
 
 # --- ALCHIMIE ---
 9979 ; Flacon de sagesse distillée
@@ -152,7 +187,6 @@ Flask of Natural Swiftness
 9954 ; Elixir des arcanes supérieur
 6017 ; Elixir de Puissance de l'ombre
 Elixir of Nature Power
-4396 ; Élixir de puissance du feu
 Elixir of Frost Power
 9952 ; Elixir de la Mangouste
 54558 ; Élixir du grizzly
@@ -178,6 +212,8 @@ Greater Nature Protection Potion
 9958 ; Potion de protection contre les Arcanes supérieure
 9840 ; Transmutation d'arcanite
 59405 ; Transmutation : légionite
+54190 ; Eau-de-feu distillée
+Restorative Potion
 
 # --- FORGE ---
 Elemental Sharpening Stone
@@ -209,6 +245,10 @@ Evergreen Shield
 Justice Legguards
 Justice Pauldrons
 Legplates of Glory
+Heartseeker
+Enchanted Thorium Leggings
+4205 ; Dragonne en acier
+11480 ; Bâtonnet en arcanite
 
 # --- INGENIERIE ---
 Swiftfeather Arrow
@@ -222,3 +262,10 @@ EZ-Thro Dark Bomb
 EZ-Thro Thorium Grenade
 EZ-Thro Mana Bomb
 SAF-T Clever Dynamite
+4927 ; Bottes-fusées gobelines
+56785 ; Déchiqueteur d’urgence SUR-T – Long-Guet
+56784 ; Transporteur de terrain Ev-Lan vers Gadgetzan
+56786 ; Transporteur de terrain SUR-VLAN vers le mont Hyjal
+
+# --- SECOURISME ---
+54196 ; Potion de soins majeure
