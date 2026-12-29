@@ -295,7 +295,7 @@ function icone(id) {
   return `<span class="ico ${qualite(fiches[id])}" aria-hidden="true"${url ? ` style="background-image:url(${url})"` : ''}>${url ? '' : '?'}</span>`;
 }
 const PAGE = 50, MAXGENS = 8;
-const vide = {q: '', m: -1, place: '', perso: -1, utile: false, conso: false, role: '', camp: false, libre: false, voir: ''};
+const vide = {q: '', m: -1, place: '', perso: -1, utile: false, conso: false, role: '', camp: false, voir: ''};
 let etat = {...vide}, montre = PAGE;
 const etatActuel = () => etat;
 // Tri choisi par le visiteur : '' = ordre habituel (pertinence d'une recherche, ordre du campement, sinon le nom)
@@ -355,7 +355,6 @@ function passe(sauf, etat, bassin, parLeNom) {
     if (etat.utile && !c.utile) continue;
     if (etat.camp && c.camp < 0) continue;
     if (etat.conso && !(c.roles && (sauf === 'role' || !etat.role || c.roles.includes(etat.role)))) continue;
-    if (etat.libre && c.lie === 1) continue;
     if (parLeNom && !mots.some(mot => c.n.includes(mot) || c.e.includes(mot) || c.objet.includes(mot))) continue;   // ni tout un métier, ni tout un vendeur
     const v = mots.length ? note(parLeNom ? {...c, gens: ''} : c, mots, phrase) : 1;
     if (v) out.push([v, c]);
@@ -430,7 +429,6 @@ function dessine() {
   $('options').innerHTML = bouton('data-o="utile"', 'Pépites', etat.utile)   // grisés plutôt que retirés : les boutons ne bougent pas
     + (consos.length ? bouton('data-o="conso"', 'Conso Raid', etat.conso) : '')
     + (crafts.some(c => c.camp >= 0) ? bouton('data-o="camp"' + (bassin.some(c => c.camp >= 0) || etat.camp ? '' : ' disabled'), 'Campement', etat.camp) : '')
-    + (crafts.some(c => c.lie === 1) ? bouton('data-o="libre"' + (bassin.some(c => c.lie === 1) || etat.libre ? '' : ' disabled'), 'Masquer les objets liés', etat.libre) : '')
     + (manquants.length ? '<div class="trio" role="group" aria-label="Crafts à afficher">' + [['connus', 'Connus', nConnus], ['tous', 'Tous', nConnus + nManquants], ['manquants', 'Manquants', nManquants]]
       .map(([v, t, n]) => bouton(`data-voir="${v}"${seul}`, t, mode() === v, n)).join('') + '</div>' : '');
 
@@ -441,7 +439,7 @@ function dessine() {
       `<button type="button" data-m="${etat.m === +m ? -1 : m}" aria-pressed="${etat.m === +m}" class="${n >= 300 ? 'fini' : ''}">${anneau(Math.min(100, n / 3), image({id: 'm' + m}) && {id: 'm' + m})}<span>${ech(D.metiers[m])}</span><span class="n"><b>${ech(n)}</b> / 300</span></button>`).join('')}</div></div><button type="button" data-perso="-1">Voir toute la guilde</button>`;
   }
   // Prévient quand un filtre actif cache des résultats de la recherche
-  const actifs = [etat.m >= 0 && D.metiers[etat.m], etat.place, etat.perso >= 0 && D.persos[etat.perso][0], etat.utile && 'Pépites', etat.conso && 'Conso Raid', etat.role, etat.camp && 'Campement', etat.libre && 'Objets liés masqués', mode() === 'manquants' && 'Manquants'].filter(Boolean);
+  const actifs = [etat.m >= 0 && D.metiers[etat.m], etat.place, etat.perso >= 0 && D.persos[etat.perso][0], etat.utile && 'Pépites', etat.conso && 'Conso Raid', etat.role, etat.camp && 'Campement', mode() === 'manquants' && 'Manquants'].filter(Boolean);
   const montres = new Set(res), caches = etat.q.trim() && actifs.length ? filtre('', {...vide, q: etat.q}).filter(c => !montres.has(c)).length : 0;
   $('ailleurs').hidden = !caches;
   if (caches) $('ailleurs').innerHTML = `<span><b>${nb(caches)} autre${s(caches)} résultat${s(caches)}</b> caché${s(caches)} par le filtre ${ech(actifs.join(' + '))}</span><button type="button" data-zero>Chercher partout</button>`;
@@ -540,7 +538,7 @@ document.addEventListener('click', e => {
   if (d.m !== undefined) { change({m: +d.m, place: ''}, true); history.replaceState(null, '', '#' + (+d.m < 0 ? '' : slug(D.metiers[d.m]))); garde = `[data-m="${d.m}"]`; }
   else if (d.place !== undefined) { change({place: etat.place === d.place ? '' : d.place}, true); garde = `[data-place="${CSS.escape(d.place)}"]`; }
   else if (d.role !== undefined) { change({role: etat.role === d.role ? '' : d.role}, true); garde = `[data-role="${CSS.escape(d.role)}"]`; }
-  else if (d.o) { change({...(d.o === 'libre' ? {} : {utile: false, camp: false, conso: false, role: '', ...(d.o === 'conso' ? {place: '', perso: -1} : {})}), [d.o]: !etat[d.o]}, true); garde = `[data-o="${d.o}"]`; }
+  else if (d.o) { change({utile: false, camp: false, conso: false, role: '', ...(d.o === 'conso' ? {place: '', perso: -1} : {}), [d.o]: !etat[d.o]}, true); garde = `[data-o="${d.o}"]`; }
   else if (d.voir) {   // la valeur par défaut redevient '' : Conso Raid peut alors tout montrer
     const e = {...etat, voir: d.voir === mode({...etat, voir: ''}) ? '' : d.voir};
     change({voir: e.voir, place: base(e).some(c => c.m === e.m && c.place === e.place) ? e.place : ''}, true); garde = `[data-voir="${d.voir}"]`;
