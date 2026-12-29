@@ -97,7 +97,10 @@ header svg{position:absolute;right:0;bottom:-1px;height:min(100%,310px);aspect-r
 #emplacements{border-top:1px solid var(--line);padding-top:10px}#haut{border-bottom:1px solid var(--line);padding-bottom:10px}#options button:disabled{opacity:.4;cursor:default;background:var(--bg)}
 #reglages #options [aria-pressed=true]{background:var(--teal);color:var(--bg)}#options [aria-pressed=true] small{color:inherit}
 #fiche{margin-top:20px;background:var(--tealbg);border-radius:12px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
-#fiche[hidden]{display:none}#fiche h2{font-size:24px}#fiche p{margin:4px 0 0}#fiche button{background:var(--bg)}
+#fiche[hidden]{display:none}#fiche h2{font-size:24px}#fiche p{margin:4px 0 0}#fiche button{background:var(--bg)}#fiche>div{flex:1 1 300px;min-width:0}
+#fiche .jauges{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0 -8px}#fiche .jauges button{display:flex;flex-direction:column;align-items:center;width:104px;padding:8px 2px;border-radius:10px;background:none;font-size:14px;line-height:1.35}
+#fiche .jauges button:hover{background:#ffffff14}#fiche .jauges [aria-pressed=true]{background:#ffffff24}
+#fiche .anneau{width:56px;height:56px;margin-bottom:4px}#fiche .anneau circle:first-child{stroke:#ffffff24}#fiche .ico{width:34px;height:34px}#fiche .n{font-size:13px;color:var(--soft)}#fiche .n b{font-size:15px;color:var(--ink)}
 #tete{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;margin-top:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 #compte{margin:0;color:var(--soft)}
 #tri{display:flex;gap:8px;align-items:center;margin-left:auto;color:var(--soft);font-size:14.5px}#tri[hidden]{display:none}#tete:has(#compte:empty){border:0}
@@ -167,7 +170,7 @@ footer :focus-visible{outline-color:#25cdbd}
 #jauges button{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;padding:8px 2px;border-radius:12px;background:none;color:#fff;line-height:1.3}
 #jauges button:hover{background:#531a1b}
 .anneau{position:relative;display:grid;place-items:center;width:88px;height:88px;margin-bottom:6px}
-.anneau svg{position:absolute;inset:0;transform:rotate(-90deg)}.anneau circle{fill:none;stroke-width:7;stroke:#652626}
+.anneau svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.anneau circle{fill:none;stroke-width:7;stroke:#652626}
 .anneau .plein{stroke:#ffc24d;stroke-linecap:round;stroke-dasharray:100;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.7,.2,1)}.fini .plein{stroke:#25cdbd}
 .anneau .ico{width:54px;height:54px;border:0;border-radius:50%}
 #jauges:not(.vu) .plein{stroke-dashoffset:100!important}
@@ -258,6 +261,7 @@ const fiches = D.fiches || {};
 // Pseudos aux couleurs de classe ; blanc si la classe est inconnue
 const CLASSES = {1: 'Guerrier', 2: 'Paladin', 3: 'Chasseur', 4: 'Voleur', 5: 'Prêtre', 7: 'Chaman', 8: 'Mage', 9: 'Démoniste', 11: 'Druide'};
 const identite = i => { const [, , c, niv] = D.persos[i]; return [CLASSES[c], niv && 'niveau ' + niv].filter(Boolean).join(' ').replace(/^n/, 'N'); };   // « Chasseur niveau 60 »
+const anneau = (part, c) => `<span class="anneau"><svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="39"/><circle class="plein" cx="44" cy="44" r="39" pathLength="100" style="stroke-dashoffset:${(100 - part).toFixed(1)}"/></svg>${c ? icone(c.id) : ''}</span>`;
 const classe = i => { const c = D.persos[i][2], t = identite(i); return (CLASSES[c] ? ` class="cl${c}"` : '') + (t ? ` title="${t}"` : ''); };
 for (const c of [...crafts, ...manquants]) {
   if (fiches[c.id] && !fiches[c.id].n) fiches[c.id].n = c.nom;
@@ -409,7 +413,8 @@ function dessine() {
   $('fiche').hidden = etat.perso < 0;
   if (etat.perso >= 0) {
     const [nom, niveaux] = D.persos[etat.perso];
-    $('fiche').innerHTML = `<div><h2${classe(etat.perso)}>${ech(nom)}</h2>${identite(etat.perso) ? `<p class="id">${identite(etat.perso)}</p>` : ''}<p>${Object.entries(niveaux).map(([m, n]) => ech(D.metiers[m]) + ' <b>' + ech(n) + '</b>').join(', ')}</p></div><button type="button" data-perso="-1">Voir toute la guilde</button>`;
+    $('fiche').innerHTML = `<div><h2${classe(etat.perso)}>${ech(nom)}</h2>${identite(etat.perso) ? `<p class="id">${identite(etat.perso)}</p>` : ''}<div class="jauges">${Object.entries(niveaux).sort((a, b) => b[1] - a[1]).map(([m, n]) =>   // niveau du métier, sur 300
+      `<button type="button" data-m="${etat.m === +m ? -1 : m}" aria-pressed="${etat.m === +m}" class="${n >= 300 ? 'fini' : ''}">${anneau(Math.min(100, n / 3), image({id: 'm' + m}) && {id: 'm' + m})}<span>${ech(D.metiers[m])}</span><span class="n"><b>${ech(n)}</b> / 300</span></button>`).join('')}</div></div><button type="button" data-perso="-1">Voir toute la guilde</button>`;
   }
   // Prévient quand un filtre actif cache des résultats de la recherche
   const actifs = [etat.m >= 0 && D.metiers[etat.m], etat.place, etat.perso >= 0 && D.persos[etat.perso][0], etat.utile && 'Top crafts', etat.conso && 'Consos raid', etat.role, etat.camp && 'Campement', etat.libre && 'Objets liés masqués', etat.manque && 'Recettes manquantes'].filter(Boolean);
@@ -579,7 +584,7 @@ const jauges = D.metiers.map((nom, i) => {
 $('parmetier').hidden = !jauges.length || !manquants.length;
 $('jauges').innerHTML = jauges.map(({nom, i, n, total, c}) => {
   const part = 100 * n / total;
-  return `<li><button type="button" data-metier="${i}" class="${n === total ? 'fini' : ''}" title="${Math.floor(part)} %"><span class="anneau"><svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="39"/><circle class="plein" cx="44" cy="44" r="39" pathLength="100" style="stroke-dashoffset:${(100 - part).toFixed(1)}"/></svg>${c ? icone(c.id) : ''}</span><span>${ech(nom)}</span><span class="n"><b>${nb(n)}</b> / ${nb(total)}</span></button></li>`;
+  return `<li><button type="button" data-metier="${i}" class="${n === total ? 'fini' : ''}" title="${Math.floor(part)} %">${anneau(part, c)}<span>${ech(nom)}</span><span class="n"><b>${nb(n)}</b> / ${nb(total)}</span></button></li>`;
 }).join('');
 // Les anneaux se remplissent quand on arrive dessus
 if ('IntersectionObserver' in window) new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { $('jauges').classList.add('vu'); o.disconnect(); } }, {threshold: .3}).observe($('jauges'));
