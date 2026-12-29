@@ -129,7 +129,7 @@ header svg{position:absolute;right:0;bottom:-1px;height:min(100%,310px);aspect-r
 .ico{flex:none;width:44px;height:44px;border-radius:6px;border:2px solid var(--line);background:var(--chip) center/108% no-repeat;display:grid;place-items:center;color:var(--soft);font-weight:700}
 .ico.UNCOMMON{border-color:light-dark(#19a80a,#1eff00)}.ico.RARE{border-color:#1479e0}.ico.EPIC{border-color:#a641ee}.ico.LEGENDARY{border-color:#ff8000}
 #bulle .tete{display:flex;gap:10px;align-items:center;margin-bottom:5px}#bulle .tete b{margin:0}#bulle .ico{width:40px;height:40px}
-@media(max-width:640px){#liste li{grid-template-columns:minmax(0,1fr)}#metiers{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-inline:-14px;padding-inline:14px}#metiers button{flex:none}}
+@media(max-width:640px){#liste li{grid-template-columns:minmax(0,1fr)}#metiers,#emplacements{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-inline:-14px;padding-inline:14px}#metiers button,#emplacements button{flex:none}}
 </style>
 <main class="in">
 <div id="idees"><span>Par exemple</span></div>
@@ -202,19 +202,41 @@ const slug = t => net(t).replace(/[^a-z0-9]+/g, '-');
 // Filtre « Campement » : la liste vient de crafts_campement.txt, dans son ordre
 const rangCamp = new Map((D.campement || []).map((id, i) => [id, i]));
 
-// Cuisine : le bonus du plat, lu dans son infobulle, sert de second filtre
+// Second filtre de chaque métier. Celui de l'enchantement vient du script, les autres sont lus dans les infobulles.
+const infos = id => D.fiches?.[id]?.l || [];
+// Cuisine : le bonus du plat
 const BONUS = [['Soins', /puissance des soins/], ['Dégâts des sorts', /degats des sorts/], ['Puissance d\'attaque', /puissance d attaque/], ['Critique', /critique/],
   ['Force', /la force/], ['Agilité', /l agilite/], ['Endurance', /l endurance/], ['Intelligence', /l intelligence/], ['Esprit', /l esprit/], ['Armure', /armure/], ['Pêche', /peche/]];
-const bonusPlat = id => {
-  const texte = net((D.fiches?.[id]?.l || []).map(x => x[1]).join(' ')), i = texte.indexOf('bonus');
-  return i >= 0 && BONUS.find(([, motif]) => motif.test(texte.slice(i)))?.[0] || 'Autres';
+// Alchimie : le genre, d'après les noms français et anglais
+const GENRES = [['Transmutations', /^transmute/], ['Flacons', /^flacon|^flask/], ['Élixirs', /^elixir/], ['Protections', /protection|resistance/],
+  ['Soins et mana', /^potion.*(soin|soigneur|mana|regeneration)|(healing|mana|mender s|rejuvenation) potion/], ['Autres potions', /^(potion|breuvage|draught)|potion$/], ['Huiles', /^huile|oil$/]];
+// Couture, cuir et forge : l'emplacement de la pièce
+const EMPLACEMENTS = {'Tête': 'Tête', 'Epaule': 'Épaules', 'Épaule': 'Épaules', 'Dos': 'Dos', 'Torse': 'Torse', 'Poignets': 'Poignets', 'Mains': 'Mains', 'Taille': 'Taille', 'Jambes': 'Jambes', 'Pieds': 'Pieds', 'Chemise': 'Chemise',
+  'À une main': 'Une main', 'Main droite': 'Une main', 'Deux mains': 'Deux mains', 'Main gauche': 'Bouclier'};
+const SANS_FICHE = [['Pieds', /(boots|greaves|sabatons|treads|stompers|sandals)$/], ['Mains', /(gauntlets|gloves|grips|handguards|mitts)$/],
+  ['Jambes', /(kilt|leggings|legguards|legplates|pants|trousers)$/], ['Épaules', /(epaulets|mantle|pauldrons|shoulders|shoulderpads|spaulders)$/]];
+const cherche = (table, texte) => table.find(([, motif]) => motif.test(texte))?.[0];
+const categorie = (id, metier, n, e) => {
+  if (metier === 'Cuisine') {
+    const texte = net(infos(id).map(x => x[1]).join(' ')), i = texte.indexOf('bonus');
+    return i >= 0 && cherche(BONUS, texte.slice(i)) || 'Autres';
+  }
+  if (metier === 'Alchimie') return GENRES.find(([, motif]) => motif.test(e) || motif.test(n))?.[0] || 'Autres';
+  if (!['Couture', 'Travail du cuir', 'Forge'].includes(metier)) return '';
+  const piece = infos(id).find(x => EMPLACEMENTS[x[1]]);
+  if (piece) return EMPLACEMENTS[piece[1]];
+  if (infos(id).some(x => /^(Conteneur|Sac |Carquois|Giberne)/.test(x[1]))) return 'Sacs';
+  if (/armor kit$/.test(e)) return 'Renforts d\'armure';
+  if (/(sharpening|weight) ?stone$|shield spike$|counterweight$|weapon chain$|spurs$/.test(e)) return 'Pierres et améliorations';
+  return !infos(id).length && cherche(SANS_FICHE, e) || 'Autres';
 };
 const lit = ([id, m, nom, en, place, utile, lie, p]) => {
   const metier = D.metiers[m];
-  if (metier === 'Cuisine') place = bonusPlat(id);
   const n = net(nom), e = net(en);
+  place = place || categorie(id, metier, n, e);
+  const matiere = infos(id).find(x => EMPLACEMENTS[x[1]])?.[2] || '';   // tissu, cuir, mailles, plaques : pour la recherche
   const camp = rangCamp.get(id) ?? -1;
-  return {id, m, metier, nom, en, place, utile, lie, p, n, e, camp, autre: net(metier + ' ' + place + (camp >= 0 ? ' campement' : '') + (/^(Transmute|Smelt)/.test(en) ? ' barre lingot' : '')), gens: net(p.map(i => D.persos[i][0]).join(' | '))};
+  return {id, m, metier, nom, en, place, utile, lie, p, n, e, camp, autre: net(metier + ' ' + (place === 'Soins et mana' ? '' : place) + ' ' + matiere + (camp >= 0 ? ' campement' : '') + (/^(Transmute|Smelt)/.test(en) ? ' barre lingot' : '')), gens: net(p.map(i => D.persos[i][0]).join(' | '))};
 };
 const crafts = D.crafts.map(c => ({...lit(c), niveau: D.requis?.[c[0]] || 0}));
 // Recettes présentes en jeu que personne ne connaît : mêmes champs, plus le niveau et où l'apprendre
@@ -350,8 +372,11 @@ function dessine() {
     + D.metiers.map((m, i) => parMetier.has(i) || i === etat.m ? bouton(`data-m="${i}"`, m, etat.m === i, parMetier.get(i) || 0, image({id: 'm' + i}) ? icone('m' + i) : '') : '').join('');
   if (etat.m >= 0) for (const c of filtre('place')) if (c.place) parPlace.set(c.place, (parPlace.get(c.place) || 0) + 1);
   const ordre = ['Armes', 'Armes à deux mains', 'Main gauche', 'Boucliers', 'Colliers', 'Capes', 'Plastrons', 'Brassards', 'Gants', 'Bottes', 'Huiles et autres',
+    'Une main', 'Deux mains', 'Bouclier', 'Tête', 'Épaules', 'Dos', 'Torse', 'Poignets', 'Mains', 'Taille', 'Jambes', 'Pieds', 'Chemise', 'Sacs', 'Renforts d\'armure', 'Pierres et améliorations',
+    'Flacons', 'Élixirs', 'Soins et mana', 'Protections', 'Autres potions', 'Huiles', 'Transmutations',
     'Force', 'Agilité', 'Puissance d\'attaque', 'Critique', 'Dégâts des sorts', 'Soins', 'Intelligence', 'Esprit', 'Endurance', 'Armure', 'Pêche', 'Autres'];
   const places = [...new Set(base().filter(c => c.m === etat.m).map(c => c.place))].filter(Boolean).sort((a, b) => ordre.indexOf(a) - ordre.indexOf(b));
+  if ($('emplacements').dataset.metier !== String(etat.m)) { $('emplacements').scrollLeft = 0; $('emplacements').dataset.metier = etat.m; }   // autre métier : retour au début de la ligne
   $('emplacements').innerHTML = places.map(p => bouton(`data-place="${ech(p)}"`, p, etat.place === p, parPlace.get(p) || 0)).join('');
   $('options').innerHTML = bouton('data-o="utile"', 'Top crafts', etat.utile)   // grisés plutôt que retirés : les boutons ne bougent pas
     + (crafts.some(c => c.camp >= 0) ? bouton('data-o="camp"' + (base().some(c => c.camp >= 0) || etat.camp ? '' : ' disabled'), 'Campement', etat.camp) : '')
