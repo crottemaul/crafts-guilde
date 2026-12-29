@@ -38,7 +38,7 @@
 9156 ; Pierre à aiguiser dense
 9157 ; Caillou dense
 
-[Distance]
+[Chasseur]
 58411 ; Flacon d’agression naturelle
 9978 ; Flacon des Titans
 9952 ; Elixir de la Mangouste
