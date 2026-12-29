@@ -695,7 +695,7 @@ function Update-Trouvailles {
     # Pour Discord : les 5 derniers Top crafts que personne ne connaissait dans la guilde
     $script:decouvertes = @($liste | Where-Object { $_.premiere -and $utiles[[string]$_.recette] -and $numPerso.ContainsKey($_.perso) -and $parRecette.ContainsKey([string]$_.recette) } |
             Group-Object { "$($_.jour)|$($_.recette)" } | ForEach-Object {
-                [pscustomobject]@{ Jour = [int]$_.Group[0].jour; Recette = $parRecette[[string]$_.Group[0].recette][0].Recette; Persos = @($_.Group | ForEach-Object { $_.perso } | Sort-Object -Unique) }
+                [pscustomobject]@{ Jour = [int]$_.Group[0].jour; Recette = $parRecette[[string]$_.Group[0].recette][0].Recette; Metier = [string]$parRecette[[string]$_.Group[0].recette][0].IdMetier; Persos = @($_.Group | ForEach-Object { $_.perso } | Sort-Object -Unique) }
             } | Sort-Object { -$_.Jour }, Recette | Select-Object -First 5)
 
     # Pour le site : les Top crafts et les recettes de haut niveau, les plus recentes d'abord
@@ -907,17 +907,22 @@ foreach ($groupe in ($selection | Group-Object IdMetier | Sort-Object { $_.Group
 
 # Le site et les decouvertes. Avec DISCORD_LISTE = non, c'est le seul message du salon ;
 # sinon il vient apres la liste, donc c'est le premier qu'on voit en ouvrant le salon.
-if ($env:ADRESSE_SITE -and $messages.Count) {
-    $texte = "<$env:ADRESSE_SITE>"      # entre < > : pas de grand apercu sous le lien
-    if ($decouvertes) {
-        $texte += "`n### Derni$([char]0xE8)res d$([char]0xE9)couvertes de la guilde"
-        foreach ($d in $decouvertes) {
-            $jour = [datetime]::ParseExact("$($d.Jour)", 'yyyyMMdd', [Globalization.CultureInfo]::InvariantCulture).ToString('dd/MM/yyyy', [Globalization.CultureInfo]::InvariantCulture)
-            $texte += "`n**$($d.Recette)** : $($d.Persos -join ', '), le $jour"
-        }
+$fichierTexte = Join-Path $PSScriptRoot 'message_discord.txt'      # {lien} et {decouvertes} y sont remplaces
+if ($env:ADRESSE_SITE -and $messages.Count -and (Test-Path $fichierTexte)) {
+    $francais = [Globalization.CultureInfo]::GetCultureInfo('fr-FR')
+    $lignesTexte = foreach ($d in $decouvertes) {
+        $jour = [datetime]::ParseExact("$($d.Jour)", 'yyyyMMdd', [Globalization.CultureInfo]::InvariantCulture)
+        $quand = $jour.ToString($(if ($jour.Year -eq (Get-Date).Year) { 'd MMMM' } else { 'd MMMM yyyy' }), $francais)
+        $emoji = if ($icones[$d.Metier]) { [char]::ConvertFromUtf32($icones[$d.Metier]) } else { [char]::ConvertFromUtf32(0x2728) }
+        $qui = @($d.Persos | ForEach-Object { "**$_**" })
+        if ($qui.Count -gt 1) { $qui = ($qui[0..($qui.Count - 2)] -join ', ') + " et $($qui[-1])" }
+        "$emoji **$($d.Recette)**, gr$([char]0xE2)ce $([char]0xE0) $qui ($quand)"
     }
+    if (-not $lignesTexte) { $lignesTexte = "Rien de nouveau pour l'instant." }
+    $texte = [IO.File]::ReadAllText($fichierTexte, $utf8).Replace("`r", '').Trim()
+    $texte = $texte.Replace('{lien}', "<$env:ADRESSE_SITE>").Replace('{decouvertes}', (@($lignesTexte) -join "`n"))   # < > : pas de grand apercu sous le lien
     if ($env:DISCORD_LISTE -eq 'non') { $messages.Clear() }      # les anciens messages de liste sont supprimes plus bas
-    $messages.Add([pscustomobject]@{ Cle = 'site'; Titre = [char]::ConvertFromUtf32(0x1F50E) + ' Chercher un craft sur le site'; Texte = $texte; Couleur = 0xC5331E })
+    $messages.Add([pscustomobject]@{ Cle = 'site'; Titre = ''; Texte = $texte; Couleur = 0xC5331E })
 }
 
 if ($Apercu) {
@@ -996,7 +1001,8 @@ if ($premierNouveau -ge 0 -and $premierNouveau -lt $dernierAncien) {
 $crees = 0; $modifies = 0
 foreach ($m in $messages) {
     $contenu = @{ allowed_mentions = @{ parse = @() } }   # un pseudo ne peut jamais notifier quelqu'un
-    if ($Encadre) {
+    if (-not $m.Titre) { $contenu.content = $m.Texte; $contenu.embeds = @() }      # message libre, sans date
+    elseif ($Encadre) {
         $contenu.content = ''
         $contenu.embeds = @(@{ title = $m.Titre; description = $m.Texte; color = $m.Couleur; footer = @{ text = $date } })
     }

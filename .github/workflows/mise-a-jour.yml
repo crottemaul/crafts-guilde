@@ -6,7 +6,7 @@ on:
   workflow_dispatch:           # bouton « Run workflow » pour lancer à la main
   push:                        # et dès qu'un de ces fichiers est modifié
     branches: [main]
-    paths: [crafts_utiles.txt, crafts_campement.txt, consos_raid.txt, recettes_disponibles.txt, crafts_guilde.html, recettes_guilde.ps1, .github/workflows/mise-a-jour.yml]
+    paths: [crafts_utiles.txt, crafts_campement.txt, consos_raid.txt, message_discord.txt, recettes_disponibles.txt, crafts_guilde.html, recettes_guilde.ps1, .github/workflows/mise-a-jour.yml]
 
 permissions:
   contents: write              # enregistrer le dossier donnees
