@@ -666,7 +666,8 @@ function Update-Trouvailles {
     $limite = [int](Get-Date).AddDays(-2 * $joursAffiches).ToString('yyyyMMdd')
     if (Test-Path $fichierTrouvailles) {
         $anciennes = [IO.File]::ReadAllText($fichierTrouvailles, $utf8) | ConvertFrom-Json
-        foreach ($t in $anciennes) { if ($t -and [int]$t.jour -ge $limite) { $liste += $t; $notees["$($t.perso)|$($t.recette)"] = $true } }
+        # Les premieres de la guilde sont gardees sans limite, pour le message Discord
+        foreach ($t in $anciennes) { if ($t -and ([int]$t.jour -ge $limite -or $t.premiere)) { $liste += $t; $notees["$($t.perso)|$($t.recette)"] = $true } }
     }
     $jour = [int](Get-Date).ToString('yyyyMMdd')
     foreach ($groupe in ($lignes | Group-Object Personnage | Sort-Object Name)) {
@@ -691,6 +692,12 @@ function Update-Trouvailles {
     $textes = foreach ($t in $liste) { "{`"jour`":$($t.jour),`"perso`":$(Get-Json $t.perso),`"recette`":$($t.recette),`"premiere`":$($t.premiere)}" }
     [IO.File]::WriteAllText($fichierTrouvailles, "[`n$(@($textes) -join ",`n")`n]", $utf8)
 
+    # Pour Discord : les 5 derniers Top crafts que personne ne connaissait dans la guilde
+    $script:decouvertes = @($liste | Where-Object { $_.premiere -and $utiles[[string]$_.recette] -and $numPerso.ContainsKey($_.perso) -and $parRecette.ContainsKey([string]$_.recette) } |
+            Group-Object { "$($_.jour)|$($_.recette)" } | ForEach-Object {
+                [pscustomobject]@{ Jour = [int]$_.Group[0].jour; Recette = $parRecette[[string]$_.Group[0].recette][0].Recette; Persos = @($_.Group | ForEach-Object { $_.perso } | Sort-Object -Unique) }
+            } | Sort-Object { -$_.Jour }, Recette | Select-Object -First 5)
+
     # Pour le site : les Top crafts et les recettes de haut niveau, les plus recentes d'abord
     $debut = [int](Get-Date).AddDays(-$joursAffiches).ToString('yyyyMMdd')
     return @($liste | Where-Object {
@@ -699,6 +706,7 @@ function Update-Trouvailles {
             ($utiles[$id] -or ($sources[$id] -and $niveauxRequis[$id] -ge $niveauTrouvaille))
         } | Sort-Object { -$_.jour }, perso, recette)
 }
+$decouvertes = @()
 $sources = @{}         # ou s'apprennent les recettes connues, d'apres recettes_disponibles.txt
 $trouvees = @{}
 $niveauxRequis = @{}   # niveau demande par les recettes connues, pour le tri du site
@@ -897,6 +905,19 @@ foreach ($groupe in ($selection | Group-Object IdMetier | Sort-Object { $_.Group
     }
 }
 
+# Dernier message, donc le premier qu'on voit en ouvrant le salon : le site et les decouvertes
+if ($env:ADRESSE_SITE -and $messages.Count) {
+    $texte = "<$env:ADRESSE_SITE>"      # entre < > : pas de grand apercu sous le lien
+    if ($decouvertes) {
+        $texte += "`n### Derni$([char]0xE8)res d$([char]0xE9)couvertes de la guilde"
+        foreach ($d in $decouvertes) {
+            $jour = [datetime]::ParseExact("$($d.Jour)", 'yyyyMMdd', [Globalization.CultureInfo]::InvariantCulture).ToString('dd/MM/yyyy', [Globalization.CultureInfo]::InvariantCulture)
+            $texte += "`n**$($d.Recette)** : $($d.Persos -join ', '), le $jour"
+        }
+    }
+    $messages.Add([pscustomobject]@{ Cle = 'site'; Titre = [char]::ConvertFromUtf32(0x1F50E) + ' Chercher un craft sur le site'; Texte = $texte; Couleur = 0xC5331E })
+}
+
 if ($Apercu) {
     foreach ($m in $messages) { Write-Host "`n=== $($m.Titre) ===" -ForegroundColor Cyan; Write-Host ($m.Texte.Replace('**', '') -replace '(?m)^### (.+)$', "`n[ `$1 ]") }
     Write-Host "`nApercu seulement : rien n'a ete envoye." -ForegroundColor Green
@@ -954,8 +975,12 @@ if (Test-Path $fichierMessages) {
 }
 $date = "Mis $([char]0xE0) jour le $((Get-Date).ToString('dd/MM/yyyy HH:mm', [Globalization.CultureInfo]::InvariantCulture))"
 # Discord ajoute toujours un nouveau message en bas. S'il en faut un de plus,
-# on republie tout pour garder les metiers dans l'ordre.
-if ($anciens.Count -and @($messages | Where-Object { -not $anciens[$_.Cle] }).Count) {
+# on republie tout pour garder les metiers dans l'ordre, sauf s'il va a la fin.
+$premierNouveau = -1; $dernierAncien = -1
+for ($i = 0; $i -lt $messages.Count; $i++) {
+    if ($anciens[$messages[$i].Cle]) { $dernierAncien = $i } elseif ($premierNouveau -lt 0) { $premierNouveau = $i }
+}
+if ($premierNouveau -ge 0 -and $premierNouveau -lt $dernierAncien) {
     Write-Host 'La mise en page a change : les messages sont republies dans l''ordre.'
     foreach ($cle in @($anciens.Keys)) {
         [void](Send-Discord 'DELETE' "$webhook/messages/$($anciens[$cle])" $null)
