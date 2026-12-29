@@ -1,4 +1,4 @@
-# Recettes presentes en jeu : sert au bouton « Recettes manquantes » du site.
+# Recettes presentes en jeu : sert aux boutons « Tous » et « Manquants » du site.
 #
 # Une recette par ligne : numero de l'objet fabrique (celui de Wowhead, 0 pour un
 # enchantement) ; nom anglais ; niveau ; ou l'apprendre ; camp (Horde ou Alliance,
