@@ -1,4 +1,4 @@
-﻿# Consommables de raid : affiches sur le site avec le bouton "Consos raid".
+﻿# Consommables de raid : affiches sur le site avec le bouton "Conso Raid".
 #
 # Un bloc par role : son nom entre crochets, puis une recette par ligne ("ID ; nom", ou juste
 # le nom exact, francais ou anglais). Une conso peut etre dans plusieurs roles.

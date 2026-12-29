@@ -651,7 +651,7 @@ function Find-Manquantes {
 # --- 6 quater. Dernieres trouvailles : recettes apprises depuis la mise a jour precedente ---
 # connues.json garde ce que chaque membre connaissait ; trouvailles.json, les nouveautes.
 $joursAffiches = 30        # au-dela, une trouvaille n'est plus montree
-$niveauTrouvaille = 250    # en dessous, seuls les Top crafts sont montres
+$niveauTrouvaille = 250    # en dessous, seuls les Pepites sont montres
 function Test-Maitre($idRecette) { return "$($sources[$idRecette])" -match '^(Ma.tre|Apprise)' }
 function Update-Trouvailles {
     $fichierConnues = Join-Path $dossier 'connues.json'
@@ -692,13 +692,13 @@ function Update-Trouvailles {
     $textes = foreach ($t in $liste) { "{`"jour`":$($t.jour),`"perso`":$(Get-Json $t.perso),`"recette`":$($t.recette),`"premiere`":$($t.premiere)}" }
     [IO.File]::WriteAllText($fichierTrouvailles, "[`n$(@($textes) -join ",`n")`n]", $utf8)
 
-    # Pour Discord : les 5 derniers Top crafts que personne ne connaissait dans la guilde
+    # Pour Discord : les 5 derniers Pepites que personne ne connaissait dans la guilde
     $script:decouvertes = @($liste | Where-Object { $_.premiere -and $utiles[[string]$_.recette] -and $numPerso.ContainsKey($_.perso) -and $parRecette.ContainsKey([string]$_.recette) } |
             Group-Object { "$($_.jour)|$($_.recette)" } | ForEach-Object {
                 [pscustomobject]@{ Jour = [int]$_.Group[0].jour; Recette = $parRecette[[string]$_.Group[0].recette][0].Recette; Metier = [string]$parRecette[[string]$_.Group[0].recette][0].IdMetier; Persos = @($_.Group | ForEach-Object { $_.perso } | Sort-Object -Unique) }
             } | Sort-Object { -$_.Jour }, Recette | Select-Object -First 5)
 
-    # Pour le site : les Top crafts et les recettes de haut niveau, les plus recentes d'abord
+    # Pour le site : les Pepites et les recettes de haut niveau, les plus recentes d'abord
     $debut = [int](Get-Date).AddDays(-$joursAffiches).ToString('yyyyMMdd')
     return @($liste | Where-Object {
             $id = [string]$_.recette
@@ -822,7 +822,7 @@ if ($Site) {
         }
         Write-Host "Campement : $($campement.Count) objets."
     }
-    # Bouton "Consos raid" du site : consos_raid.txt, un bloc [role] suivi de ses recettes
+    # Bouton "Conso Raid" du site : consos_raid.txt, un bloc [role] suivi de ses recettes
     $roles = [ordered]@{}
     $fichierConsos = Join-Path $PSScriptRoot 'consos_raid.txt'
     if (Test-Path $fichierConsos) {
@@ -836,8 +836,8 @@ if ($Site) {
             if (-not $idRecette) { $consosAbsentes += ($entree -replace '^\d+\s*;\s*', ''); continue }
             if ($roles[$role] -notcontains $idRecette) { $roles[$role] += $idRecette }
         }
-        Write-Host "Consos raid : $(@($roles.Values | ForEach-Object { $_ } | Sort-Object -Unique).Count) recettes, $($roles.Count) roles."
-        if ($consosAbsentes) { Write-Host "Consos raid introuvables : $(@($consosAbsentes | Sort-Object -Unique) -join ', ')" -ForegroundColor Yellow }
+        Write-Host "Conso Raid : $(@($roles.Values | ForEach-Object { $_ } | Sort-Object -Unique).Count) recettes, $($roles.Count) roles."
+        if ($consosAbsentes) { Write-Host "Conso Raid introuvables : $(@($consosAbsentes | Sort-Object -Unique) -join ', ')" -ForegroundColor Yellow }
     }
     $jsonConsos = foreach ($role in $roles.Keys) { if ($roles[$role]) { "[$(Get-Json $role),[$($roles[$role] -join ',')]]" } }
     # Sons de la crotte : tous les fichiers prout*.mp3 places a cote du script

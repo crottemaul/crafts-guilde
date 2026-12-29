@@ -259,7 +259,7 @@ const consos = [];
   const type = c => c.metier === 'Cuisine' ? 2 : c.metier === 'Secourisme' || /potion|soins|protections/i.test(c.place) ? 3 : c.place === 'Flacons' ? 0 : c.metier === 'Alchimie' ? 1 : 4;
   for (const c of [...crafts, ...manquants]) if (roles.has(c.id)) { c.roles = roles.get(c.id); c.rangConso = type(c) * 1e4 + (c.p.length ? 0 : 1e3) + rang.indexOf(c.id); consos.push(c); }
 }
-// Connus, Tous ou Manquants. Sans choix du visiteur : Connus, sauf Consos raid, qui montre tout.
+// Connus, Tous ou Manquants. Sans choix du visiteur : Connus, sauf Conso Raid, qui montre tout.
 const tout = [...crafts, ...manquants];
 const mode = (e = etat) => e.perso >= 0 ? 'connus' : e.voir || (e.conso ? 'tous' : 'connus');
 const base = (e = etat) => ({connus: crafts, tous: tout, manquants})[mode(e)];
@@ -423,8 +423,8 @@ function dessine() {
     : places.map(p => bouton(`data-place="${ech(p)}"`, p, etat.place === p, parPlace.get(p) || 0)).join('');
   const bassin = base(), seul = etat.perso >= 0 ? ' disabled' : '';   // sur la fiche d'un perso, on ne voit que ses recettes
   const nConnus = passe('', etat, crafts).length, nManquants = passe('', etat, manquants).length;
-  $('options').innerHTML = bouton('data-o="utile"', 'Top crafts', etat.utile)   // grisés plutôt que retirés : les boutons ne bougent pas
-    + (consos.length ? bouton('data-o="conso"', 'Consos raid', etat.conso) : '')
+  $('options').innerHTML = bouton('data-o="utile"', 'Pépites', etat.utile)   // grisés plutôt que retirés : les boutons ne bougent pas
+    + (consos.length ? bouton('data-o="conso"', 'Conso Raid', etat.conso) : '')
     + (crafts.some(c => c.camp >= 0) ? bouton('data-o="camp"' + (bassin.some(c => c.camp >= 0) || etat.camp ? '' : ' disabled'), 'Campement', etat.camp) : '')
     + (crafts.some(c => c.lie === 1) ? bouton('data-o="libre"' + (bassin.some(c => c.lie === 1) || etat.libre ? '' : ' disabled'), 'Masquer les objets liés', etat.libre) : '')
     + (manquants.length ? '<div class="trio" role="group" aria-label="Crafts à afficher">' + [['connus', 'Connus', nConnus], ['tous', 'Tous', nConnus + nManquants], ['manquants', 'Manquants', nManquants]]
@@ -437,7 +437,7 @@ function dessine() {
       `<button type="button" data-m="${etat.m === +m ? -1 : m}" aria-pressed="${etat.m === +m}" class="${n >= 300 ? 'fini' : ''}">${anneau(Math.min(100, n / 3), image({id: 'm' + m}) && {id: 'm' + m})}<span>${ech(D.metiers[m])}</span><span class="n"><b>${ech(n)}</b> / 300</span></button>`).join('')}</div></div><button type="button" data-perso="-1">Voir toute la guilde</button>`;
   }
   // Prévient quand un filtre actif cache des résultats de la recherche
-  const actifs = [etat.m >= 0 && D.metiers[etat.m], etat.place, etat.perso >= 0 && D.persos[etat.perso][0], etat.utile && 'Top crafts', etat.conso && 'Consos raid', etat.role, etat.camp && 'Campement', etat.libre && 'Objets liés masqués', mode() === 'manquants' && 'Manquants'].filter(Boolean);
+  const actifs = [etat.m >= 0 && D.metiers[etat.m], etat.place, etat.perso >= 0 && D.persos[etat.perso][0], etat.utile && 'Pépites', etat.conso && 'Conso Raid', etat.role, etat.camp && 'Campement', etat.libre && 'Objets liés masqués', mode() === 'manquants' && 'Manquants'].filter(Boolean);
   const montres = new Set(res), caches = etat.q.trim() && actifs.length ? filtre('', {...vide, q: etat.q}).filter(c => !montres.has(c)).length : 0;
   $('ailleurs').hidden = !caches;
   if (caches) $('ailleurs').innerHTML = `<span><b>${nb(caches)} autre${s(caches)} résultat${s(caches)}</b> caché${s(caches)} par le filtre ${ech(actifs.join(' + '))}</span><button type="button" data-zero>Chercher partout</button>`;
@@ -537,7 +537,7 @@ document.addEventListener('click', e => {
   else if (d.place !== undefined) { change({place: etat.place === d.place ? '' : d.place}, true); garde = `[data-place="${CSS.escape(d.place)}"]`; }
   else if (d.role !== undefined) { change({role: etat.role === d.role ? '' : d.role}, true); garde = `[data-role="${CSS.escape(d.role)}"]`; }
   else if (d.o) { change({...(d.o === 'libre' ? {} : {utile: false, camp: false, conso: false, role: '', ...(d.o === 'conso' ? {place: '', perso: -1} : {})}), [d.o]: !etat[d.o]}, true); garde = `[data-o="${d.o}"]`; }
-  else if (d.voir) {   // la valeur par défaut redevient '' : Consos raid peut alors tout montrer
+  else if (d.voir) {   // la valeur par défaut redevient '' : Conso Raid peut alors tout montrer
     const e = {...etat, voir: d.voir === mode({...etat, voir: ''}) ? '' : d.voir};
     change({voir: e.voir, place: base(e).some(c => c.m === e.m && c.place === e.place) ? e.place : ''}, true); garde = `[data-voir="${d.voir}"]`;
   }
@@ -570,7 +570,7 @@ for (const [jour, p, id, premiere] of MONTRE_TROUVAILLES && D.trouvailles || [])
 }
 const rangQ = c => QUALITES.indexOf(fiches[c.id]?.q);
 const lignesT = [...parJour.values()].map(g => {
-  // La plus intéressante d'abord : première de la guilde, Top craft, puis qualité
+  // La plus intéressante d'abord : première de la guilde, Pépite, puis qualité
   g.liste.sort((a, b) => b.premiere - a.premiere || b.c.utile - a.c.utile || rangQ(b.c) - rangQ(a.c) || parNom(a.c, b.c));
   g.premieres = g.liste.filter(x => x.premiere).length;
   return g;

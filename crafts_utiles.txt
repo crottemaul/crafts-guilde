@@ -1,4 +1,4 @@
-# Top crafts : affiches sur le site (bouton Top crafts) et sur Discord.
+# Pépites : affiches sur le site (bouton Pépites) et sur Discord.
 #
 # Une recette par ligne : son nom exact (francais ou anglais), ou "ID ; nom".
 # Pour retirer une recette : efface la ligne, ou mets un # devant.

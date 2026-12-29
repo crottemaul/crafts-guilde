@@ -41,7 +41,7 @@ jobs:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           RECETTES_DOSSIER: ${{ github.workspace }}/donnees
           ADRESSE_SITE: https://crottemaul.github.io/crafts-guilde/   # lien donné sur Discord
-          DISCORD_LISTE: non      # oui = publier aussi la liste des Top crafts, un message par métier
+          DISCORD_LISTE: non      # oui = publier aussi la liste des Pépites, un message par métier
         run: |
           $ProgressPreference = 'SilentlyContinue'
           $options = @{ Guilde = $env:GUILDE; Site = $true }
