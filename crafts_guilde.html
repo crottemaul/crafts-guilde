@@ -95,7 +95,7 @@ header svg{position:absolute;right:0;bottom:-1px;height:min(100%,310px);aspect-r
 @media(max-width:640px){#trouvailles li{display:grid;grid-template-columns:26px minmax(0,1fr);align-items:start;padding-top:9px}#trouvailles li:nth-child(n+4){display:none}#trouvailles .quand{grid-column:2;font-size:13px}#trouvailles .ico{margin-top:3px}}@media(pointer:coarse){#trouvailles button{padding-block:3px}}
 #emplacements:empty,#idees[hidden]{display:none}
 #emplacements{border-top:1px solid var(--line);padding-top:10px}#haut{border-bottom:1px solid var(--line);padding-bottom:10px}#options button:disabled{opacity:.4;cursor:default;background:var(--bg)}
-#reglages #options [aria-pressed=true]{background:var(--teal);color:var(--bg)}#options [aria-pressed=true] small{color:inherit}
+#reglages #metiers [data-m="-1"][aria-pressed=true]{background:light-dark(#e9cfc9,#56302f);color:var(--ink)}#metiers [data-m="-1"][aria-pressed=true] small{color:light-dark(#6d5551,#f0cfc6)}   /* rouge = un filtre est actif, brun = le réglage normal */
 .trio{display:flex;flex:none;gap:2px;padding:3px;background:var(--bg);border-radius:8px;margin-left:auto}#reglages #options .trio button{min-height:30px;padding:1px 11px;border-radius:6px;background:none;color:var(--soft)}#reglages #options .trio button:not(:disabled):hover{color:var(--ink)}
 @media(pointer:coarse){#reglages #options .trio button{min-height:38px}}
 .trio small{font-variant-numeric:tabular-nums}
@@ -106,7 +106,8 @@ header svg{position:absolute;right:0;bottom:-1px;height:min(100%,310px);aspect-r
 #fiche .jauges button:hover{background:#ffffff14}#fiche .jauges [aria-pressed=true]{background:#ffffff24}
 #fiche .anneau{width:56px;height:56px;margin-bottom:4px}#fiche .anneau circle:first-child{stroke:#ffffff24}#fiche .ico{width:34px;height:34px}#fiche .n{font-size:13px;color:var(--soft)}#fiche .n b{font-size:15px;color:var(--ink)}
 #tete{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;margin-top:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-#compte{margin:0;color:var(--soft)}
+#compte{margin:0;color:var(--soft)}#effacer{background:none;color:var(--teal);padding:0;margin-right:auto;min-height:30px}#effacer[hidden]{display:none}#effacer span{text-decoration:underline;text-underline-offset:3px}#effacer span+span{display:none}
+@media(max-width:640px){#effacer span{display:none}#effacer span+span{display:inline}#tete{column-gap:12px}#ordre{max-width:122px}}@media(pointer:coarse){#effacer{min-height:40px}}
 #tri{display:flex;gap:8px;align-items:center;margin-left:auto;color:var(--soft);font-size:14.5px}#tri[hidden]{display:none}#tete:has(#compte:empty){border:0}
 @media(max-width:480px){#tri label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 #ordre,#sens{min-height:30px;border:0;border-radius:7px;background:var(--chip);color:var(--ink)}#ordre{font:inherit;padding:2px 10px;cursor:pointer}
@@ -114,6 +115,7 @@ header svg{position:absolute;right:0;bottom:-1px;height:min(100%,310px);aspect-r
 @media(pointer:coarse){#ordre,#sens{min-height:40px}#ordre{font-size:16px}#sens{width:40px}}
 #ailleurs{background:var(--tealbg);border-radius:12px;padding:12px 16px;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}#ailleurs[hidden]{display:none}#ailleurs button{background:var(--teal);color:var(--bg);font-weight:600}
 #liste{list-style:none;margin:0;padding:0}
+#liste.seul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));column-gap:28px}#liste.seul li{grid-template-columns:minmax(0,1fr)}
 #liste li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px 28px;padding:14px 0;border-bottom:1px solid var(--line)}
 .nom{font-weight:700;font-size:18px;line-height:1.3;overflow-wrap:break-word}.nom mark{background:var(--tealbg);color:inherit;border-radius:3px}
 .sous{color:var(--soft);font-size:14px}
@@ -151,7 +153,7 @@ header svg{position:absolute;right:0;bottom:-1px;height:min(100%,310px);aspect-r
 <div id="emplacements" class="filtres" role="group" aria-label="Catégories"></div>
 </div>
 <div id="fiche" hidden></div>
-<div id="tete"><p id="compte" role="status"></p>
+<div id="tete"><p id="compte" role="status"></p><button type="button" id="effacer" hidden>✕ <span>Tout effacer</span><span>Effacer</span></button>
 <div id="tri"><label for="ordre">Trier par</label><select id="ordre"></select><button id="sens" type="button" aria-label="Inverser l'ordre" title="Inverser l'ordre"></button></div></div>
 <div id="ailleurs" hidden></div>
 <ul id="liste"></ul>
@@ -211,7 +213,7 @@ const ech = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const nb = n => n.toLocaleString('fr-FR');
 const s = n => n > 1 ? 's' : '';
 // Sans accents ni majuscules : "etoffe" trouve "Étoffe"
-const net = t => t.normalize('NFD').replace(/\p{Mn}/gu, '').toLowerCase().replace(/œ/g, 'oe').replace(/[’']/g, ' ');
+const net = t => t.normalize('NFD').replace(/\p{Mn}/gu, '').toLowerCase().replace(/œ/g, 'oe').replace(/ø/g, 'o').replace(/[’']/g, ' ');
 const slug = t => net(t).replace(/[^a-z0-9]+/g, '-');
 
 // Filtre « Campement » : la liste vient de crafts_campement.txt, dans son ordre
@@ -307,7 +309,7 @@ const TRIS = {
   nom: ['Nom', () => 0],
   niveau: ['Compétence', (a, b) => b.niveau - a.niveau],
   qualite: ['Qualité', (a, b) => QUALITES.indexOf(fiches[b.id]?.q) - QUALITES.indexOf(fiches[a.id]?.q)],
-  gens: ['Disponibilité', (a, b) => b.p.length - a.p.length],
+  gens: ['Artisans', (a, b) => b.p.length - a.p.length],
 };
 function trie(liste) {
   const auto = etat.q.trim() ? 'Pertinence' : etat.camp ? 'Campement' : etat.conso ? 'Type' : '';
@@ -403,7 +405,7 @@ function ligne(c) {
   const vus = entier ? p : p.slice(0, MAXGENS);
   return `<li${c.p.length ? '' : ' class="absent"'}><div class="craft">${icone(c.id)}<div><div class="nom"><a class="nom obj" href="${ech(lien(c))}" target="_blank" rel="noopener" data-fiche="${c.id}"${fiches[c.id] ? ' aria-describedby="bulle"' : ''}>${surligne(c.nom)}</a></div><div class="sous">${ech(c.metier)}${(tri === 'niveau' || !c.p.length) && c.niveau ? ' ' + nb(c.niveau) : ''}${c.place && c.place !== 'Autres' ? ', ' + ech(c.place.toLowerCase()) : ''}${c.en !== c.nom ? ' · <span lang="en">' + ech(c.en) + '</span>' : ''}</div>`
     + (c.lie === 1 ? '<span class="tag lie">Lié quand ramassé</span>' : '') + (c.p.length === 1 ? '<span class="tag">Un seul artisan</span>' : '')
-    + (!c.p.length ? `</div></div><div class="ou"><b>Personne ne le connaît</b>${surligne(c.ou || '')}</div></li>` : `</div></div><div class="gens">${vus.map(i => `<button type="button"${classe(i)} data-perso="${i}">${ech(D.persos[i][0])}</button>`).join('')}`
+    + (etat.perso >= 0 ? '</div></div></li>' : !c.p.length ? `</div></div><div class="ou"><b>Personne ne le connaît</b>${surligne(c.ou || '')}</div></li>` : `</div></div><div class="gens">${vus.map(i => `<button type="button"${classe(i)} data-perso="${i}">${ech(D.persos[i][0])}</button>`).join('')}`
     + (entier ? '' : `<button type="button" class="plus" data-plus="${c.id}">et ${c.p.length - MAXGENS} autres</button>`) + '</div></li>');
 }
 function dessine() {
@@ -438,18 +440,20 @@ function dessine() {
   if (etat.perso >= 0) {
     const [nom, niveaux] = D.persos[etat.perso];
     $('fiche').innerHTML = `<div><h2${classe(etat.perso)}>${ech(nom)}</h2>${identite(etat.perso) ? `<p class="id">${identite(etat.perso)}</p>` : ''}<div class="jauges">${Object.entries(niveaux).sort((a, b) => b[1] - a[1]).map(([m, n]) =>   // niveau du métier, sur 300
-      `<button type="button" data-m="${etat.m === +m ? -1 : m}" aria-pressed="${etat.m === +m}" class="${n >= 300 ? 'fini' : ''}">${anneau(Math.min(100, n / 3), image({id: 'm' + m}) && {id: 'm' + m})}<span>${ech(D.metiers[m])}</span><span class="n"><b>${ech(n)}</b> / 300</span></button>`).join('')}</div></div><button type="button" data-perso="-1">Voir toute la guilde</button>`;
+      `<button type="button" data-m="${etat.m === +m ? -1 : m}" aria-pressed="${etat.m === +m}" class="${n >= 300 ? 'fini' : ''}">${anneau(Math.min(100, n / 3), image({id: 'm' + m}) && {id: 'm' + m})}<span>${ech(D.metiers[m])}</span><span class="n"><b>${ech(n)}</b> / 300</span></button>`).join('')}</div></div><button type="button" data-retour>${retour ? '← Retour à ' + ech(retour) : 'Voir toute la guilde'}</button>`;
   }
   // Prévient quand un filtre actif cache des résultats de la recherche
   const actifs = [etat.m >= 0 && D.metiers[etat.m], etat.place, etat.perso >= 0 && D.persos[etat.perso][0], etat.utile && 'Pépites', etat.conso && 'Conso Raid', etat.role, etat.camp && 'Campement', mode() === 'manquants' && 'Manquants'].filter(Boolean);
   const montres = new Set(res), caches = etat.q.trim() && actifs.length ? filtre('', {...vide, q: etat.q}).filter(c => !montres.has(c)).length : 0;
   $('ailleurs').hidden = !caches;
   if (caches) $('ailleurs').innerHTML = `<span><b>${nb(caches)} autre${s(caches)} résultat${s(caches)}</b> caché${s(caches)} par le filtre ${ech(actifs.join(' + '))}</span><button type="button" data-zero>Chercher partout</button>`;
+  $('effacer').hidden = [etat.q.trim(), etat.m >= 0, etat.place, etat.perso >= 0, etat.utile || etat.conso || etat.camp, etat.role, etat.voir].filter(Boolean).length < 2;
   const absents = res.filter(c => !c.p.length).length;
   $('compte').textContent = !res.length ? '' : mode() === 'manquants' ? `${nb(res.length)} recette${s(res.length)} que personne ne connaît dans la guilde`
     : mode() === 'tous' ? `${nb(res.length)} craft${s(res.length)}` + (absents ? `, dont ${nb(absents)} manquant${s(absents)}` : '')
     : absents === res.length ? `${nb(absents)} craft${s(absents)} que personne ne sait faire` : `${nb(res.length - absents)} craft${s(res.length - absents)}` + (absents ? ` et ${nb(absents)} manquant${s(absents)}` : '');
   const coupe = mode() === 'connus' && absents && absents < res.length ? res.length - absents : -1;   // titre entre les connus et les manquants
+  $('liste').className = etat.perso >= 0 ? 'seul' : '';   // fiche d'un perso : pas les autres artisans
   $('liste').innerHTML = res.slice(0, montre).map((c, i) => (i === coupe ? '<li class="coupure">Personne ne sait les faire</li>' : '') + ligne(c)).join('');
   $('suite').hidden = res.length <= montre;
   $('suite').textContent = `Afficher ${Math.min(PAGE, res.length - montre)} ${mode() === 'manquants' ? 'recettes' : 'crafts'} de plus`;
@@ -505,25 +509,63 @@ let pointeur = '';
 document.addEventListener('pointerdown', e => { pointeur = e.pointerType; }, true);
 document.addEventListener('keydown', () => { pointeur = ''; }, true);
 
-function change(x, haut) {
+// Chaque vue a son adresse, à partager : #forge, #q=flacon, #perso=kb-tey, #enchantement&pepites&categorie=gants
+const nomPerso = i => { const t = slug(D.persos[i][0]); return D.persos.filter(([n]) => slug(n) === t).length > 1 ? encodeURIComponent(D.persos[i][0]) : t; };
+function adresse(e = etat) {
+  const q = e.q.trim();
+  return '#' + [e.perso >= 0 && 'perso=' + nomPerso(e.perso), e.m >= 0 && slug(D.metiers[e.m]), q && q[0] !== '/' && 'q=' + encodeURIComponent(q).replace(/%20/g, '+'),
+    e.utile && 'pepites', e.conso && 'conso-raid', e.camp && 'campement', e.role && 'role=' + slug(e.role), e.place && 'categorie=' + slug(e.place), e.voir && 'voir=' + e.voir].filter(Boolean).join('&');
+}
+function lit_adresse(h = location.hash) {
+  const e = {...vide}, mots = new Map(h.slice(1).split('&').map(x => { const [k, v = ''] = x.split(/=(.*)/s); try { return [k, decodeURIComponent(v.replace(/\+/g, ' '))]; } catch { return [k, v]; } }));
+  e.m = D.metiers.findIndex(x => mots.has(slug(x)));
+  if (mots.get('perso')) { const v = mots.get('perso'); e.perso = D.persos.findIndex(([n]) => n === v); if (e.perso < 0) e.perso = D.persos.findIndex(([n]) => slug(n) === slug(v)); }
+  e.q = mots.get('q') || '';
+  if (mots.has('pepites')) e.utile = true; else if (mots.has('conso-raid') && consos.length) e.conso = true; else if (mots.has('campement')) e.camp = true;
+  if (e.conso && mots.has('role')) e.role = (D.consos.find(([x]) => slug(x) === mots.get('role')) || [''])[0];
+  if (e.m >= 0 && mots.has('categorie')) e.place = tout.find(c => c.m === e.m && slug(c.place) === mots.get('categorie'))?.place || '';
+  if (['connus', 'tous', 'manquants'].includes(mots.get('voir'))) e.voir = mots.get('voir');
+  return e;
+}
+// Bouton Retour : une fiche, un métier ou une recherche ajoute une étape ; les petits réglages modifient l'étape en cours.
+let etape = 0, avant = null, retour = '', finDefile = 0;
+const titre = e => e.q.trim() ? `« ${e.q.trim()} »` : e.perso >= 0 ? D.persos[e.perso][0] : e.m >= 0 ? D.metiers[e.m] : e.utile ? 'Pépites' : e.conso ? 'Conso Raid' : e.camp ? 'Campement' : '';
+const note_etape = (ajoute, url) => { try { history[ajoute ? 'pushState' : 'replaceState']({etape, avant, retour, montre, choisi, inverse, y: ajoute ? 0 : scrollY}, '', url); } catch {} };
+function change(x, haut, nouvelle) {
+  const ici = adresse(), futur = adresse({...etat, ...x});
+  const ajoute = nouvelle && futur !== ici && !(etape && avant === ici);   // une étape vidée est réutilisée
+  if (ajoute) { note_etape(false); etape++; avant = ici; retour = titre(etat); }
   Object.assign(etat, x); montre = PAGE; dessine();
+  note_etape(ajoute, futur);
   if (haut) { const y = document.querySelector('main').offsetTop - $('barre').offsetHeight; if (scrollY > y) scrollTo(0, y); }
 }
-function chercheur(q) { $('q').value = q; change({q}, true); }
-function route() {
-  const h = location.hash.slice(1), m = D.metiers.findIndex(x => slug(x) === h);
-  if (m !== etat.m) change({m, place: ''}, true);
+function chercheur(q) { $('q').value = q; change({q}, true, !etat.q.trim() && etat.perso < 0); }
+function montreEtape(v) {
+  ({etape = 0, avant = null, retour = '', montre = PAGE, choisi = '', inverse = false} = v || {});
+  etat = lit_adresse(); $('q').value = etat.q; dessine();
+  if (v?.y !== undefined) scrollTo(0, v.y);
 }
+history.scrollRestoration = 'manual';
+addEventListener('popstate', e => {
+  clearTimeout(finDefile);
+  const ici = adresse(), n = etape;
+  if (!e.state && /^#stats/.test(location.hash)) return;
+  montreEtape(e.state || {etape: n + 1, avant: ici, retour: titre(etat), y: 0});
+  if (!e.state) note_etape(false);
+  else if (etape < n && adresse() === ici) history.back();   // même vue : on passe à la précédente
+});
+addEventListener('scroll', () => { clearTimeout(finDefile); finDefile = setTimeout(() => note_etape(false), 250); }, {passive: true});
+$('effacer').addEventListener('click', () => { $('q').value = ''; change({...vide}, true, true); });
 $('q').addEventListener('input', () => {
   const premier = !etat.q;
-  change({q: $('q').value}, true);
+  change({q: $('q').value}, true, !etat.q.trim() && etat.perso < 0 && $('q').value[0] !== '/');
   // Dès la première lettre, la barre monte en haut pour laisser la place aux résultats
   if (premier && etat.q) scrollTo({top: Math.max(scrollY, document.querySelector('header').offsetHeight), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
 });
 $('vide').addEventListener('click', () => { chercheur(''); $('q').focus(); });
-$('ordre').addEventListener('change', () => { choisi = $('ordre').value === 'nom' && !etat.q.trim() && !etat.camp && !etat.conso ? '' : $('ordre').value; inverse = false; montre = PAGE; dessine(); $('ordre').focus({preventScroll: true}); });
-$('sens').addEventListener('click', () => { inverse = !inverse; montre = PAGE; dessine(); });
-$('suite').addEventListener('click', () => { montre += PAGE; dessine(); });
+$('ordre').addEventListener('change', () => { choisi = $('ordre').value === 'nom' && !etat.q.trim() && !etat.camp && !etat.conso ? '' : $('ordre').value; inverse = false; montre = PAGE; dessine(); note_etape(false); $('ordre').focus({preventScroll: true}); });
+$('sens').addEventListener('click', () => { inverse = !inverse; montre = PAGE; dessine(); note_etape(false); });
+$('suite').addEventListener('click', () => { montre += PAGE; dessine(); note_etape(false); });
 document.addEventListener('keydown', e => {
   if (e.key === '/' && document.activeElement !== $('q')) { e.preventDefault(); $('q').focus(); $('q').select(); }
   if (e.key === 'Escape') cache();
@@ -537,7 +579,7 @@ document.addEventListener('click', e => {
   const d = b.dataset;
   cache();
   let garde = '';
-  if (d.m !== undefined) { change({m: +d.m, place: ''}, true); history.replaceState(null, '', '#' + (+d.m < 0 ? '' : slug(D.metiers[d.m]))); garde = `[data-m="${d.m}"]`; }
+  if (d.m !== undefined) { change({m: +d.m, place: ''}, true, etat.perso < 0); garde = `[data-m="${d.m}"]`; }
   else if (d.place !== undefined) { change({place: etat.place === d.place ? '' : d.place}, true); garde = `[data-place="${CSS.escape(d.place)}"]`; }
   else if (d.role !== undefined) { change({role: etat.role === d.role ? '' : d.role}, true); garde = `[data-role="${CSS.escape(d.role)}"]`; }
   else if (d.o) { change({utile: false, camp: false, conso: false, role: '', ...(d.o === 'conso' ? {place: '', perso: -1} : {}), [d.o]: !etat[d.o]}, true); garde = `[data-o="${d.o}"]`; }
@@ -545,15 +587,15 @@ document.addEventListener('click', e => {
     const e = {...etat, voir: d.voir === mode({...etat, voir: ''}) ? '' : d.voir};
     change({voir: e.voir, place: base(e).some(c => c.m === e.m && c.place === e.place) ? e.place : ''}, true); garde = `[data-voir="${d.voir}"]`;
   }
-  else if (d.perso !== undefined) { $('q').value = ''; change({...vide, perso: +d.perso}, true); history.replaceState(null, '', '#'); }
-  else if (d.metier !== undefined) { $('q').value = ''; change({...vide, m: +d.metier}, true); history.replaceState(null, '', '#' + slug(D.metiers[d.metier])); garde = `[data-m="${d.metier}"]`; }
+  else if (d.perso !== undefined) { $('q').value = ''; change({...vide, perso: +d.perso}, true, true); }
+  else if (d.retour !== undefined) { if (etape) history.back(); else change({...vide}, true, true); }
+  else if (d.metier !== undefined) { $('q').value = ''; change({...vide, m: +d.metier}, true, true); garde = `[data-m="${d.metier}"]`; }
   else if (d.plus) { ouverts.add(+d.plus); dessine(); }
   else if (d.q !== undefined) chercheur(d.q);
   else if (d.manque !== undefined) change({...vide, q: etat.q, voir: 'manquants'}, true);
-  else if (d.zero !== undefined) { change({...vide, q: etat.q}, true); history.replaceState(null, '', '#'); }
+  else if (d.zero !== undefined) change({...vide, q: etat.q}, true);
   if (garde) document.querySelector(garde)?.focus({preventScroll: true});
 });
-addEventListener('hashchange', route);
 
 $('guilde').textContent = D.guilde;
 $('idees').insertAdjacentHTML('beforeend', ['Etoffe lunaire', 'Flacon', 'Croisé', 'Sac en étoffe', 'Transmutation'].filter(t => crafts.some(c => c.n.includes(net(t)))).map(t => `<button type="button" data-q="${ech(t)}">${ech(t)}</button>`).join(''));
@@ -669,7 +711,7 @@ $('visites').addEventListener('submit', e => { e.preventDefault(); motSecret = $
 $('visites').addEventListener('click', e => {
   if (!e.target.closest('button') || e.target.closest('form')) return;
   motSecret = ''; retiens(''); $('visites').hidden = true;
-  if (location.hash.startsWith('#stats')) history.replaceState(null, '', '#');
+  if (location.hash.startsWith('#stats')) history.replaceState(history.state, '', adresse());
 });
 $('q').addEventListener('input', () => {
   if ($('q').value.trim().toLowerCase() !== '/stats') return;
@@ -728,7 +770,7 @@ $('crotte').addEventListener('click', () => {
   b.append(c); setTimeout(() => c.remove(), 1100);
   b.classList.remove('hop'); void b.offsetWidth; b.classList.add('hop');
 });
-const debut = d => { if (d?.etat) { etat = {...vide, ...d.etat}; $('q').value = etat.q; } route(); dessine(); };
+const debut = d => { montreEtape(history.state); if (d?.etat) { etat = {...vide, ...d.etat}; $('q').value = etat.q; dessine(); } };
 const chaud = window.claude?.hot;
 chaud?.snapshot?.(() => ({etat}));
 if (chaud?.ready) chaud.ready(debut); else debut();
