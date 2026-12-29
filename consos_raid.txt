@@ -47,6 +47,7 @@
 10246 ; Calmar grillé
 54666 ; Potion de frénésie majeure
 9961 ; Potion de mana majeure
+13140 ; Huile de mana inférieure
 
 [Caster]
 9980 ; Flacon de pouvoir suprême
