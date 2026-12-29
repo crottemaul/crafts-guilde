@@ -94,7 +94,7 @@ header svg{position:absolute;right:0;bottom:-1px;height:min(100%,310px);aspect-r
 #trouvailles .tag{margin:0;background:#ffc24d;color:#24110f}
 @media(max-width:640px){#trouvailles li{display:grid;grid-template-columns:26px minmax(0,1fr);align-items:start;padding-top:9px}#trouvailles li:nth-child(n+4){display:none}#trouvailles .quand{grid-column:2;font-size:13px}#trouvailles .ico{margin-top:3px}}@media(pointer:coarse){#trouvailles button{padding-block:3px}}
 #emplacements:empty,#idees[hidden]{display:none}
-#bas{border-top:1px solid var(--line);padding-top:10px}
+#haut{border-bottom:1px solid var(--line);padding-bottom:10px}#options button:disabled{opacity:.4;cursor:default;background:var(--bg)}
 #reglages #options [aria-pressed=true]{background:var(--teal);color:var(--bg)}#options [aria-pressed=true] small{color:inherit}
 #fiche{margin-top:20px;background:var(--tealbg);border-radius:12px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
 #fiche[hidden]{display:none}#fiche h2{font-size:24px}#fiche p{margin:4px 0 0}#fiche button{background:var(--bg)}
@@ -135,9 +135,9 @@ header svg{position:absolute;right:0;bottom:-1px;height:min(100%,310px);aspect-r
 <div id="idees"><span>Par exemple</span></div>
 <section id="trouvailles" hidden><h2>Dernières trouvailles</h2><ul></ul></section>
 <div id="reglages">
+<div id="haut"><div id="options" class="filtres" role="group" aria-label="Options"></div></div>
 <div id="metiers" class="filtres" role="group" aria-label="Métiers"></div>
 <div id="emplacements" class="filtres" role="group" aria-label="Emplacements d'enchantement"></div>
-<div id="bas"><div id="options" class="filtres" role="group" aria-label="Options"></div></div>
 </div>
 <div id="fiche" hidden></div>
 <div id="tete"><p id="compte" role="status"></p>
@@ -343,8 +343,9 @@ function dessine() {
   const ordre = ['Armes', 'Armes à deux mains', 'Main gauche', 'Boucliers', 'Colliers', 'Capes', 'Plastrons', 'Brassards', 'Gants', 'Bottes', 'Huiles et autres'];
   const places = [...new Set(base().filter(c => c.m === etat.m).map(c => c.place))].filter(Boolean).sort((a, b) => ordre.indexOf(a) - ordre.indexOf(b));
   $('emplacements').innerHTML = places.map(p => bouton(`data-place="${ech(p)}"`, p, etat.place === p, parPlace.get(p) || 0)).join('');
-  $('options').innerHTML = bouton('data-o="utile"', 'Top crafts', etat.utile) + (base().some(c => c.camp >= 0) || etat.camp ? bouton('data-o="camp"', 'Campement', etat.camp) : '')
-    + (base().some(c => c.lie === 1) || etat.libre ? bouton('data-o="libre"', 'Masquer les objets liés', etat.libre) : '')
+  $('options').innerHTML = bouton('data-o="utile"', 'Top crafts', etat.utile)   // grisés plutôt que retirés : les boutons ne bougent pas
+    + (crafts.some(c => c.camp >= 0) ? bouton('data-o="camp"' + (base().some(c => c.camp >= 0) || etat.camp ? '' : ' disabled'), 'Campement', etat.camp) : '')
+    + (crafts.some(c => c.lie === 1) ? bouton('data-o="libre"' + (base().some(c => c.lie === 1) || etat.libre ? '' : ' disabled'), 'Masquer les objets liés', etat.libre) : '')
     + (manquants.length ? bouton('data-o="manque"', 'Recettes manquantes', etat.manque) : '');
 
   $('fiche').hidden = etat.perso < 0;
@@ -362,7 +363,7 @@ function dessine() {
   $('suite').hidden = res.length <= montre;
   $('suite').textContent = `Afficher ${Math.min(PAGE, res.length - montre)} ${etat.manque ? 'recettes' : 'crafts'} de plus`;
   $('vide').hidden = !etat.q;
-  $('idees').hidden = !!etat.q || etat.manque;
+  $('idees').hidden = !!etat.q;
   $('trouvailles').hidden = !nTrouvailles || !!etat.q || etat.manque || etat.perso >= 0;
   $('rien').hidden = !!res.length;
   if (!res.length) {
