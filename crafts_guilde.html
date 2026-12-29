@@ -186,6 +186,8 @@ footer :focus-visible{outline-color:#25cdbd}
 .coeur{position:absolute;left:50%;top:-8px;margin-left:-10px;line-height:0;pointer-events:none;animation:envol 1.1s ease-out forwards}
 @keyframes envol{0%{transform:translateY(14px) scale(.2);opacity:0}25%{opacity:1;transform:translateY(0) scale(1.1)}100%{transform:translate(var(--x),-44px) scale(.9);opacity:0}}
 @keyframes hop{40%{transform:translateY(-9px) rotate(-10deg)}75%{transform:scale(1.18,.82)}}
+#visites{grid-column:1/-1;margin:0;justify-self:start;display:flex;flex-wrap:wrap;gap:4px 26px;align-items:baseline;background:#531a1b;border-radius:12px;padding:10px 18px;color:#f0cfc6;font-size:15px}#visites[hidden]{display:none}
+#visites b{font:400 22px "Alfa Slab One",Rockwell,Georgia,serif;color:#ffd2a1;margin-right:3px}#visites span:first-child::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#25cdbd;margin-right:8px;vertical-align:2px}#visites .non::before{display:none!important}
 @media(max-width:760px){footer .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <footer><div class="in">
@@ -193,6 +195,7 @@ footer :focus-visible{outline-color:#25cdbd}
 <dl id="stats"></dl>
 <ol id="podium" aria-label="Les plus gros carnets de recettes"></ol>
 <p id="maj"><span id="quand"></span> <button type="button" id="crotte" aria-label="Cliquer dans la crotte"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M21 3c5 3 6 7 3 10 5 0 8 4 6 8 5 1 7 5 6 9-1 5-6 7-16 7S5 35 4 30c-1-4 1-8 6-9-2-4 0-7 4-8 5-1 8-4 7-10z" fill="#b9753f"/><path d="M11 21c5 3 13 3 19 0M15 13c3 1.5 6 1.5 9 0" fill="none" stroke="#7d4a22" stroke-width="2" stroke-linecap="round"/><path d="M9 28c0-2 1-3 3-3.5" fill="none" stroke="#e6b184" stroke-width="2.2" stroke-linecap="round"/></svg></button><span id="dit" role="status" hidden></span></p>
+<p id="visites" aria-label="Visiteurs du site" hidden></p>
 </div></footer>
 
 <!-- Le script recettes_guilde.ps1 -Site remplace uniquement le bloc ci-dessous. -->
@@ -621,6 +624,39 @@ const m = /^(\d+)\/(\d+)\/(\d+) (\d+):(\d+)$/.exec(D.maj);
 if (m) {
   const jour = new Date(+m[3], m[2] - 1, +m[1]), quand = ilYA(joursDepuis(jour));
   $('quand').textContent = `Dernière mise à jour : ${jour.toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'})} à ${+m[4]}\u00a0h\u00a0${m[5]} (${quand}).`;
+}
+
+// --- Visiteurs : le compteur est chez Cloudflare (gratuit), il ne garde ni nom ni adresse IP.
+// Les chiffres s'affichent seulement avec #stats=mot-secret au bout de l'adresse ; c'est le compteur qui vérifie le mot.
+const COMPTEUR = 'https://compteur.crottemaul.workers.dev/', MARQUE = 'crafts-guilde-compte';
+const appelle = async corps => { const x = await fetch(COMPTEUR, {method: 'POST', body: JSON.stringify(corps)}); if (!x.ok) throw x.status; return x; };
+async function signale() {
+  let nouveau = true;
+  try { nouveau = !localStorage.getItem(MARQUE); } catch {}   // stockage bloqué : le compteur se débrouille avec l'adresse IP
+  try { await appelle({nouveau}); localStorage.setItem(MARQUE, '1'); } catch {}
+}
+let motSecret = '';
+async function montreVisites() {
+  if (!motSecret) return;
+  const b = $('visites'), premier = b.hidden;
+  try {
+    const v = await (await appelle({stats: motSecret})).json();
+    b.innerHTML = [[v.enligne, 'en ligne'], [v.jour, 'ces dernières 24 h'], [v.total, 'depuis le début']].map(([n, t]) => `<span><b>${nb(Number(n) || 0)}</b> ${t}</span>`).join('');
+  } catch (e) { b.innerHTML = `<span class="non">${e === 403 ? 'Mot secret incorrect.' : 'Le compteur ne répond pas pour le moment.'}</span>`; }
+  b.hidden = false;
+  if (premier) b.scrollIntoView({block: 'center'});
+}
+function litMot() {
+  const x = /^#stats=(.+)$/.exec(location.hash); if (!x) return;
+  try { motSecret = decodeURIComponent(x[1]); } catch { motSecret = x[1]; }
+  montreVisites();
+}
+if (location.hostname === 'crottemaul.github.io') {   // pas de comptage sur une copie locale
+  const pointe = async () => { if (!document.hidden) { await signale(); montreVisites(); } };
+  pointe().then(litMot);
+  setInterval(pointe, 60000);
+  document.addEventListener('visibilitychange', pointe);
+  addEventListener('hashchange', litMot);
 }
 
 // Les sons viennent des fichiers prout*.mp3 du projet, rangés dans la page par le script.
