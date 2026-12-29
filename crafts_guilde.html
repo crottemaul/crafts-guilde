@@ -113,6 +113,7 @@ header svg{position:absolute;right:0;bottom:-1px;height:min(100%,310px);aspect-r
 .absent .craft,.absent .ou{opacity:.65}
 .tag{display:inline-block;font-size:13px;font-weight:600;border-radius:6px;padding:1px 8px;margin:5px 6px 0 0;background:var(--chip)}
 .tag.lie{background:var(--sky);color:#fff}
+.cl1{color:#d1a87c!important}.cl2{color:#f48cba!important}.cl3{color:#aad372!important}.cl4{color:#fff468!important}.cl5{color:#fff!important}.cl7{color:#4d9fff!important}.cl8{color:#3fc7eb!important}.cl9{color:#a3a4ff!important}.cl11{color:#ff8a24!important}
 .gens{display:flex;flex-wrap:wrap;gap:6px;align-content:start}
 .ou{color:var(--soft);line-height:1.45;overflow-wrap:break-word}.ou b{display:block;color:var(--ink);font-weight:600}.ou mark{background:var(--tealbg);color:inherit;border-radius:3px}
 .gens .plus{background:none;text-decoration:underline;color:var(--teal)}
@@ -254,6 +255,9 @@ const consos = [];
 }
 const base = (e = etat) => e.manque ? manquants : e.conso ? consos : crafts;
 const fiches = D.fiches || {};
+// Pseudos aux couleurs de classe ; blanc si la classe est inconnue
+const CLASSES = {1: 'Guerrier', 2: 'Paladin', 3: 'Chasseur', 4: 'Voleur', 5: 'Prêtre', 7: 'Chaman', 8: 'Mage', 9: 'Démoniste', 11: 'Druide'};
+const classe = i => { const c = D.persos[i][2]; return CLASSES[c] ? ` class="cl${c}" title="${CLASSES[c]}"` : ''; };
 for (const c of [...crafts, ...manquants]) {
   if (fiches[c.id] && !fiches[c.id].n) fiches[c.id].n = c.nom;
   c.objet = net(fiches[c.id]?.n || '');
@@ -371,7 +375,7 @@ function ligne(c) {
   return `<li${etat.conso && !c.p.length ? ' class="absent"' : ''}><div class="craft">${icone(c.id)}<div><div class="nom"><a class="nom obj" href="${ech(lien(c))}" target="_blank" rel="noopener" data-fiche="${c.id}"${fiches[c.id] ? ' aria-describedby="bulle"' : ''}>${surligne(c.nom)}</a></div><div class="sous">${ech(c.metier)}${tri === 'niveau' && !c.ou && c.niveau ? ' ' + nb(c.niveau) : ''}${c.place && c.place !== 'Autres' ? ', ' + ech(c.place.toLowerCase()) : ''}${c.en !== c.nom ? ' · <span lang="en">' + ech(c.en) + '</span>' : ''}</div>`
     + (c.lie === 1 ? '<span class="tag lie">Lié quand ramassé</span>' : '') + (c.p.length === 1 ? '<span class="tag">Un seul artisan</span>' : '') + (etat.conso && !c.p.length ? '<span class="tag">Personne ne sait le faire</span>' : '')
     + (c.ou ? `</div></div><div class="ou"><b>${ech(c.metier)} ${nb(c.niveau)}</b>${surligne(c.ou)}</div></li>` : '')
-    + (c.ou ? '' : `</div></div><div class="gens">${vus.map(i => `<button type="button" data-perso="${i}">${ech(D.persos[i][0])}</button>`).join('')}`
+    + (c.ou ? '' : `</div></div><div class="gens">${vus.map(i => `<button type="button"${classe(i)} data-perso="${i}">${ech(D.persos[i][0])}</button>`).join('')}`
     + (tout ? '' : `<button type="button" class="plus" data-plus="${c.id}">et ${c.p.length - MAXGENS} autres</button>`) + '</div></li>');
 }
 function dessine() {
@@ -404,7 +408,7 @@ function dessine() {
   $('fiche').hidden = etat.perso < 0;
   if (etat.perso >= 0) {
     const [nom, niveaux] = D.persos[etat.perso];
-    $('fiche').innerHTML = `<div><h2>${ech(nom)}</h2><p>${Object.entries(niveaux).map(([m, n]) => ech(D.metiers[m]) + ' <b>' + ech(n) + '</b>').join(', ')}</p></div><button type="button" data-perso="-1">Voir toute la guilde</button>`;
+    $('fiche').innerHTML = `<div><h2${classe(etat.perso)}>${ech(nom)}</h2><p>${Object.entries(niveaux).map(([m, n]) => ech(D.metiers[m]) + ' <b>' + ech(n) + '</b>').join(', ')}</p></div><button type="button" data-perso="-1">Voir toute la guilde</button>`;
   }
   // Prévient quand un filtre actif cache des résultats de la recherche
   const actifs = [etat.m >= 0 && D.metiers[etat.m], etat.place, etat.perso >= 0 && D.persos[etat.perso][0], etat.utile && 'Top crafts', etat.conso && 'Consos raid', etat.role, etat.camp && 'Campement', etat.libre && 'Objets liés masqués', etat.manque && 'Recettes manquantes'].filter(Boolean);
@@ -560,7 +564,7 @@ const parPerso = liste => {
   return n.map((v, i) => [v, i]).sort((x, y) => y[0] - x[0]);
 };
 const tops = parPerso(crafts).slice(0, 5);
-$('podium').innerHTML = tops.map(([n, i]) => `<li><button type="button" data-perso="${i}"><span>${ech(D.persos[i][0])}</span><b>${nb(n)}</b><i style="width:${(100 * n / tops[0][0]).toFixed(1)}%"></i></button></li>`).join('');
+$('podium').innerHTML = tops.map(([n, i]) => `<li><button type="button" data-perso="${i}"><span${classe(i)}>${ech(D.persos[i][0])}</span><b>${nb(n)}</b><i style="width:${(100 * n / tops[0][0]).toFixed(1)}%"></i></button></li>`).join('');
 
 // Un anneau par métier : recettes connues sur le total (connues + manquantes).
 // L'icône est celle du métier, sinon celle d'un craft typique, ou du premier qui en a une.
