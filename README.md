@@ -1,6 +1,6 @@
 # Crafts de la guilde « Danse avec les loots »
 
-Annuaire des crafts de la guilde mis à jour chaque nuit.
+Annuaire des crafts de la guilde mis à jour toutes les heures environ.
 
 - **Changer les Top crafts :** modifier `crafts_utiles.txt` (icône crayon), puis « Commit changes ». La mise à jour part aussitôt.
 - **Changer les recettes manquantes :** le bouton « Recettes manquantes » du site montre les recettes de `recettes_disponibles.txt` que personne ne connaît. Quand un raid ouvre, ajoute les siennes dans ce fichier.
