@@ -110,6 +110,7 @@ header svg{position:absolute;right:0;bottom:-1px;height:min(100%,310px);aspect-r
 #liste li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px 28px;padding:14px 0;border-bottom:1px solid var(--line)}
 .nom{font-weight:700;font-size:18px;line-height:1.3;overflow-wrap:break-word}.nom mark{background:var(--tealbg);color:inherit;border-radius:3px}
 .sous{color:var(--soft);font-size:14px}
+.absent .craft,.absent .ou{opacity:.65}
 .tag{display:inline-block;font-size:13px;font-weight:600;border-radius:6px;padding:1px 8px;margin:5px 6px 0 0;background:var(--chip)}
 .tag.lie{background:var(--sky);color:#fff}
 .gens{display:flex;flex-wrap:wrap;gap:6px;align-content:start}
@@ -138,7 +139,7 @@ header svg{position:absolute;right:0;bottom:-1px;height:min(100%,310px);aspect-r
 <div id="reglages">
 <div id="haut"><div id="options" class="filtres" role="group" aria-label="Options"></div></div>
 <div id="metiers" class="filtres" role="group" aria-label="Métiers"></div>
-<div id="emplacements" class="filtres" role="group" aria-label="Emplacements ou bonus"></div>
+<div id="emplacements" class="filtres" role="group" aria-label="Catégories"></div>
 </div>
 <div id="fiche" hidden></div>
 <div id="tete"><p id="compte" role="status"></p>
@@ -242,7 +243,16 @@ const lit = ([id, m, nom, en, place, utile, lie, p]) => {
 const crafts = D.crafts.map(c => ({...lit(c), niveau: D.requis?.[c[0]] || 0}));
 // Recettes présentes en jeu que personne ne connaît : mêmes champs, plus le niveau et où l'apprendre
 const manquants = (D.manquants || []).map(([id, m, nom, en, place, utile, lie, niveau, ou]) => ({...lit([id, m, nom, en, place, utile, lie, []]), niveau, ou, gens: net(ou)}));
-const base = (e = etat) => e.manque ? manquants : crafts;
+// Consos de raid : leurs rôles et leur type. Celles que personne ne sait faire sont montrées aussi.
+const consos = [];
+{
+  const roles = new Map();
+  for (const [role, ids] of D.consos || []) for (const id of ids) roles.set(id, [...(roles.get(id) || []), role]);
+  const rang = [...roles.keys()];
+  const type = c => c.metier === 'Cuisine' ? 2 : c.metier === 'Secourisme' || /potion|soins|protections/i.test(c.place) ? 3 : c.place === 'Flacons' ? 0 : c.metier === 'Alchimie' ? 1 : 4;
+  for (const c of [...crafts, ...manquants]) if (roles.has(c.id)) { c.roles = roles.get(c.id); c.rangConso = type(c) * 1e4 + (c.p.length ? 0 : 1e3) + rang.indexOf(c.id); consos.push(c); }
+}
+const base = (e = etat) => e.manque ? manquants : e.conso ? consos : crafts;
 const fiches = D.fiches || {};
 for (const c of [...crafts, ...manquants]) {
   if (fiches[c.id] && !fiches[c.id].n) fiches[c.id].n = c.nom;
@@ -260,7 +270,7 @@ function icone(id) {
   return `<span class="ico ${qualite(fiches[id])}" aria-hidden="true"${url ? ` style="background-image:url(${url})"` : ''}>${url ? '' : '?'}</span>`;
 }
 const PAGE = 50, MAXGENS = 8;
-const vide = {q: '', m: -1, place: '', perso: -1, utile: false, camp: false, libre: false, manque: false};
+const vide = {q: '', m: -1, place: '', perso: -1, utile: false, conso: false, role: '', camp: false, libre: false, manque: false};
 let etat = {...vide}, montre = PAGE;
 const etatActuel = () => etat;
 // Tri choisi par le visiteur : '' = ordre habituel (pertinence d'une recherche, ordre du campement, sinon le nom)
@@ -273,7 +283,7 @@ const TRIS = {
   gens: ["Nombre d'artisans", (a, b) => b.p.length - a.p.length],
 };
 function trie(liste) {
-  const auto = etat.q.trim() ? 'Pertinence' : etat.camp ? 'Campement' : '';
+  const auto = etat.q.trim() ? 'Pertinence' : etat.camp ? 'Campement' : etat.conso ? 'Type' : '';
   if (etat.manque && choisi === 'gens') { choisi = ''; inverse = false; }   // personne ne les connaît
   tri = choisi || (auto ? '' : 'nom');
   const choix = [...(auto ? [['', auto]] : []), ...Object.entries(TRIS).filter(([k]) => k !== 'gens' || !etat.manque).map(([k, v]) => [k, v[0]])];
@@ -313,12 +323,13 @@ function filtre(sauf, etat = etatActuel()) {
     if (etat.perso >= 0 && !c.p.includes(etat.perso)) continue;
     if (etat.utile && !c.utile) continue;
     if (etat.camp && c.camp < 0) continue;
+    if (etat.conso && !(c.roles && (sauf === 'role' || !etat.role || c.roles.includes(etat.role)))) continue;
     if (etat.libre && c.lie === 1) continue;
     const v = mots.length ? note(c, mots, phrase) : 1;
     if (v) out.push([v, c]);
   }
   // A pertinence égale, le craft que le plus de monde sait faire passe devant
-  return out.sort((a, b) => b[0] - a[0] || (mots.length ? b[1].p.length - a[1].p.length : etat.camp ? a[1].camp - b[1].camp : 0) || a[1].nom.localeCompare(b[1].nom, 'fr')).map(x => x[1]);
+  return out.sort((a, b) => b[0] - a[0] || (mots.length ? b[1].p.length - a[1].p.length : etat.camp ? a[1].camp - b[1].camp : etat.conso ? a[1].rangConso - b[1].rangConso : 0) || a[1].nom.localeCompare(b[1].nom, 'fr')).map(x => x[1]);
 }
 // Distance entre deux mots, pour proposer une correction en cas de faute de frappe
 function ecart(a, b) {
@@ -357,8 +368,8 @@ function ligne(c) {
   const rang = i => i === etat.perso || mots.some(m => net(D.persos[i][0]).includes(m)) ? 0 : 1;
   const p = [...c.p].sort((a, b) => rang(a) - rang(b) || a - b);
   const vus = tout ? p : p.slice(0, MAXGENS);
-  return `<li><div class="craft">${icone(c.id)}<div><div class="nom"><a class="nom obj" href="${ech(lien(c))}" target="_blank" rel="noopener" data-fiche="${c.id}"${fiches[c.id] ? ' aria-describedby="bulle"' : ''}>${surligne(c.nom)}</a></div><div class="sous">${ech(c.metier)}${tri === 'niveau' && !c.ou && c.niveau ? ' ' + nb(c.niveau) : ''}${c.place && c.place !== 'Autres' ? ', ' + ech(c.place.toLowerCase()) : ''}${c.en !== c.nom ? ' · <span lang="en">' + ech(c.en) + '</span>' : ''}</div>`
-    + (c.lie === 1 ? '<span class="tag lie">Lié quand ramassé</span>' : '') + (c.p.length === 1 ? '<span class="tag">Un seul artisan</span>' : '')
+  return `<li${etat.conso && !c.p.length ? ' class="absent"' : ''}><div class="craft">${icone(c.id)}<div><div class="nom"><a class="nom obj" href="${ech(lien(c))}" target="_blank" rel="noopener" data-fiche="${c.id}"${fiches[c.id] ? ' aria-describedby="bulle"' : ''}>${surligne(c.nom)}</a></div><div class="sous">${ech(c.metier)}${tri === 'niveau' && !c.ou && c.niveau ? ' ' + nb(c.niveau) : ''}${c.place && c.place !== 'Autres' ? ', ' + ech(c.place.toLowerCase()) : ''}${c.en !== c.nom ? ' · <span lang="en">' + ech(c.en) + '</span>' : ''}</div>`
+    + (c.lie === 1 ? '<span class="tag lie">Lié quand ramassé</span>' : '') + (c.p.length === 1 ? '<span class="tag">Un seul artisan</span>' : '') + (etat.conso && !c.p.length ? '<span class="tag">Personne ne sait le faire</span>' : '')
     + (c.ou ? `</div></div><div class="ou"><b>${ech(c.metier)} ${nb(c.niveau)}</b>${surligne(c.ou)}</div></li>` : '')
     + (c.ou ? '' : `</div></div><div class="gens">${vus.map(i => `<button type="button" data-perso="${i}">${ech(D.persos[i][0])}</button>`).join('')}`
     + (tout ? '' : `<button type="button" class="plus" data-plus="${c.id}">et ${c.p.length - MAXGENS} autres</button>`) + '</div></li>');
@@ -377,11 +388,17 @@ function dessine() {
     'Flacons', 'Élixirs', 'Soins et mana', 'Protections', 'Autres potions', 'Huiles', 'Transmutations',
     'Force', 'Agilité', 'Puissance d\'attaque', 'Critique', 'Dégâts des sorts', 'Soins', 'Intelligence', 'Esprit', 'Endurance', 'Armure', 'Pêche', 'Autres'];
   const places = [...new Set(base().filter(c => c.m === etat.m).map(c => c.place))].filter(Boolean).sort((a, b) => ordre.indexOf(a) - ordre.indexOf(b));
-  if ($('emplacements').dataset.metier !== String(etat.m)) { $('emplacements').scrollLeft = 0; $('emplacements').dataset.metier = etat.m; }   // autre métier : retour au début de la ligne
-  $('emplacements').innerHTML = places.map(p => bouton(`data-place="${ech(p)}"`, p, etat.place === p, parPlace.get(p) || 0)).join('');
+  const cadre = etat.conso ? 'conso' : String(etat.m);
+  if ($('emplacements').dataset.cadre !== cadre) { $('emplacements').scrollLeft = 0; $('emplacements').dataset.cadre = cadre; }   // autre métier : retour au début de la ligne
+  const parRole = etat.conso ? filtre('role') : [];
+  $('emplacements').innerHTML = etat.conso   // les rôles prennent la place des catégories du métier
+    ? D.consos.map(([r]) => bouton(`data-role="${ech(r)}"`, r, etat.role === r, parRole.filter(c => c.roles.includes(r)).length)).join('')
+    : places.map(p => bouton(`data-place="${ech(p)}"`, p, etat.place === p, parPlace.get(p) || 0)).join('');
+  const bassin = etat.manque ? manquants : crafts;
   $('options').innerHTML = bouton('data-o="utile"', 'Top crafts', etat.utile)   // grisés plutôt que retirés : les boutons ne bougent pas
-    + (crafts.some(c => c.camp >= 0) ? bouton('data-o="camp"' + (base().some(c => c.camp >= 0) || etat.camp ? '' : ' disabled'), 'Campement', etat.camp) : '')
-    + (crafts.some(c => c.lie === 1) ? bouton('data-o="libre"' + (base().some(c => c.lie === 1) || etat.libre ? '' : ' disabled'), 'Masquer les objets liés', etat.libre) : '')
+    + (consos.length ? bouton('data-o="conso"', 'Consos raid', etat.conso) : '')
+    + (crafts.some(c => c.camp >= 0) ? bouton('data-o="camp"' + (bassin.some(c => c.camp >= 0) || etat.camp ? '' : ' disabled'), 'Campement', etat.camp) : '')
+    + (crafts.some(c => c.lie === 1) ? bouton('data-o="libre"' + (bassin.some(c => c.lie === 1) || etat.libre ? '' : ' disabled'), 'Masquer les objets liés', etat.libre) : '')
     + (manquants.length ? bouton('data-o="manque"', 'Recettes manquantes', etat.manque) : '');
 
   $('fiche').hidden = etat.perso < 0;
@@ -390,11 +407,12 @@ function dessine() {
     $('fiche').innerHTML = `<div><h2>${ech(nom)}</h2><p>${Object.entries(niveaux).map(([m, n]) => ech(D.metiers[m]) + ' <b>' + ech(n) + '</b>').join(', ')}</p></div><button type="button" data-perso="-1">Voir toute la guilde</button>`;
   }
   // Prévient quand un filtre actif cache des résultats de la recherche
-  const actifs = [etat.m >= 0 && D.metiers[etat.m], etat.place, etat.perso >= 0 && D.persos[etat.perso][0], etat.utile && 'Top crafts', etat.camp && 'Campement', etat.libre && 'Objets liés masqués', etat.manque && 'Recettes manquantes'].filter(Boolean);
-  const caches = etat.q.trim() && actifs.length ? filtre('', {...vide, q: etat.q}).length - (etat.manque ? 0 : res.length) : 0;
+  const actifs = [etat.m >= 0 && D.metiers[etat.m], etat.place, etat.perso >= 0 && D.persos[etat.perso][0], etat.utile && 'Top crafts', etat.conso && 'Consos raid', etat.role, etat.camp && 'Campement', etat.libre && 'Objets liés masqués', etat.manque && 'Recettes manquantes'].filter(Boolean);
+  const caches = etat.q.trim() && actifs.length ? filtre('', {...vide, q: etat.q}).length - res.filter(c => c.p.length).length : 0;
   $('ailleurs').hidden = !caches;
   if (caches) $('ailleurs').innerHTML = `<span><b>${nb(caches)} autre${s(caches)} résultat${s(caches)}</b> caché${s(caches)} par le filtre ${ech(actifs.join(' + '))}</span><button type="button" data-zero>Chercher partout</button>`;
-  $('compte').textContent = !res.length ? '' : etat.manque ? `${nb(res.length)} recette${s(res.length)} que personne ne connaît dans la guilde` : `${nb(res.length)} craft${s(res.length)}`;
+  const absents = res.filter(c => !c.p.length).length;
+  $('compte').textContent = !res.length ? '' : etat.manque ? `${nb(res.length)} recette${s(res.length)} que personne ne connaît dans la guilde` : `${nb(res.length)} craft${s(res.length)}` + (etat.conso && absents ? `, dont ${absents} que personne ne sait faire` : '');
   $('liste').innerHTML = res.slice(0, montre).map(ligne).join('');
   $('suite').hidden = res.length <= montre;
   $('suite').textContent = `Afficher ${Math.min(PAGE, res.length - montre)} ${etat.manque ? 'recettes' : 'crafts'} de plus`;
@@ -466,7 +484,7 @@ $('q').addEventListener('input', () => {
   if (premier && etat.q) scrollTo({top: Math.max(scrollY, document.querySelector('header').offsetHeight), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
 });
 $('vide').addEventListener('click', () => { chercheur(''); $('q').focus(); });
-$('ordre').addEventListener('change', () => { choisi = $('ordre').value === 'nom' && !etat.q.trim() && !etat.camp ? '' : $('ordre').value; inverse = false; montre = PAGE; dessine(); $('ordre').focus({preventScroll: true}); });
+$('ordre').addEventListener('change', () => { choisi = $('ordre').value === 'nom' && !etat.q.trim() && !etat.camp && !etat.conso ? '' : $('ordre').value; inverse = false; montre = PAGE; dessine(); $('ordre').focus({preventScroll: true}); });
 $('sens').addEventListener('click', () => { inverse = !inverse; montre = PAGE; dessine(); });
 $('suite').addEventListener('click', () => { montre += PAGE; dessine(); });
 document.addEventListener('keydown', e => {
@@ -484,7 +502,8 @@ document.addEventListener('click', e => {
   let garde = '';
   if (d.m !== undefined) { change({m: +d.m, place: ''}, true); history.replaceState(null, '', '#' + (+d.m < 0 ? '' : slug(D.metiers[d.m]))); garde = `[data-m="${d.m}"]`; }
   else if (d.place !== undefined) { change({place: etat.place === d.place ? '' : d.place}, true); garde = `[data-place="${CSS.escape(d.place)}"]`; }
-  else if (d.o) { change({...(d.o === 'libre' ? {} : d.o === 'manque' ? {perso: -1, place: ''} : {utile: false, camp: false}), [d.o]: !etat[d.o]}, true); garde = `[data-o="${d.o}"]`; }
+  else if (d.role !== undefined) { change({role: etat.role === d.role ? '' : d.role}, true); garde = `[data-role="${CSS.escape(d.role)}"]`; }
+  else if (d.o) { change({...(d.o === 'libre' ? {} : d.o === 'manque' ? {perso: -1, place: ''} : {utile: false, camp: false, conso: false, role: '', ...(d.o === 'conso' ? {place: '', perso: -1} : {})}), [d.o]: !etat[d.o]}, true); garde = `[data-o="${d.o}"]`; }
   else if (d.perso !== undefined) { $('q').value = ''; change({...vide, perso: +d.perso}, true); history.replaceState(null, '', '#'); }
   else if (d.metier !== undefined) { $('q').value = ''; change({...vide, m: +d.metier}, true); history.replaceState(null, '', '#' + slug(D.metiers[d.metier])); garde = `[data-m="${d.metier}"]`; }
   else if (d.plus) { ouverts.add(+d.plus); dessine(); }

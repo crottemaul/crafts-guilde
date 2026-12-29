@@ -801,6 +801,24 @@ if ($Site) {
         }
         Write-Host "Campement : $($campement.Count) objets."
     }
+    # Bouton "Consos raid" du site : consos_raid.txt, un bloc [role] suivi de ses recettes
+    $roles = [ordered]@{}
+    $fichierConsos = Join-Path $PSScriptRoot 'consos_raid.txt'
+    if (Test-Path $fichierConsos) {
+        $role = ''
+        $consosAbsentes = @()
+        foreach ($entree in (Read-Liste $fichierConsos)) {
+            if ($entree -match '^\[(.+)\]$') { $role = $Matches[1].Trim(); if (-not $roles.Contains($role)) { $roles[$role] = @() }; continue }
+            if (-not $role) { continue }
+            $idRecette = Find-Recette $entree
+            if (-not $idRecette) { $idRecette = Find-Manque $entree }
+            if (-not $idRecette) { $consosAbsentes += ($entree -replace '^\d+\s*;\s*', ''); continue }
+            if ($roles[$role] -notcontains $idRecette) { $roles[$role] += $idRecette }
+        }
+        Write-Host "Consos raid : $(@($roles.Values | ForEach-Object { $_ } | Sort-Object -Unique).Count) recettes, $($roles.Count) roles."
+        if ($consosAbsentes) { Write-Host "Consos raid introuvables : $(@($consosAbsentes | Sort-Object -Unique) -join ', ')" -ForegroundColor Yellow }
+    }
+    $jsonConsos = foreach ($role in $roles.Keys) { if ($roles[$role]) { "[$(Get-Json $role),[$($roles[$role] -join ',')]]" } }
     # Sons de la crotte : tous les fichiers prout*.mp3 places a cote du script
     $jsonSons = foreach ($son in (Get-ChildItem $PSScriptRoot -Filter 'prout*.mp3' -File | Sort-Object Name)) {
         if ($son.Length -gt 300KB) { Write-Host "$($son.Name) ignore : plus de 300 Ko." -ForegroundColor Yellow; continue }
@@ -812,7 +830,7 @@ if ($Site) {
     Write-Host "Dernieres trouvailles : $($trouvailles.Count) recette(s) sur $joursAffiches jours."
     $jsonRequis = foreach ($cle in $niveauxRequis.Keys) { "`"${cle}`":$($niveauxRequis[$cle])" }
     $quand = (Get-Date).ToString('dd/MM/yyyy HH:mm', [Globalization.CultureInfo]::InvariantCulture)
-    $json = "{`"maj`":`"$quand`",`"guilde`":$(Get-Json $Guilde),`"prives`":$($inaccessibles.Count),`n`"metiers`":[$(@($jsonMetiers) -join ',')],`n`"iconesMetiers`":[$(@($jsonIconesMetiers) -join ',')],`n`"campement`":[$($campement -join ',')],`n`"sons`":[$(@($jsonSons) -join ',')],`n`"persos`":[`n$(@($jsonPersos) -join ",`n")],`n`"crafts`":[`n$(@($jsonCrafts) -join ",`n")],`n`"manquants`":[`n$(@($jsonManquants) -join ",`n")],`n`"trouvailles`":[$(@($jsonTrouvailles) -join ',')],`n`"requis`":{$($jsonRequis -join ',')},`n`"fiches`":{`n$($jsonFiches -join ",`n")},`n`"objets`":{$($jsonObjets -join ',')},`n`"icones`":{$($jsonIcones -join ',')},`n`"images`":{`n$(@($jsonImages) -join ",`n")}}"
+    $json = "{`"maj`":`"$quand`",`"guilde`":$(Get-Json $Guilde),`"prives`":$($inaccessibles.Count),`n`"metiers`":[$(@($jsonMetiers) -join ',')],`n`"iconesMetiers`":[$(@($jsonIconesMetiers) -join ',')],`n`"campement`":[$($campement -join ',')],`n`"consos`":[$(@($jsonConsos) -join ',')],`n`"sons`":[$(@($jsonSons) -join ',')],`n`"persos`":[`n$(@($jsonPersos) -join ",`n")],`n`"crafts`":[`n$(@($jsonCrafts) -join ",`n")],`n`"manquants`":[`n$(@($jsonManquants) -join ",`n")],`n`"trouvailles`":[$(@($jsonTrouvailles) -join ',')],`n`"requis`":{$($jsonRequis -join ',')},`n`"fiches`":{`n$($jsonFiches -join ",`n")},`n`"objets`":{$($jsonObjets -join ',')},`n`"icones`":{$($jsonIcones -join ',')},`n`"images`":{`n$(@($jsonImages) -join ",`n")}}"
 
     $html = [IO.File]::ReadAllText($fichierSite, $utf8)
     $balise = '<script type="application/json" id="donnees">'

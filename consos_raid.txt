@@ -1,0 +1,81 @@
+﻿# Consommables de raid : affiches sur le site avec le bouton "Consos raid".
+#
+# Un bloc par role : son nom entre crochets, puis une recette par ligne ("ID ; nom", ou juste
+# le nom exact, francais ou anglais). Une conso peut etre dans plusieurs roles.
+# Le nom entre crochets est celui du bouton : on peut en ajouter, en retirer ou en renommer.
+# Une conso que personne ne sait faire reste affichee en gris, avec l'endroit ou l'apprendre.
+# Sur le site, elles sont rangees par type : flacons, elixirs, nourriture, potions, huiles et pierres.
+
+[Tank]
+9978 ; Flacon des Titans
+54536 ; Élixir de la phalange
+9939 ; Élixir de défense supérieure
+54542 ; Élixir de robustesse supérieure
+9942 ; Elixir de Force de brute
+9952 ; Elixir de la Mangouste
+54493 ; Ragoût de tortue savoureux
+9951 ; Potion de Bouclier de pierre supérieure
+9156 ; Pierre à aiguiser dense
+9157 ; Caillou dense
+
+[Mêlée]
+58411 ; Flacon d’agression naturelle
+58410 ; Flacon de justesse naturelle
+9978 ; Flacon des Titans
+54558 ; Élixir du grizzly
+9952 ; Elixir de la Mangouste
+6015 ; Élixir de Force supérieure
+6013 ; Elixir d'Agilité supérieure
+54190 ; Eau-de-feu distillée
+13056 ; Boulettes fumées du désert
+54496 ; Steak de cerf fumant
+54497 ; Steak de frappe rapide
+10246 ; Calmar grillé
+8623 ; Chili de souffle de dragon
+9937 ; Potion de rage puissante
+54666 ; Potion de frénésie majeure
+12302 ; Pierre à aiguiser élémentaire
+9156 ; Pierre à aiguiser dense
+9157 ; Caillou dense
+
+[Distance]
+58411 ; Flacon d’agression naturelle
+9978 ; Flacon des Titans
+9952 ; Elixir de la Mangouste
+54548 ; Élixir magesang supérieur
+54497 ; Steak de frappe rapide
+10246 ; Calmar grillé
+54666 ; Potion de frénésie majeure
+9961 ; Potion de mana majeure
+
+[Caster]
+9980 ; Flacon de pouvoir suprême
+9954 ; Elixir des arcanes supérieur
+6009 ; Elixir des arcanes
+54544 ; Élixir de la chouette
+6017 ; Elixir de Puissance de l'ombre
+54550 ; Élixir de puissance de la nature
+12137 ; Elixir de Puissance du givre
+54548 ; Élixir magesang supérieur
+10252 ; Pain de saumon
+10250 ; Ragoût de homard
+54660 ; Potion d’explosion de sorts majeure
+9961 ; Potion de mana majeure
+13141 ; Huile de sorcier
+
+[Heal]
+9979 ; Flacon de sagesse distillée
+54540 ; Élixir des clercs supérieur
+54548 ; Élixir magesang supérieur
+54544 ; Élixir de la chouette
+54545 ; Élixir des sages
+54478 ; Thé des sages
+54492 ; Hachis de chauve-souris
+54672 ; Potion de soigneur majeure
+9961 ; Potion de mana majeure
+13140 ; Huile de mana inférieure
+
+[Pour tous]
+54196 ; Potion de soins majeure
+9955 ; Potion de protection contre le Feu supérieure
+6001 ; Potion de restauration
