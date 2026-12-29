@@ -257,7 +257,8 @@ const base = (e = etat) => e.manque ? manquants : e.conso ? consos : crafts;
 const fiches = D.fiches || {};
 // Pseudos aux couleurs de classe ; blanc si la classe est inconnue
 const CLASSES = {1: 'Guerrier', 2: 'Paladin', 3: 'Chasseur', 4: 'Voleur', 5: 'Prêtre', 7: 'Chaman', 8: 'Mage', 9: 'Démoniste', 11: 'Druide'};
-const classe = i => { const c = D.persos[i][2]; return CLASSES[c] ? ` class="cl${c}" title="${CLASSES[c]}"` : ''; };
+const identite = i => { const [, , c, niv] = D.persos[i]; return [CLASSES[c], niv && 'niveau ' + niv].filter(Boolean).join(' ').replace(/^n/, 'N'); };   // « Chasseur niveau 60 »
+const classe = i => { const c = D.persos[i][2], t = identite(i); return (CLASSES[c] ? ` class="cl${c}"` : '') + (t ? ` title="${t}"` : ''); };
 for (const c of [...crafts, ...manquants]) {
   if (fiches[c.id] && !fiches[c.id].n) fiches[c.id].n = c.nom;
   c.objet = net(fiches[c.id]?.n || '');
@@ -408,7 +409,7 @@ function dessine() {
   $('fiche').hidden = etat.perso < 0;
   if (etat.perso >= 0) {
     const [nom, niveaux] = D.persos[etat.perso];
-    $('fiche').innerHTML = `<div><h2${classe(etat.perso)}>${ech(nom)}</h2><p>${Object.entries(niveaux).map(([m, n]) => ech(D.metiers[m]) + ' <b>' + ech(n) + '</b>').join(', ')}</p></div><button type="button" data-perso="-1">Voir toute la guilde</button>`;
+    $('fiche').innerHTML = `<div><h2${classe(etat.perso)}>${ech(nom)}</h2>${identite(etat.perso) ? `<p class="id">${identite(etat.perso)}</p>` : ''}<p>${Object.entries(niveaux).map(([m, n]) => ech(D.metiers[m]) + ' <b>' + ech(n) + '</b>').join(', ')}</p></div><button type="button" data-perso="-1">Voir toute la guilde</button>`;
   }
   // Prévient quand un filtre actif cache des résultats de la recherche
   const actifs = [etat.m >= 0 && D.metiers[etat.m], etat.place, etat.perso >= 0 && D.persos[etat.perso][0], etat.utile && 'Top crafts', etat.conso && 'Consos raid', etat.role, etat.camp && 'Campement', etat.libre && 'Objets liés masqués', etat.manque && 'Recettes manquantes'].filter(Boolean);

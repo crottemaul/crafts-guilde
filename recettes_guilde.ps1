@@ -140,6 +140,7 @@ $inaccessibles = @()
 $sansRecette = @()
 $metiersVus = @{}
 $classes = @{}
+$niveauxPersos = @{}
 $n = 0
 foreach ($perso in $persos) {
     $n++
@@ -148,10 +149,16 @@ foreach ($perso in $persos) {
     $slugPerso = if ($perso.slug) { $perso.slug } else { $nom.ToLower() -replace '\s+', '-' }
     $donnees = Get-Api "/profile/wow/character/$([Uri]::EscapeDataString($slugPerso))/professions"
     if ($null -eq $donnees) { $inaccessibles += $nom; continue }
-    # Classe, pour la couleur du pseudo : dans la liste de la guilde, sinon sur le profil
+    # Classe (couleur du pseudo) et niveau : dans la liste de la guilde, sinon sur le profil
     $classe = $perso.playable_class.id
-    if (-not $classe -and $Site) { $classe = (Get-Api "/profile/wow/character/$([Uri]::EscapeDataString($slugPerso))").character_class.id }
+    $niveauPerso = $perso.level
+    if ($Site -and -not ($classe -and $niveauPerso)) {
+        $profil = Get-Api "/profile/wow/character/$([Uri]::EscapeDataString($slugPerso))"
+        if (-not $classe) { $classe = $profil.character_class.id }
+        if (-not $niveauPerso) { $niveauPerso = $profil.level }
+    }
     $classes[$nom] = [int]$classe
+    $niveauxPersos[$nom] = [int]$niveauPerso
 
     $avant = $lignes.Count
     foreach ($metier in @($donnees.primaries) + @($donnees.secondaries)) {
@@ -715,10 +722,10 @@ if ($Site) {
         if (-not $niveaux[$l.Personnage]) { $niveaux[$l.Personnage] = @{} }
         $niveaux[$l.Personnage][[string]$numMetier[$l.IdMetier]] = [int]$l.Niveau
     }
-    Write-Host "Classes connues : $(@($nomsPersos | Where-Object { $classes[$_] }).Count) sur $($nomsPersos.Count)."
+    Write-Host "Classes connues : $(@($nomsPersos | Where-Object { $classes[$_] }).Count) sur $($nomsPersos.Count), niveaux connus : $(@($nomsPersos | Where-Object { $niveauxPersos[$_] }).Count)."
     $jsonPersos = foreach ($p in $nomsPersos) {
         $m = foreach ($cle in ($niveaux[$p].Keys | Sort-Object { -$niveaux[$p][$_] })) { "`"$cle`":$($niveaux[$p][$cle])" }
-        "[$(Get-Json $p),{$(@($m) -join ',')},$([int]$classes[$p])]"
+        "[$(Get-Json $p),{$(@($m) -join ',')},$([int]$classes[$p]),$([int]$niveauxPersos[$p])]"
     }
 
     $n = 0
