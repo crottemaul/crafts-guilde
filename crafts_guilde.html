@@ -303,9 +303,9 @@ let choisi = '', tri = 'nom', inverse = false;
 const parNom = (a, b) => a.nom.localeCompare(b.nom, 'fr');
 const TRIS = {
   nom: ['Nom', () => 0],
-  niveau: ['Compétence requise', (a, b) => b.niveau - a.niveau],
+  niveau: ['Compétence', (a, b) => b.niveau - a.niveau],
   qualite: ['Qualité', (a, b) => QUALITES.indexOf(fiches[b.id]?.q) - QUALITES.indexOf(fiches[a.id]?.q)],
-  gens: ["Nombre d'artisans", (a, b) => b.p.length - a.p.length],
+  gens: ['Disponibilité', (a, b) => b.p.length - a.p.length],
 };
 function trie(liste) {
   const auto = etat.q.trim() ? 'Pertinence' : etat.camp ? 'Campement' : etat.conso ? 'Type' : '';
