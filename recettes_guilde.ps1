@@ -905,7 +905,8 @@ foreach ($groupe in ($selection | Group-Object IdMetier | Sort-Object { $_.Group
     }
 }
 
-# Dernier message, donc le premier qu'on voit en ouvrant le salon : le site et les decouvertes
+# Le site et les decouvertes. Avec DISCORD_LISTE = non, c'est le seul message du salon ;
+# sinon il vient apres la liste, donc c'est le premier qu'on voit en ouvrant le salon.
 if ($env:ADRESSE_SITE -and $messages.Count) {
     $texte = "<$env:ADRESSE_SITE>"      # entre < > : pas de grand apercu sous le lien
     if ($decouvertes) {
@@ -915,6 +916,7 @@ if ($env:ADRESSE_SITE -and $messages.Count) {
             $texte += "`n**$($d.Recette)** : $($d.Persos -join ', '), le $jour"
         }
     }
+    if ($env:DISCORD_LISTE -eq 'non') { $messages.Clear() }      # les anciens messages de liste sont supprimes plus bas
     $messages.Add([pscustomobject]@{ Cle = 'site'; Titre = [char]::ConvertFromUtf32(0x1F50E) + ' Chercher un craft sur le site'; Texte = $texte; Couleur = 0xC5331E })
 }
 
@@ -962,7 +964,9 @@ function Send-Discord($methode, $url, $contenu) {
         catch {
             $code = Get-CodeHttp $_
             if ($code -eq 404) { return $null }
-            if (($code -eq 429 -or $code -ge 500) -and $essai -lt 4) { Start-Sleep -Seconds (2 + 2 * $essai); continue }
+            # Connexion coupee (code 0) : on reessaie, sauf un POST, qui pourrait etre deja passe
+            $coupure = $code -eq 0 -and $methode -ne 'POST'
+            if (($code -eq 429 -or $code -ge 500 -or $coupure) -and $essai -lt 4) { Start-Sleep -Seconds (2 + 2 * $essai); continue }
             throw "Discord a refuse l'envoi (code $code)."
         }
     }
@@ -1021,6 +1025,8 @@ foreach ($m in $messages) {
 foreach ($cle in @($anciens.Keys | Where-Object { $_ -notin $messages.Cle })) {
     [void](Send-Discord 'DELETE' "$webhook/messages/$($anciens[$cle])" $null)
     $anciens.Remove($cle)
+    Save-Table $anciens $fichierMessages
+    Start-Sleep -Milliseconds 500
 }
 Save-Table $anciens $fichierMessages
 Write-Host "Discord : $crees message(s) cree(s), $modifies modifie(s)." -ForegroundColor Green
