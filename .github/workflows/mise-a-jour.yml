@@ -68,6 +68,8 @@ jobs:
           mkdir -p _site
           cp crafts_guilde.html _site/index.html
           cp -r donnees/icones _site/icones   # icônes des recettes manquantes, chargées à l'affichage
+          mkdir -p _site/stats   # l'adresse /stats renvoie au bloc des visiteurs
+          echo '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Crafts de la guilde</title><meta http-equiv="refresh" content="0;url=../#stats"><script>location.replace("../#stats")</script>' > _site/stats/index.html
 
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

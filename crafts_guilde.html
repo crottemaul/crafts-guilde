@@ -628,7 +628,7 @@ if (m) {
 }
 
 // --- Visiteurs : le compteur est chez Cloudflare (gratuit), il ne garde ni nom ni adresse IP.
-// Les chiffres demandent un mot secret, que le compteur vérifie : taper /stats dans la recherche, ou ouvrir l'adresse avec #stats=mot-secret.
+// Les chiffres demandent un mot secret, que le compteur vérifie : ouvrir l'adresse /stats, taper /stats dans la recherche, ou ajouter #stats=mot-secret à l'adresse.
 // Un mot accepté est retenu dans ce navigateur : le bloc s'affiche ensuite tout seul, jusqu'à « Masquer ».
 const COMPTEUR = 'https://compteur.crottemaul.workers.dev/', MARQUE = 'crafts-guilde-compte', MOT = 'crafts-guilde-stats';
 const retiens = mot => { try { mot ? localStorage.setItem(MOT, mot) : localStorage.removeItem(MOT); } catch {} };
@@ -662,13 +662,14 @@ function litMot() {
   const x = /^#stats=(.+)$/.exec(location.hash);
   if (x) { try { motSecret = decodeURIComponent(x[1]); } catch { motSecret = x[1]; } }
   else if (!motSecret) try { motSecret = localStorage.getItem(MOT) || ''; } catch {}
-  montreVisites(!!x);
+  const demande = !!x || location.hash === '#stats';   // #stats seul : l'adresse /stats y renvoie
+  if (demande && !motSecret) demandeMot(); else montreVisites(demande);
 }
 $('visites').addEventListener('submit', e => { e.preventDefault(); motSecret = $('mot').value.trim(); montreVisites(true); });
 $('visites').addEventListener('click', e => {
   if (!e.target.closest('button') || e.target.closest('form')) return;
   motSecret = ''; retiens(''); $('visites').hidden = true;
-  if (location.hash.startsWith('#stats=')) history.replaceState(null, '', '#');
+  if (location.hash.startsWith('#stats')) history.replaceState(null, '', '#');
 });
 $('q').addEventListener('input', () => {
   if ($('q').value.trim().toLowerCase() !== '/stats') return;
