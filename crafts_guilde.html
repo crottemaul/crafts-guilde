@@ -137,7 +137,7 @@ header svg{position:absolute;right:0;bottom:-1px;height:min(100%,310px);aspect-r
 <div id="reglages">
 <div id="haut"><div id="options" class="filtres" role="group" aria-label="Options"></div></div>
 <div id="metiers" class="filtres" role="group" aria-label="Métiers"></div>
-<div id="emplacements" class="filtres" role="group" aria-label="Emplacements d'enchantement"></div>
+<div id="emplacements" class="filtres" role="group" aria-label="Emplacements ou bonus"></div>
 </div>
 <div id="fiche" hidden></div>
 <div id="tete"><p id="compte" role="status"></p>
@@ -202,8 +202,17 @@ const slug = t => net(t).replace(/[^a-z0-9]+/g, '-');
 // Filtre « Campement » : la liste vient de crafts_campement.txt, dans son ordre
 const rangCamp = new Map((D.campement || []).map((id, i) => [id, i]));
 
+// Cuisine : le bonus du plat, lu dans son infobulle, sert de second filtre
+const BONUS = [['Soins', /puissance des soins/], ['Dégâts des sorts', /degats des sorts/], ['Puissance d\'attaque', /puissance d attaque/], ['Critique', /critique/],
+  ['Force', /la force/], ['Agilité', /l agilite/], ['Endurance', /l endurance/], ['Intelligence', /l intelligence/], ['Esprit', /l esprit/], ['Armure', /armure/], ['Pêche', /peche/]];
+const bonusPlat = id => {
+  const texte = net((D.fiches?.[id]?.l || []).map(x => x[1]).join(' ')), i = texte.indexOf('bonus');
+  return i >= 0 && BONUS.find(([, motif]) => motif.test(texte.slice(i)))?.[0] || 'Autres';
+};
 const lit = ([id, m, nom, en, place, utile, lie, p]) => {
-  const metier = D.metiers[m], n = net(nom), e = net(en);
+  const metier = D.metiers[m];
+  if (metier === 'Cuisine') place = bonusPlat(id);
+  const n = net(nom), e = net(en);
   const camp = rangCamp.get(id) ?? -1;
   return {id, m, metier, nom, en, place, utile, lie, p, n, e, camp, autre: net(metier + ' ' + place + (camp >= 0 ? ' campement' : '') + (/^(Transmute|Smelt)/.test(en) ? ' barre lingot' : '')), gens: net(p.map(i => D.persos[i][0]).join(' | '))};
 };
@@ -325,7 +334,7 @@ function ligne(c) {
   const rang = i => i === etat.perso || mots.some(m => net(D.persos[i][0]).includes(m)) ? 0 : 1;
   const p = [...c.p].sort((a, b) => rang(a) - rang(b) || a - b);
   const vus = tout ? p : p.slice(0, MAXGENS);
-  return `<li><div class="craft">${icone(c.id)}<div><div class="nom"><a class="nom obj" href="${ech(lien(c))}" target="_blank" rel="noopener" data-fiche="${c.id}"${fiches[c.id] ? ' aria-describedby="bulle"' : ''}>${surligne(c.nom)}</a></div><div class="sous">${ech(c.metier)}${tri === 'niveau' && !c.ou && c.niveau ? ' ' + nb(c.niveau) : ''}${c.place ? ', ' + ech(c.place.toLowerCase()) : ''}${c.en !== c.nom ? ' · <span lang="en">' + ech(c.en) + '</span>' : ''}</div>`
+  return `<li><div class="craft">${icone(c.id)}<div><div class="nom"><a class="nom obj" href="${ech(lien(c))}" target="_blank" rel="noopener" data-fiche="${c.id}"${fiches[c.id] ? ' aria-describedby="bulle"' : ''}>${surligne(c.nom)}</a></div><div class="sous">${ech(c.metier)}${tri === 'niveau' && !c.ou && c.niveau ? ' ' + nb(c.niveau) : ''}${c.place && c.place !== 'Autres' ? ', ' + ech(c.place.toLowerCase()) : ''}${c.en !== c.nom ? ' · <span lang="en">' + ech(c.en) + '</span>' : ''}</div>`
     + (c.lie === 1 ? '<span class="tag lie">Lié quand ramassé</span>' : '') + (c.p.length === 1 ? '<span class="tag">Un seul artisan</span>' : '')
     + (c.ou ? `</div></div><div class="ou"><b>${ech(c.metier)} ${nb(c.niveau)}</b>${surligne(c.ou)}</div></li>` : '')
     + (c.ou ? '' : `</div></div><div class="gens">${vus.map(i => `<button type="button" data-perso="${i}">${ech(D.persos[i][0])}</button>`).join('')}`
@@ -340,7 +349,8 @@ function dessine() {
   $('metiers').innerHTML = bouton('data-m="-1"', 'Tous', etat.m < 0, larges.length)
     + D.metiers.map((m, i) => parMetier.has(i) || i === etat.m ? bouton(`data-m="${i}"`, m, etat.m === i, parMetier.get(i) || 0, image({id: 'm' + i}) ? icone('m' + i) : '') : '').join('');
   if (etat.m >= 0) for (const c of filtre('place')) if (c.place) parPlace.set(c.place, (parPlace.get(c.place) || 0) + 1);
-  const ordre = ['Armes', 'Armes à deux mains', 'Main gauche', 'Boucliers', 'Colliers', 'Capes', 'Plastrons', 'Brassards', 'Gants', 'Bottes', 'Huiles et autres'];
+  const ordre = ['Armes', 'Armes à deux mains', 'Main gauche', 'Boucliers', 'Colliers', 'Capes', 'Plastrons', 'Brassards', 'Gants', 'Bottes', 'Huiles et autres',
+    'Force', 'Agilité', 'Puissance d\'attaque', 'Critique', 'Dégâts des sorts', 'Soins', 'Intelligence', 'Esprit', 'Endurance', 'Armure', 'Pêche', 'Autres'];
   const places = [...new Set(base().filter(c => c.m === etat.m).map(c => c.place))].filter(Boolean).sort((a, b) => ordre.indexOf(a) - ordre.indexOf(b));
   $('emplacements').innerHTML = places.map(p => bouton(`data-place="${ech(p)}"`, p, etat.place === p, parPlace.get(p) || 0)).join('');
   $('options').innerHTML = bouton('data-o="utile"', 'Top crafts', etat.utile)   // grisés plutôt que retirés : les boutons ne bougent pas
