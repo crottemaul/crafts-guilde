@@ -140,6 +140,7 @@ header svg{position:absolute;right:0;bottom:-1px;height:min(100%,310px);aspect-r
 #bulle .POOR{color:#9d9d9d}#bulle .COMMON{color:#fff}#bulle .UNCOMMON{color:#1eff00}#bulle .RARE{color:#4a9dff}#bulle .EPIC{color:#c57bff}#bulle .LEGENDARY{color:#ff8f1f}
 #bulle .or{color:#ffd100}#bulle .argent{color:#d0d0d8}#bulle .cuivre{color:#e8935a}
 .craft{display:flex;gap:14px;align-items:flex-start}.craft>div{flex:1}
+.etoile{flex:none;width:34px;min-height:34px;margin:-3px 0 0 -8px;padding:0;background:none;color:var(--soft);font-size:21px;line-height:1}.etoile:hover{color:#ffc24b;background:var(--chip)}.etoile[aria-pressed=true]{color:#ffc24b}@media(pointer:coarse){.etoile{width:44px;min-height:44px;margin-top:-8px;font-size:24px}}
 .ico{flex:none;width:44px;height:44px;border-radius:6px;border:2px solid var(--line);background:var(--chip) center/108% no-repeat;display:grid;place-items:center;color:var(--soft);font-weight:700}
 .ico.UNCOMMON{border-color:light-dark(#19a80a,#1eff00)}.ico.RARE{border-color:#1479e0}.ico.EPIC{border-color:#a641ee}.ico.LEGENDARY{border-color:#ff8000}
 #bulle .tete{display:flex;gap:10px;align-items:center;margin-bottom:5px}#bulle .tete b{margin:0}#bulle .ico{width:40px;height:40px}
@@ -272,7 +273,7 @@ const consos = [];
 }
 // Connus, Tous ou Manquants. Sans choix du visiteur : Connus, sauf Conso Raid, qui montre tout.
 const tout = [...crafts, ...manquants];
-const mode = (e = etat) => e.perso >= 0 ? 'connus' : e.voir || (e.conso ? 'tous' : 'connus');
+const mode = (e = etat) => e.perso >= 0 ? 'connus' : e.voir || (e.conso || e.fav ? 'tous' : 'connus');
 const base = (e = etat) => ({connus: crafts, tous: tout, manquants})[mode(e)];
 const fiches = D.fiches || {};
 // Pseudos aux couleurs de classe ; blanc si la classe est inconnue
@@ -305,7 +306,12 @@ function icone(id) {
   return `<span class="ico ${qualite(fiches[id])}" aria-hidden="true"${url ? ` style="background-image:url(${url})"` : ''}>${url ? '' : '?'}</span>`;
 }
 const PAGE = 50, MAXGENS = 8;
-const vide = {q: '', m: -1, place: '', perso: -1, utile: false, conso: false, role: '', camp: false, voir: ''};
+const vide = {q: '', m: -1, place: '', perso: -1, utile: false, conso: false, role: '', camp: false, fav: false, voir: ''};
+// Favoris : gardés dans le navigateur de chacun, jamais envoyés ailleurs
+const CLE_FAVORIS = 'crafts-guilde-favoris';
+const lis_favoris = () => { try { return new Set(JSON.parse(localStorage.getItem(CLE_FAVORIS) || '[]').map(String)); } catch { return new Set(); } };
+let favoris = lis_favoris();
+const nFavoris = () => tout.filter(c => favoris.has(String(c.id))).length;
 let etat = {...vide}, montre = PAGE;
 const etatActuel = () => etat;
 // Tri choisi par le visiteur : '' = ordre habituel (pertinence d'une recherche, ordre du campement, sinon le nom)
@@ -368,6 +374,7 @@ function passe(sauf, etat, bassin, parLeNom) {
     if (etat.perso >= 0 && !c.p.includes(etat.perso)) continue;
     if (etat.utile && !c.utile) continue;
     if (etat.camp && c.camp < 0) continue;
+    if (etat.fav && !favoris.has(String(c.id))) continue;
     if (etat.conso && !(c.roles && (sauf === 'role' || !etat.role || c.roles.includes(etat.role)))) continue;
     if (parLeNom && !mots.some(mot => c.n.includes(mot) || c.e.includes(mot) || c.objet.includes(mot))) continue;   // ni tout un métier, ni tout un vendeur
     const v = mots.length ? note(parLeNom ? {...c, gens: ''} : c, mots, phrase) : 1;
@@ -422,6 +429,16 @@ async function copie_compos(b) {
   $('info').innerHTML = ok ? `<b>Compos copiées</b> ${ech(c.nom)}<br>Colle dans le chat du jeu, puis Entrée. S'il y a des « ? », recommence.` : 'La copie est bloquée par ton navigateur.';
   $('info').hidden = false; clearTimeout(finInfo); finInfo = setTimeout(() => { $('info').hidden = true; }, 5000);
 }
+const etoile = c => { const f = favoris.has(String(c.id)); return `<button type="button" class="etoile" data-fav="${c.id}" aria-pressed="${f}" title="${f ? 'Retirer des favoris' : 'Ajouter aux favoris'}" aria-label="Favori : ${ech(c.nom)}">${f ? '★' : '☆'}</button>`; };
+function change_favori(id) {
+  favoris = lis_favoris();   // un autre onglet a pu en ajouter
+  if (!favoris.delete(id)) favoris.add(id);
+  try { localStorage.setItem(CLE_FAVORIS, JSON.stringify([...favoris])); } catch {}
+  const f = favoris.has(id);   // la ligne reste en place, pour pouvoir annuler
+  document.querySelectorAll(`[data-fav="${CSS.escape(id)}"]`).forEach(b => { b.setAttribute('aria-pressed', f); b.textContent = f ? '★' : '☆'; b.title = f ? 'Retirer des favoris' : 'Ajouter aux favoris'; });
+  const n = document.querySelector('[data-o="fav"] small'); if (n) n.textContent = nb(nFavoris());
+}
+addEventListener('storage', e => { if (e.key === CLE_FAVORIS) { favoris = lis_favoris(); dessine(); } });
 function ligne(c) {
   const entier = ouverts.has(c.id) || c.p.length <= MAXGENS + 2;
   // Un artisan recherché passe devant, sinon il pourrait être caché dans "et N autres"
@@ -430,8 +447,8 @@ function ligne(c) {
   const p = [...c.p].sort((a, b) => rang(a) - rang(b) || a - b);
   const vus = entier ? p : p.slice(0, MAXGENS);
   return `<li${c.p.length ? '' : ' class="absent"'}><div class="craft">${icone(c.id)}<div><div class="nom"><a class="nom obj" href="${ech(lien(c))}" target="_blank" rel="noopener" data-fiche="${c.id}"${fiches[c.id] ? ' aria-describedby="bulle"' : ''}>${surligne(c.nom)}</a>${commande(c) ? ` <button type="button" class="compos" data-compos="${c.id}" title="Copier les compos en liens, pour le chat du jeu" aria-label="Copier les compos de ${ech(c.nom)}">Compos</button>` : ''}</div><div class="sous">${ech(c.metier)}${(tri === 'niveau' || !c.p.length) && c.niveau ? ' ' + nb(c.niveau) : ''}${c.place && c.place !== 'Autres' ? ', ' + ech(c.place.toLowerCase()) : ''}${c.taille ? ' · ' + c.taille + ' emplacements' : ''}${c.en !== c.nom ? ' · <span lang="en">' + ech(c.en) + '</span>' : ''}</div>`
-    + (c.lie === 1 ? '<span class="tag lie">Lié quand ramassé</span>' : '') + (c.p.length === 1 ? '<span class="tag">Un seul artisan</span>' : '')
-    + (etat.perso >= 0 ? '</div></div></li>' : !c.p.length ? `</div></div><div class="ou"><b>Personne ne le connaît</b>${surligne(c.ou || '')}</div></li>` : `</div></div><div class="gens">${vus.map(i => `<button type="button"${classe(i)} data-perso="${i}">${ech(D.persos[i][0])}</button>`).join('')}`
+    + (c.lie === 1 ? '<span class="tag lie">Lié quand ramassé</span>' : '') + (c.p.length === 1 ? '<span class="tag">Un seul artisan</span>' : '') + '</div>' + etoile(c)
+    + (etat.perso >= 0 ? '</div></li>' : !c.p.length ? `</div><div class="ou"><b>Personne ne le connaît</b>${surligne(c.ou || '')}</div></li>` : `</div><div class="gens">${vus.map(i => `<button type="button"${classe(i)} data-perso="${i}">${ech(D.persos[i][0])}</button>`).join('')}`
     + (entier ? '' : `<button type="button" class="plus" data-plus="${c.id}">et ${c.p.length - MAXGENS} autres</button>`) + '</div></li>');
 }
 function dessine() {
@@ -459,7 +476,8 @@ function dessine() {
   const nConnus = passe('', etat, crafts).length, nManquants = passe('', etat, manquants).length;
   $('options').innerHTML = bouton('data-o="utile"', 'Pépites', etat.utile)   // grisés plutôt que retirés : les boutons ne bougent pas
     + (consos.length ? bouton('data-o="conso"', 'Conso Raid', etat.conso) : '')
-    + (crafts.some(c => c.camp >= 0) ? bouton('data-o="camp"' + (bassin.some(c => c.camp >= 0) || etat.camp ? '' : ' disabled'), 'Campement', etat.camp) : '');
+    + (crafts.some(c => c.camp >= 0) ? bouton('data-o="camp"' + (bassin.some(c => c.camp >= 0) || etat.camp ? '' : ' disabled'), 'Campement', etat.camp) : '')
+    + bouton('data-o="fav"', '★ Favoris', etat.fav, nFavoris());
   // Sur la fiche d'un perso, on ne voit que ses recettes : juste leur nombre
   const trio = manquants.length > 0 && etat.perso < 0;
   $('trio').hidden = !trio; $('compte').className = trio ? 'lu' : '';
@@ -473,11 +491,11 @@ function dessine() {
       `<button type="button" data-m="${m}" aria-pressed="${etat.m === +m}" class="${n >= 300 ? 'fini' : ''}">${anneau(Math.min(100, n / 3), image({id: 'm' + m}) && {id: 'm' + m})}<span>${ech(D.metiers[m])}</span><span class="n"><b>${ech(n)}</b> / 300</span></button>`).join('')}</div></div><button type="button" data-retour>${retour ? '← Retour à ' + ech(retour) : 'Voir toute la guilde'}</button>`;
   }
   // Prévient quand un filtre actif cache des résultats de la recherche
-  const actifs = [etat.m >= 0 && D.metiers[etat.m], etat.place, etat.perso >= 0 && D.persos[etat.perso][0], etat.utile && 'Pépites', etat.conso && 'Conso Raid', etat.role, etat.camp && 'Campement', mode() === 'manquants' && 'Manquants'].filter(Boolean);
+  const actifs = [etat.m >= 0 && D.metiers[etat.m], etat.place, etat.perso >= 0 && D.persos[etat.perso][0], etat.utile && 'Pépites', etat.conso && 'Conso Raid', etat.role, etat.camp && 'Campement', etat.fav && 'Favoris', mode() === 'manquants' && 'Manquants'].filter(Boolean);
   const montres = new Set(res), caches = etat.q.trim() && actifs.length ? filtre('', {...vide, q: etat.q}).filter(c => !montres.has(c)).length : 0;
   $('ailleurs').hidden = !caches;
   if (caches) $('ailleurs').innerHTML = `<span><b>${nb(caches)} autre${s(caches)} résultat${s(caches)}</b> caché${s(caches)} par le filtre ${ech(actifs.join(' + '))}</span><button type="button" data-zero>Chercher partout</button>`;
-  $('effacer').hidden = etat.m < 0 && !etat.utile && !etat.conso && !etat.camp && [etat.q.trim(), etat.perso >= 0, etat.voir].filter(Boolean).length < 2;
+  $('effacer').hidden = etat.m < 0 && !etat.utile && !etat.conso && !etat.camp && !etat.fav && [etat.q.trim(), etat.perso >= 0, etat.voir].filter(Boolean).length < 2;
   const absents = res.filter(c => !c.p.length).length;
   $('compte').textContent = !res.length ? '' : mode() === 'manquants' ? `${nb(res.length)} recette${s(res.length)} que personne ne connaît dans la guilde`
     : mode() === 'tous' ? `${nb(res.length)} craft${s(res.length)}` + (absents ? `, dont ${nb(absents)} manquant${s(absents)}` : '')
@@ -496,6 +514,7 @@ function dessine() {
     const aApprendre = caches || mode() !== 'connus' || !etat.q.trim() ? 0 : filtre('', {...vide, q: etat.q, voir: 'manquants'}).length;
     const idees = caches || !etat.q || aApprendre ? [] : proches();
     $('rien').innerHTML = caches ? '<h2>Rien avec ce filtre</h2>'
+      : etat.fav && !favoris.size ? '<h2>Aucun favori pour l’instant</h2><p>Clique sur l’étoile ☆ à droite d’un craft pour le retrouver ici.</p>'
       : mode() === 'manquants' ? '<h2>Aucune recette manquante</h2><p>Aucune recette à apprendre ne correspond à cette recherche.</p>'
       : `<h2>Aucun artisan trouvé</h2><p>${etat.q ? 'Personne ne connaît ce craft parmi les profils publics de la guilde.' : 'Aucun craft ne correspond à ces filtres.'}</p>`
       + (aApprendre ? '<div><button type="button" data-manque>Voir où apprendre la recette</button></div>' : '')
@@ -544,14 +563,14 @@ const nomPerso = i => { const t = slug(D.persos[i][0]); return D.persos.filter((
 function adresse(e = etat) {
   const q = e.q.trim();
   return '#' + [e.perso >= 0 && 'perso=' + nomPerso(e.perso), e.m >= 0 && slug(D.metiers[e.m]), q && q[0] !== '/' && 'q=' + encodeURIComponent(q).replace(/%20/g, '+'),
-    e.utile && 'pepites', e.conso && 'conso-raid', e.camp && 'campement', e.role && 'role=' + slug(e.role), e.place && 'categorie=' + slug(e.place), e.voir && 'voir=' + e.voir].filter(Boolean).join('&');
+    e.utile && 'pepites', e.conso && 'conso-raid', e.camp && 'campement', e.fav && 'favoris', e.role && 'role=' + slug(e.role), e.place && 'categorie=' + slug(e.place), e.voir && 'voir=' + e.voir].filter(Boolean).join('&');
 }
 function lit_adresse(h = location.hash) {
   const e = {...vide}, mots = new Map(h.slice(1).split('&').map(x => { const [k, v = ''] = x.split(/=(.*)/s); try { return [k, decodeURIComponent(v.replace(/\+/g, ' '))]; } catch { return [k, v]; } }));
   e.m = D.metiers.findIndex(x => mots.has(slug(x)));
   if (mots.get('perso')) { const v = mots.get('perso'); e.perso = D.persos.findIndex(([n]) => n === v); if (e.perso < 0) e.perso = D.persos.findIndex(([n]) => slug(n) === slug(v)); }
   e.q = mots.get('q') || '';
-  if (mots.has('pepites')) e.utile = true; else if (mots.has('conso-raid') && consos.length) e.conso = true; else if (mots.has('campement')) e.camp = true;
+  if (mots.has('pepites')) e.utile = true; else if (mots.has('conso-raid') && consos.length) e.conso = true; else if (mots.has('campement')) e.camp = true; else if (mots.has('favoris')) e.fav = true;
   if (e.conso && mots.has('role')) e.role = (D.consos.find(([x]) => slug(x) === mots.get('role')) || [''])[0];
   if (e.m >= 0 && mots.has('categorie')) e.place = tout.find(c => c.m === e.m && slug(c.place) === mots.get('categorie'))?.place || '';
   if (['connus', 'tous', 'manquants'].includes(mots.get('voir'))) e.voir = mots.get('voir');
@@ -559,7 +578,7 @@ function lit_adresse(h = location.hash) {
 }
 // Bouton Retour : une fiche, un métier ou une recherche ajoute une étape ; les petits réglages modifient l'étape en cours.
 let etape = 0, avant = null, retour = '', finDefile = 0;
-const titre = e => e.q.trim() ? `« ${e.q.trim()} »` : e.perso >= 0 ? D.persos[e.perso][0] : e.m >= 0 ? D.metiers[e.m] : e.utile ? 'Pépites' : e.conso ? 'Conso Raid' : e.camp ? 'Campement' : '';
+const titre = e => e.q.trim() ? `« ${e.q.trim()} »` : e.perso >= 0 ? D.persos[e.perso][0] : e.m >= 0 ? D.metiers[e.m] : e.utile ? 'Pépites' : e.conso ? 'Conso Raid' : e.camp ? 'Campement' : e.fav ? 'Favoris' : '';
 const note_etape = (ajoute, url) => { try { history[ajoute ? 'pushState' : 'replaceState']({etape, avant, retour, montre, choisi, inverse, y: ajoute ? 0 : scrollY}, '', url); } catch {} };
 function change(x, haut, nouvelle) {
   const ici = adresse(), futur = adresse({...etat, ...x});
@@ -610,12 +629,13 @@ document.addEventListener('click', e => {
   cache();
   let garde = '';
   if (d.compos) return copie_compos(b);
+  if (d.fav) return change_favori(d.fav);
   if (d.m !== undefined) {   // recliquer sur le métier actif l'enlève
     const x = {m: etat.m === +d.m ? -1 : +d.m, place: ''};
     change(x, true, etat.perso < 0 && adresse({...etat, ...x}) !== avant); garde = `[data-m="${d.m}"]`; }
   else if (d.place !== undefined) { change({place: etat.place === d.place ? '' : d.place}, true); garde = `[data-place="${CSS.escape(d.place)}"]`; }
   else if (d.role !== undefined) { change({role: etat.role === d.role ? '' : d.role}, true); garde = `[data-role="${CSS.escape(d.role)}"]`; }
-  else if (d.o) { change({utile: false, camp: false, conso: false, role: '', ...(d.o === 'conso' ? {place: '', perso: -1} : {}), [d.o]: !etat[d.o]}, true); garde = `[data-o="${d.o}"]`; }
+  else if (d.o) { change({utile: false, camp: false, conso: false, fav: false, role: '', ...(d.o === 'conso' ? {place: '', perso: -1} : {}), [d.o]: !etat[d.o]}, true); garde = `[data-o="${d.o}"]`; }
   else if (d.voir) {   // la valeur par défaut redevient '' : Conso Raid peut alors tout montrer
     const e = {...etat, voir: d.voir === mode({...etat, voir: ''}) ? '' : d.voir};
     change({voir: e.voir, place: base(e).some(c => c.m === e.m && c.place === e.place) ? e.place : ''}, true); garde = `[data-voir="${d.voir}"]`;
