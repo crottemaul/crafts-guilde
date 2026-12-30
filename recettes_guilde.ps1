@@ -724,6 +724,18 @@ if ($Site) {
     }
     $utiles = @{}
     foreach ($c in $selection) { $utiles[$c.Id] = $true }
+    # Les choix faits en mode admin sur le site passent avant crafts_utiles.txt
+    $choixAdmin = @{}
+    if ($env:COMPTEUR) {
+        try {
+            $reponse = Invoke-RestMethod -Uri "$($env:COMPTEUR.TrimEnd('/'))/pepites" -TimeoutSec 20
+            if ($reponse -is [string]) { throw 'ancienne version du compteur' }
+            $reponse.PSObject.Properties | Where-Object { $_.Name -match '^\d+$' } | ForEach-Object { $choixAdmin[$_.Name] = [int]$_.Value }
+            Write-Host "Pepites changees en mode admin : $($choixAdmin.Count)"
+        }
+        catch { Write-Host "Pepites du mode admin non lues ($($_.Exception.Message)) : crafts_utiles.txt sert seul." }
+    }
+    foreach ($id in $choixAdmin.Keys) { if ($choixAdmin[$id]) { $utiles[$id] = $true } else { $utiles.Remove($id) } }
     $idMetiers = @($lignes | Group-Object IdMetier | Sort-Object { $_.Group[0].Metier } | ForEach-Object { $_.Name })
     $nomsPersos = @($lignes | ForEach-Object { $_.Personnage } | Sort-Object -Unique)
     $numMetier = @{}; for ($i = 0; $i -lt $idMetiers.Count; $i++) { $numMetier[$idMetiers[$i]] = $i }
@@ -791,6 +803,7 @@ if ($Site) {
     }
     $utilesManque = @{}
     foreach ($entree in $entrees) { $idRecette = Find-Manque $entree; if ($idRecette) { $utilesManque[$idRecette] = $true } }
+    foreach ($id in $choixAdmin.Keys) { if ($choixAdmin[$id]) { $utilesManque[$id] = $true } else { $utilesManque.Remove($id) } }
     $n = 0
     $jsonManquants = foreach ($m in $manquantes) {
         $n++

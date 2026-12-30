@@ -120,6 +120,8 @@ header svg{position:absolute;right:0;bottom:-1px;height:min(100%,310px);aspect-r
 .nom{font-weight:700;font-size:18px;line-height:1.3;overflow-wrap:break-word}.nom mark{background:var(--tealbg);color:inherit;border-radius:3px}
 .sous{color:var(--soft);font-size:14px}
 .compos{min-height:22px;padding:0 8px;margin-left:4px;border-radius:6px;background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--soft);font-size:13px;font-weight:400;vertical-align:1px}.compos:hover{color:var(--ink);background:var(--chip)}@media(pointer:coarse){.compos{display:none}}   /* le jeu est sur PC */
+#admin{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-top:14px;padding:10px 14px;border-radius:12px;box-shadow:inset 0 0 0 1px #ffc24b;color:var(--ink);font-size:15px}#admin[hidden]{display:none}#admin b{color:#ffc24b}#admin form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#admin input{font:16px Archivo,system-ui,sans-serif;width:9.5em;min-height:36px;padding:4px 12px;border:0;border-radius:8px;background:#fff;color:#24110f}
+.gemme{min-height:22px;padding:0 8px;margin-left:4px;border-radius:6px;background:none;box-shadow:inset 0 0 0 1px #8a6a2e;color:#ffc24b;font-size:13px;font-weight:400;vertical-align:1px}.gemme[aria-pressed=true]{background:#ffc24b;color:#24110f;font-weight:600}.retiree .craft>:not(.etoile),.retiree>:last-child{opacity:.55}@media(pointer:coarse){.gemme{min-height:36px;padding:0 12px}}
 #info{position:fixed;z-index:30;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:#0e3b39;color:#fff;border-radius:10px;padding:12px 18px;font-size:15px;line-height:1.45;box-shadow:0 6px 24px #0008}#info[hidden]{display:none}
 .absent .nom{color:var(--soft)}.absent .nom .obj:hover{color:var(--teal)}.absent .ico{opacity:.7}
 #liste .coupure{display:block;padding:22px 0 8px;color:var(--soft);font-weight:600}
@@ -150,6 +152,7 @@ header svg{position:absolute;right:0;bottom:-1px;height:min(100%,310px);aspect-r
 <main class="in">
 <div id="idees"><span>Par exemple</span></div>
 <section id="trouvailles" hidden><h2>Dernières trouvailles</h2><ul></ul></section>
+<div id="admin" role="group" aria-label="Mode admin" hidden></div>
 <div id="reglages">
 <div id="haut"><div id="options" class="filtres" role="group" aria-label="Options"></div></div>
 <div id="metiers" class="filtres" role="group" aria-label="Métiers"></div>
@@ -439,6 +442,9 @@ function change_favori(id) {
   const n = document.querySelector('[data-o="fav"] small'); if (n) n.textContent = nb(nFavoris());
 }
 addEventListener('storage', e => { if (e.key === CLE_FAVORIS) { favoris = lis_favoris(); dessine(); } });
+// Mode admin (taper /admin dans la recherche) : choisir les Pépites. Le mot secret est vérifié par Cloudflare, qui garde les choix.
+let motAdmin = '';
+const gemme = c => ` <button type="button" class="gemme" data-gemme="${c.id}" aria-pressed="${!!c.utile}" aria-label="Pépite : ${ech(c.nom)}">${c.utile ? '✓ Pépite' : '+ Pépite'}</button>`;
 function ligne(c) {
   const entier = ouverts.has(c.id) || c.p.length <= MAXGENS + 2;
   // Un artisan recherché passe devant, sinon il pourrait être caché dans "et N autres"
@@ -446,7 +452,7 @@ function ligne(c) {
   const rang = i => i === etat.perso || mots.some(m => net(D.persos[i][0]).includes(m)) ? 0 : 1;
   const p = [...c.p].sort((a, b) => rang(a) - rang(b) || a - b);
   const vus = entier ? p : p.slice(0, MAXGENS);
-  return `<li${c.p.length ? '' : ' class="absent"'}><div class="craft">${icone(c.id)}<div><div class="nom"><a class="nom obj" href="${ech(lien(c))}" target="_blank" rel="noopener" data-fiche="${c.id}"${fiches[c.id] ? ' aria-describedby="bulle"' : ''}>${surligne(c.nom)}</a>${commande(c) ? ` <button type="button" class="compos" data-compos="${c.id}" title="Copier les compos en liens, pour le chat du jeu" aria-label="Copier les compos de ${ech(c.nom)}">Compos</button>` : ''}</div><div class="sous">${ech(c.metier)}${(tri === 'niveau' || !c.p.length) && c.niveau ? ' ' + nb(c.niveau) : ''}${c.place && c.place !== 'Autres' ? ', ' + ech(c.place.toLowerCase()) : ''}${c.taille ? ' · ' + c.taille + ' emplacements' : ''}${c.en !== c.nom ? ' · <span lang="en">' + ech(c.en) + '</span>' : ''}</div>`
+  return `<li${c.p.length ? '' : ' class="absent"'}><div class="craft">${icone(c.id)}<div><div class="nom"><a class="nom obj" href="${ech(lien(c))}" target="_blank" rel="noopener" data-fiche="${c.id}"${fiches[c.id] ? ' aria-describedby="bulle"' : ''}>${surligne(c.nom)}</a>${commande(c) ? ` <button type="button" class="compos" data-compos="${c.id}" title="Copier les compos en liens, pour le chat du jeu" aria-label="Copier les compos de ${ech(c.nom)}">Compos</button>` : ''}${motAdmin ? gemme(c) : ''}</div><div class="sous">${ech(c.metier)}${(tri === 'niveau' || !c.p.length) && c.niveau ? ' ' + nb(c.niveau) : ''}${c.place && c.place !== 'Autres' ? ', ' + ech(c.place.toLowerCase()) : ''}${c.taille ? ' · ' + c.taille + ' emplacements' : ''}${c.en !== c.nom ? ' · <span lang="en">' + ech(c.en) + '</span>' : ''}</div>`
     + (c.lie === 1 ? '<span class="tag lie">Lié quand ramassé</span>' : '') + (c.p.length === 1 ? '<span class="tag">Un seul artisan</span>' : '') + '</div>' + etoile(c)
     + (etat.perso >= 0 ? '</div></li>' : !c.p.length ? `</div><div class="ou"><b>Personne ne le connaît</b>${surligne(c.ou || '')}</div></li>` : `</div><div class="gens">${vus.map(i => `<button type="button"${classe(i)} data-perso="${i}">${ech(D.persos[i][0])}</button>`).join('')}`
     + (entier ? '' : `<button type="button" class="plus" data-plus="${c.id}">et ${c.p.length - MAXGENS} autres</button>`) + '</div></li>');
@@ -630,6 +636,8 @@ document.addEventListener('click', e => {
   let garde = '';
   if (d.compos) return copie_compos(b);
   if (d.fav) return change_favori(d.fav);
+  if (d.gemme) return change_pepite(d.gemme);
+  if (d.quitter !== undefined) return quitte_admin();
   if (d.m !== undefined) {   // recliquer sur le métier actif l'enlève
     const x = {m: etat.m === +d.m ? -1 : +d.m, place: ''};
     change(x, true, etat.perso < 0 && adresse({...etat, ...x}) !== avant); garde = `[data-m="${d.m}"]`; }
@@ -767,12 +775,57 @@ $('visites').addEventListener('click', e => {
   if (location.hash.startsWith('#stats')) history.replaceState(history.state, '', adresse());
 });
 $('q').addEventListener('input', () => {
-  if ($('q').value.trim().toLowerCase() !== '/stats') return;
+  const ordre = $('q').value.trim().toLowerCase();
+  if (ordre !== '/stats' && ordre !== '/admin') return;
   chercheur('');
+  if (ordre === '/admin') return entre_admin(motSecret);
   if (motSecret) montreVisites(true); else demandeMot();
 });
+// --- Pépites changées en mode admin
+function applique_pepites(v) {
+  let change = false;
+  for (const c of tout) { const x = v[c.id]; if ((x === 0 || x === 1) && x !== +c.utile) { c.utile = x; change = true; } }
+  return change;
+}
+async function lis_pepites() {
+  try { const x = await fetch(COMPTEUR + 'pepites'); if (x.ok && applique_pepites(await x.json())) dessine(); } catch {}   // sinon : la sélection de la dernière mise à jour
+}
+const previens = t => { $('info').textContent = t; $('info').hidden = false; clearTimeout(finInfo); finInfo = setTimeout(() => { $('info').hidden = true; }, 6000); };
+const CLE_ADMIN = 'crafts-guilde-admin';
+function barre_admin(message = '') {
+  $('admin').innerHTML = motAdmin ? `<span><b>Mode admin</b> · clique sur « Pépite » pour ajouter ou retirer un craft · <b>${nb(tout.filter(c => c.utile).length)}</b> pépites</span><button type="button" data-quitter>Quitter</button>`
+    : `<form><label for="motadmin">${message || 'Mode admin : mot secret'}</label><input id="motadmin" type="password" autocomplete="off"><button>Entrer</button></form><button type="button" data-quitter>Annuler</button>`;
+  $('admin').hidden = false;
+}
+async function entre_admin(mot) {
+  if (mot) try {
+    const x = await appelle({admin: mot}), v = await x.json().catch(() => null);
+    if (!v) { previens('Cloudflare a encore l’ancien code : colle la nouvelle version du compteur.'); return; }
+    applique_pepites(v); motAdmin = mot; barre_admin(); dessine();
+    try { sessionStorage.setItem(CLE_ADMIN, mot); } catch {}
+    return;
+  } catch (e) { if (e !== 403) { previens('Le compteur ne répond pas pour le moment.'); return; } }
+  barre_admin(mot ? 'Mot secret incorrect.' : ''); $('motadmin').focus();
+}
+function quitte_admin() {
+  motAdmin = ''; try { sessionStorage.removeItem(CLE_ADMIN); } catch {}
+  $('admin').hidden = true; dessine();
+}
+async function change_pepite(id) {
+  const c = tout.find(x => String(x.id) === id), avantClic = c.utile, montre_etat = () => {
+    document.querySelectorAll(`[data-gemme="${CSS.escape(id)}"]`).forEach(b => { b.outerHTML = gemme(c).trim(); });
+    const li = document.querySelector(`[data-gemme="${CSS.escape(id)}"]`)?.closest('li'); if (li) li.classList.toggle('retiree', etat.utile && !c.utile);   // la ligne reste, pour pouvoir annuler
+    barre_admin();
+  };
+  c.utile = c.utile ? 0 : 1; montre_etat();
+  document.querySelector(`[data-gemme="${CSS.escape(id)}"]`)?.focus({preventScroll: true});
+  try { await (await appelle({admin: motAdmin, id, etat: c.utile})).json(); }
+  catch { c.utile = avantClic; montre_etat(); previens('Pas enregistré : le compteur ne répond pas. Réessaie.'); }
+}
+$('admin').addEventListener('submit', e => { e.preventDefault(); entre_admin($('motadmin').value.trim()); });
 if (location.hostname === 'crottemaul.github.io') {   // pas de comptage sur une copie locale
   const pointe = async () => { if (!document.hidden) { await signale(); montreVisites(); } };
+  lis_pepites().then(() => { let m = ''; try { m = sessionStorage.getItem(CLE_ADMIN) || ''; } catch {} if (m) entre_admin(m); });
   pointe().then(litMot);
   setInterval(pointe, 60000);
   document.addEventListener('visibilitychange', pointe);

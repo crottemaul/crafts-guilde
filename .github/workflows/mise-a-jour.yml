@@ -40,6 +40,7 @@ jobs:
           BNET_CLIENT_SECRET: ${{ secrets.BNET_CLIENT_SECRET }}
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           RECETTES_DOSSIER: ${{ github.workspace }}/donnees
+          COMPTEUR: https://compteur.crottemaul.workers.dev   # Pépites choisies en mode admin
           ADRESSE_SITE: https://crottemaul.github.io/crafts-guilde/   # lien donné sur Discord
           DISCORD_LISTE: non      # oui = publier aussi la liste des Pépites, un message par métier
         run: |
