@@ -95,7 +95,7 @@ header svg{position:absolute;right:0;bottom:-1px;height:min(100%,310px);aspect-r
 @media(max-width:640px){#trouvailles li{display:grid;grid-template-columns:26px minmax(0,1fr);align-items:start;padding-top:9px}#trouvailles li:nth-child(n+4){display:none}#trouvailles .quand{grid-column:2;font-size:13px}#trouvailles .ico{margin-top:3px}}@media(pointer:coarse){#trouvailles button{padding-block:3px}}
 #emplacements:empty,#idees[hidden]{display:none}
 #emplacements{border-top:1px solid var(--line);padding-top:10px}#haut{border-bottom:1px solid var(--line);padding-bottom:10px}#options button:disabled{opacity:.4;cursor:default;background:var(--bg)}
-#reglages #metiers [data-m="-1"][aria-pressed=true]{background:light-dark(#e9cfc9,#56302f);color:var(--ink)}#metiers [data-m="-1"][aria-pressed=true] small{color:light-dark(#6d5551,#f0cfc6)}   /* rouge = un filtre est actif, brun = le réglage normal */
+#metiers{min-height:36px}#metiers .aucun{align-self:center;color:var(--soft);font-size:15px}@media(pointer:coarse){#metiers{min-height:44px}}   /* rouge = un filtre est actif, brun = le réglage normal */
 .trio{display:flex;flex:none;gap:2px;padding:3px;background:var(--bg);border-radius:8px;margin-left:auto}#reglages #options .trio button{min-height:30px;padding:1px 11px;border-radius:6px;background:none;color:var(--soft)}#reglages #options .trio button:not(:disabled):hover{color:var(--ink)}
 @media(pointer:coarse){#reglages #options .trio button{min-height:38px}}
 .trio small{font-variant-numeric:tabular-nums}
@@ -413,10 +413,11 @@ function dessine() {
   const res = trie(filtre());
   const parMetier = new Map(), parPlace = new Map();
   const larges = filtre('m');
-  for (const c of larges) parMetier.set(c.m, (parMetier.get(c.m) || 0) + 1);
-  $('metiers').innerHTML = bouton('data-m="-1"', 'Tous', etat.m < 0, larges.length)
-    + D.metiers.map((m, i) => parMetier.has(i) || i === etat.m ? bouton(`data-m="${i}"`, m, etat.m === i, parMetier.get(i) || 0, image({id: 'm' + i}) ? icone('m' + i) : '') : '').join('');
-  if (etat.m >= 0) for (const c of filtre('place')) if (c.place) parPlace.set(c.place, (parPlace.get(c.place) || 0) + 1);
+  // Sur « Connus », les manquants ajoutés par la recherche ne sont pas comptés
+  const compte = c => mode() === 'connus' && !c.p.length ? 0 : 1;
+  for (const c of larges) parMetier.set(c.m, (parMetier.get(c.m) || 0) + compte(c));
+  $('metiers').innerHTML = D.metiers.map((m, i) => parMetier.has(i) || i === etat.m ? bouton(`data-m="${i}"`, m, etat.m === i, parMetier.get(i) || 0, image({id: 'm' + i}) ? icone('m' + i) : '') : '').join('') || '<span class="aucun">Aucun métier</span>';
+  if (etat.m >= 0) for (const c of filtre('place')) if (c.place) parPlace.set(c.place, (parPlace.get(c.place) || 0) + compte(c));
   const ordre = ['Armes', 'Armes à deux mains', 'Main gauche', 'Boucliers', 'Colliers', 'Capes', 'Plastrons', 'Brassards', 'Gants', 'Bottes', 'Huiles et autres',
     'Une main', 'Deux mains', 'Bouclier', 'Tête', 'Épaules', 'Dos', 'Torse', 'Poignets', 'Mains', 'Taille', 'Jambes', 'Pieds', 'Chemise', 'Sacs', 'Renforts d\'armure', 'Pierres et améliorations',
     'Flacons', 'Élixirs', 'Soins et mana', 'Protections', 'Autres potions', 'Huiles', 'Transmutations',
@@ -426,7 +427,7 @@ function dessine() {
   if ($('emplacements').dataset.cadre !== cadre) { $('emplacements').scrollLeft = 0; $('emplacements').dataset.cadre = cadre; }   // autre métier : retour au début de la ligne
   const parRole = etat.conso ? filtre('role') : [];
   $('emplacements').innerHTML = etat.conso   // les rôles prennent la place des catégories du métier
-    ? D.consos.map(([r]) => bouton(`data-role="${ech(r)}"`, r, etat.role === r, parRole.filter(c => c.roles.includes(r)).length)).join('')
+    ? D.consos.map(([r]) => bouton(`data-role="${ech(r)}"`, r, etat.role === r, parRole.filter(c => compte(c) && c.roles.includes(r)).length)).join('')
     : places.map(p => bouton(`data-place="${ech(p)}"`, p, etat.place === p, parPlace.get(p) || 0)).join('');
   const bassin = base(), seul = etat.perso >= 0 ? ' disabled' : '';   // sur la fiche d'un perso, on ne voit que ses recettes
   const nConnus = passe('', etat, crafts).length, nManquants = passe('', etat, manquants).length;
@@ -440,14 +441,14 @@ function dessine() {
   if (etat.perso >= 0) {
     const [nom, niveaux] = D.persos[etat.perso];
     $('fiche').innerHTML = `<div><h2${classe(etat.perso)}>${ech(nom)}</h2>${identite(etat.perso) ? `<p class="id">${identite(etat.perso)}</p>` : ''}<div class="jauges">${Object.entries(niveaux).sort((a, b) => b[1] - a[1]).map(([m, n]) =>   // niveau du métier, sur 300
-      `<button type="button" data-m="${etat.m === +m ? -1 : m}" aria-pressed="${etat.m === +m}" class="${n >= 300 ? 'fini' : ''}">${anneau(Math.min(100, n / 3), image({id: 'm' + m}) && {id: 'm' + m})}<span>${ech(D.metiers[m])}</span><span class="n"><b>${ech(n)}</b> / 300</span></button>`).join('')}</div></div><button type="button" data-retour>${retour ? '← Retour à ' + ech(retour) : 'Voir toute la guilde'}</button>`;
+      `<button type="button" data-m="${m}" aria-pressed="${etat.m === +m}" class="${n >= 300 ? 'fini' : ''}">${anneau(Math.min(100, n / 3), image({id: 'm' + m}) && {id: 'm' + m})}<span>${ech(D.metiers[m])}</span><span class="n"><b>${ech(n)}</b> / 300</span></button>`).join('')}</div></div><button type="button" data-retour>${retour ? '← Retour à ' + ech(retour) : 'Voir toute la guilde'}</button>`;
   }
   // Prévient quand un filtre actif cache des résultats de la recherche
   const actifs = [etat.m >= 0 && D.metiers[etat.m], etat.place, etat.perso >= 0 && D.persos[etat.perso][0], etat.utile && 'Pépites', etat.conso && 'Conso Raid', etat.role, etat.camp && 'Campement', mode() === 'manquants' && 'Manquants'].filter(Boolean);
   const montres = new Set(res), caches = etat.q.trim() && actifs.length ? filtre('', {...vide, q: etat.q}).filter(c => !montres.has(c)).length : 0;
   $('ailleurs').hidden = !caches;
   if (caches) $('ailleurs').innerHTML = `<span><b>${nb(caches)} autre${s(caches)} résultat${s(caches)}</b> caché${s(caches)} par le filtre ${ech(actifs.join(' + '))}</span><button type="button" data-zero>Chercher partout</button>`;
-  $('effacer').hidden = [etat.q.trim(), etat.m >= 0, etat.place, etat.perso >= 0, etat.utile || etat.conso || etat.camp, etat.role, etat.voir].filter(Boolean).length < 2;
+  $('effacer').hidden = etat.m < 0 && !etat.utile && !etat.conso && !etat.camp && [etat.q.trim(), etat.perso >= 0, etat.voir].filter(Boolean).length < 2;
   const absents = res.filter(c => !c.p.length).length;
   $('compte').textContent = !res.length ? '' : mode() === 'manquants' ? `${nb(res.length)} recette${s(res.length)} que personne ne connaît dans la guilde`
     : mode() === 'tous' ? `${nb(res.length)} craft${s(res.length)}` + (absents ? `, dont ${nb(absents)} manquant${s(absents)}` : '')
@@ -579,7 +580,9 @@ document.addEventListener('click', e => {
   const d = b.dataset;
   cache();
   let garde = '';
-  if (d.m !== undefined) { change({m: +d.m, place: ''}, true, etat.perso < 0); garde = `[data-m="${d.m}"]`; }
+  if (d.m !== undefined) {   // recliquer sur le métier actif l'enlève
+    const x = {m: etat.m === +d.m ? -1 : +d.m, place: ''};
+    change(x, true, etat.perso < 0 && adresse({...etat, ...x}) !== avant); garde = `[data-m="${d.m}"]`; }
   else if (d.place !== undefined) { change({place: etat.place === d.place ? '' : d.place}, true); garde = `[data-place="${CSS.escape(d.place)}"]`; }
   else if (d.role !== undefined) { change({role: etat.role === d.role ? '' : d.role}, true); garde = `[data-role="${CSS.escape(d.role)}"]`; }
   else if (d.o) { change({utile: false, camp: false, conso: false, role: '', ...(d.o === 'conso' ? {place: '', perso: -1} : {}), [d.o]: !etat[d.o]}, true); garde = `[data-o="${d.o}"]`; }
