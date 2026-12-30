@@ -1,8 +1,11 @@
 name: Défis d'héritage
 
+# GitHub ne lance les passages programmés que toutes les heures ou presque. Chaque
+# lancement reste donc actif 50 minutes : il regarde les défis toutes les 10 minutes,
+# et relance la mise à jour des crafts quand la dernière date de plus de 28 minutes.
 on:
   schedule:
-    - cron: '7,22,37,52 * * * *'   # tous les quarts d'heure (GitHub a souvent du retard)
+    - cron: '7,22,37,52 * * * *'   # si un lancement est déjà actif, le suivant attend son tour
   workflow_dispatch:                # bouton « Run workflow » pour lancer à la main
     inputs:
       essai:
@@ -15,40 +18,68 @@ on:
 
 permissions:
   contents: write                   # enregistrer donnees/defis.json
+  actions: write                    # relancer la mise à jour des crafts
 
-concurrency:                        # jamais deux passages en même temps
-  group: defis
+concurrency:                        # jamais deux lancements en même temps, sauf un essai
+  group: ${{ inputs.essai && 'defis-essai' || 'defis' }}
   cancel-in-progress: false
 
 jobs:
   defis:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 80
+    env:
+      BNET_CLIENT_ID: ${{ secrets.BNET_CLIENT_ID }}
+      BNET_CLIENT_SECRET: ${{ secrets.BNET_CLIENT_SECRET }}
+      DISCORD_WEBHOOK_DEFIS: ${{ secrets.DISCORD_WEBHOOK_DEFIS }}
     steps:
       - uses: actions/checkout@v7
         with:
           ref: main
 
-      - name: Lire les défis et annoncer les nouveaux
+      - name: Envoyer un essai
+        if: inputs.essai
         shell: pwsh
-        env:
-          BNET_CLIENT_ID: ${{ secrets.BNET_CLIENT_ID }}
-          BNET_CLIENT_SECRET: ${{ secrets.BNET_CLIENT_SECRET }}
-          DISCORD_WEBHOOK_DEFIS: ${{ secrets.DISCORD_WEBHOOK_DEFIS }}
-          ESSAI: ${{ inputs.essai }}
-        run: ./defis_guilde.ps1 -Essai:($env:ESSAI -eq 'true')
+        run: ./defis_guilde.ps1 -Essai
 
-      - name: Retenir les défis déjà vus
-        if: always()
+      - name: Surveiller les défis et relancer les crafts
+        if: ${{ !inputs.essai }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PASSAGES: 6
+          MINUTES: 10               # entre deux passages
+          CRAFTS_MINUTES: 28        # âge à partir duquel les crafts sont relancés
         run: |
-          [ -f donnees/defis.json ] || exit 0
+          set +e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add donnees/defis.json
-          git diff --cached --quiet && exit 0
-          git commit --quiet -m "Défis mis à jour"
-          for essai in 1 2 3 4 5; do
-            git pull --rebase --quiet && git push --quiet && exit 0
-            sleep 5
+          crafts="repos/$GITHUB_REPOSITORY/actions/workflows/mise-a-jour.yml"
+          souci=0
+
+          retenir() {   # enregistre les défis déjà vus, pour ne pas les annoncer deux fois
+            git add donnees/defis.json
+            git diff --cached --quiet || git commit --quiet -m "Défis mis à jour"
+            for essai in 1 2 3 4 5; do
+              git pull --rebase --quiet && git push --quiet && return 0
+              sleep 5
+            done
+            return 1
+          }
+
+          for passage in $(seq "$PASSAGES"); do
+            debut=$(date +%s)
+            echo "--- Passage $passage, $(TZ=Europe/Paris date +%H:%M)"
+            pwsh -NoProfile -File ./defis_guilde.ps1 || souci=1
+            # Sans mémoire enregistrée, continuer risquerait de répéter des annonces
+            retenir || { echo "Impossible d'enregistrer les défis vus."; exit 1; }
+
+            dernier=$(gh api "$crafts/runs?per_page=1" --jq '.workflow_runs[0].created_at')
+            if [ -n "$dernier" ] && [ $(( ($(date +%s) - $(date -d "$dernier" +%s)) / 60 )) -ge "$CRAFTS_MINUTES" ]; then
+              gh api -X POST "$crafts/dispatches" -f ref=main && echo 'Mise à jour des crafts relancée.'
+            fi
+
+            [ "$passage" -eq "$PASSAGES" ] && break
+            attente=$(( debut + MINUTES * 60 - $(date +%s) ))
+            [ "$attente" -gt 0 ] && sleep "$attente"
           done
-          exit 1
+          exit $souci
