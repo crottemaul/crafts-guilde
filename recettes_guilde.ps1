@@ -321,7 +321,7 @@ function Get-Infobulle($recette, $objet) {
         if ($p.description) { Add-Ligne 'jaune' "`"$($p.description)`"" }
     }
     if (-not $l.Count) { Add-Ligne 'vert' $recette.description }   # les enchantements
-    $composants = foreach ($c in $recette.reagents) { if ($c.reagent.name) { "[$(Get-Json $c.reagent.name),$([int]$c.quantity)]" } }
+    $composants = foreach ($c in $recette.reagents) { if ($c.reagent.name) { "[$(Get-Json $c.reagent.name),$([int]$c.quantity),$([int]$c.reagent.id)]" } }
     $quantite = [Math]::Max([int]$recette.crafted_quantity.value, [int]$recette.crafted_quantity.maximum)
     return "{`"n`":$(Get-Json $nom),`"q`":$(Get-Json $p.quality.type),`"k`":$quantite,`"v`":$([long]$p.sell_price.value),`"l`":[$($l -join ',')],`"r`":[$(@($composants) -join ',')]}"
 }
@@ -334,12 +334,15 @@ function Get-Recette($idRecette, $espace) {
 }
 
 function Get-Fiche($idMetier, $idRecette) {
-    if ($fiches[$idRecette]) { return $fiches[$idRecette] }
+    # Les anciennes fiches n'ont pas le numero des composants : on les relit une fois, sans les perdre si ca echoue
+    $ancienne = $fiches[$idRecette]
+    if ($ancienne -and $ancienne -notmatch '"r":\[\["(?:\\.|[^"\\])*",\d+\]') { return $ancienne }
+    $secours = if ($ancienne) { $ancienne } else { '?' }
     $espace = "static-forever-$Region"
     if ("$($metiersVus[$idMetier].key.href)" -match 'namespace=([^&]+)') { $espace = $Matches[1] }
     try {
         $recette = Get-Recette $idRecette $espace
-        if (-not $recette) { return '?' }
+        if (-not $recette) { return $secours }
         $objet = $null
         $lie = '?'
         if ($recette.crafted_item.id) {
@@ -348,9 +351,10 @@ function Get-Fiche($idMetier, $idRecette) {
         }
         $fiche = $lie + (Get-Infobulle $recette $objet)
         if ($objet -or -not $recette.crafted_item.id) { $fiches[$idRecette] = $fiche }
+        elseif ($ancienne) { return $ancienne }
         return $fiche
     }
-    catch { return '?' }
+    catch { return $secours }
 }
 
 # Icones : le nom de l'image de chaque craft, et les images elles-memes, sont
