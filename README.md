@@ -7,3 +7,9 @@ Annuaire des crafts de la guilde mis à jour toutes les heures environ.
 - **Lancer une mise à jour à la main :** onglet Actions, « Mise à jour des crafts », « Run workflow ».
 - Le dossier `donnees` est rempli automatiquement (icônes, fiches d'objets, numéros des messages Discord).
 
+## Annonce des défis d'héritage
+
+Tous les quarts d'heure environ, `defis_guilde.ps1` regarde les défis d'héritage de chaque membre et annonce les nouveaux dans le salon Discord du secret `DISCORD_WEBHOOK_DEFIS`.
+
+- **Tester :** onglet Actions, « Défis d'héritage », « Run workflow », cocher la case d'essai.
+- **Arrêter :** même page, bouton « ... », « Disable workflow ».
