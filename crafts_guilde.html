@@ -285,6 +285,9 @@ const TRADUCTION = Object.entries({chest: 'plastron', bracer: 'brassards bracele
 for (const c of tout) {
   if (fiches[c.id] && !fiches[c.id].n) fiches[c.id].n = c.nom;
   c.objet = net(fiches[c.id]?.n || '');
+  // Taille des sacs, carquois et gibernes, lue dans l'infobulle : « sac 14 » ou « 14 places »
+  const taille = (fiches[c.id]?.l || []).map(x => String(x[1] || '')).find(t => /\d+ emplacements$/.test(t));
+  if (taille) { c.taille = parseInt(/\d+/.exec(taille)[0]); c.objet += ' ' + net(taille).replace('conteneur', 'sac') + ' places slots'; }
   if (c.nom === c.en && c.e.startsWith('enchant ')) c.objet += ' enchantement ' + TRADUCTION.filter(([mot]) => c.e.split(' ').includes(mot)).map(([, fr]) => fr).join(' ');
 }
 const aImages = Object.keys(D.images || {}).length > 0;
@@ -332,11 +335,15 @@ function trie(liste) {
 const ouverts = new Set();
 
 // Note de pertinence : 0 = ne correspond pas, plus c'est grand mieux c'est
+// Abréviations des joueurs, reconnues seulement en mot entier. À compléter ici : abréviation: 'mots cherchés'
+const ABREVIATIONS = {stam: 'endurance', int: 'intell', rf: 'resistance feu', rg: 'resistance givre', rn: 'resistance nature', spd: 'puissance sorts', mp5: 'regeneration mana', pots: 'potion',
+  fap: 'free action', lip: 'limited invulnerability', gfpp: 'greater fire protection', gnpp: 'greater nature protection', gspp: 'greater shadow protection', gapp: 'greater arcane protection'};
+const mots_de = q => net(q).trim().split(/\s+/).filter(Boolean).flatMap(m => Object.hasOwn(ABREVIATIONS, m) ? ABREVIATIONS[m].split(' ') : [m]);
 function note(c, mots, phrase) {
   let total = 0;
   for (const mot of mots) {
     const debut = t => (' ' + t).includes(' ' + mot) || t.includes('(' + mot);
-    const v = debut(c.n) ? 8 : c.n.includes(mot) ? 5 : debut(c.e) ? 4 : c.e.includes(mot) ? 3 : c.objet.includes(mot) ? 3 : c.autre.includes(mot) ? 2 : c.gens.includes(mot) ? 1 : 0;
+    const v = /^\d+$/.test(mot) ? (debut(c.n) || debut(c.e) ? 8 : debut(c.objet) ? 3 : 0) : debut(c.n) ? 8 : c.n.includes(mot) ? 5 : debut(c.e) ? 4 : c.e.includes(mot) ? 3 : c.objet.includes(mot) ? 3 : c.autre.includes(mot) ? 2 : c.gens.includes(mot) ? 1 : 0;
     if (!v) return 0;
     total += v;
   }
@@ -350,7 +357,7 @@ function filtre(sauf, etat = etatActuel()) {
   return mode(etat) === 'connus' && etat.perso < 0 && etat.q.trim() ? [...res, ...passe(sauf, etat, manquants, true)] : res;
 }
 function passe(sauf, etat, bassin, parLeNom) {
-  const phrase = net(etat.q).trim().replace(/\s+/g, ' '), mots = phrase ? phrase.split(' ') : [];
+  const mots = mots_de(etat.q), phrase = mots.join(' ');
   const out = [];
   for (const c of bassin) {
     if (sauf !== 'm' && etat.m >= 0 && c.m !== etat.m) continue;
@@ -389,7 +396,7 @@ function surligne(nom) {
   const n = net(nom);
   if (n.length !== nom.length || !etat.q.trim()) return ech(nom);
   const on = new Array(nom.length).fill(false);
-  for (const m of net(etat.q).trim().split(/\s+/)) for (let i = n.indexOf(m); m && i >= 0; i = n.indexOf(m, i + 1)) on.fill(true, i, i + m.length);
+  for (const m of mots_de(etat.q)) for (let i = n.indexOf(m); m && i >= 0; i = n.indexOf(m, i + 1)) on.fill(true, i, i + m.length);
   let h = '', dans = false;
   [...nom].forEach((ch, i) => { if (on[i] !== dans) { h += on[i] ? '<mark>' : '</mark>'; dans = on[i]; } h += ech(ch); });
   return h + (dans ? '</mark>' : '');
@@ -399,11 +406,11 @@ const bouton = (attr, texte, actif, n, avant = '') => `<button type="button" ${a
 function ligne(c) {
   const entier = ouverts.has(c.id) || c.p.length <= MAXGENS + 2;
   // Un artisan recherché passe devant, sinon il pourrait être caché dans "et N autres"
-  const mots = net(etat.q).trim().split(/\s+/).filter(Boolean);
+  const mots = mots_de(etat.q);
   const rang = i => i === etat.perso || mots.some(m => net(D.persos[i][0]).includes(m)) ? 0 : 1;
   const p = [...c.p].sort((a, b) => rang(a) - rang(b) || a - b);
   const vus = entier ? p : p.slice(0, MAXGENS);
-  return `<li${c.p.length ? '' : ' class="absent"'}><div class="craft">${icone(c.id)}<div><div class="nom"><a class="nom obj" href="${ech(lien(c))}" target="_blank" rel="noopener" data-fiche="${c.id}"${fiches[c.id] ? ' aria-describedby="bulle"' : ''}>${surligne(c.nom)}</a></div><div class="sous">${ech(c.metier)}${(tri === 'niveau' || !c.p.length) && c.niveau ? ' ' + nb(c.niveau) : ''}${c.place && c.place !== 'Autres' ? ', ' + ech(c.place.toLowerCase()) : ''}${c.en !== c.nom ? ' · <span lang="en">' + ech(c.en) + '</span>' : ''}</div>`
+  return `<li${c.p.length ? '' : ' class="absent"'}><div class="craft">${icone(c.id)}<div><div class="nom"><a class="nom obj" href="${ech(lien(c))}" target="_blank" rel="noopener" data-fiche="${c.id}"${fiches[c.id] ? ' aria-describedby="bulle"' : ''}>${surligne(c.nom)}</a></div><div class="sous">${ech(c.metier)}${(tri === 'niveau' || !c.p.length) && c.niveau ? ' ' + nb(c.niveau) : ''}${c.place && c.place !== 'Autres' ? ', ' + ech(c.place.toLowerCase()) : ''}${c.taille ? ' · ' + c.taille + ' emplacements' : ''}${c.en !== c.nom ? ' · <span lang="en">' + ech(c.en) + '</span>' : ''}</div>`
     + (c.lie === 1 ? '<span class="tag lie">Lié quand ramassé</span>' : '') + (c.p.length === 1 ? '<span class="tag">Un seul artisan</span>' : '')
     + (etat.perso >= 0 ? '</div></div></li>' : !c.p.length ? `</div></div><div class="ou"><b>Personne ne le connaît</b>${surligne(c.ou || '')}</div></li>` : `</div></div><div class="gens">${vus.map(i => `<button type="button"${classe(i)} data-perso="${i}">${ech(D.persos[i][0])}</button>`).join('')}`
     + (entier ? '' : `<button type="button" class="plus" data-plus="${c.id}">et ${c.p.length - MAXGENS} autres</button>`) + '</div></li>');
