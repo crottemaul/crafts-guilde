@@ -696,11 +696,11 @@ function Update-Trouvailles {
     $textes = foreach ($t in $liste) { "{`"jour`":$($t.jour),`"perso`":$(Get-Json $t.perso),`"recette`":$($t.recette),`"premiere`":$($t.premiere)}" }
     [IO.File]::WriteAllText($fichierTrouvailles, "[`n$(@($textes) -join ",`n")`n]", $utf8)
 
-    # Pour Discord : les 5 derniers Pepites que personne ne connaissait dans la guilde
+    # Pour Discord : les 10 dernieres Pepites que personne ne connaissait dans la guilde
     $script:decouvertes = @($liste | Where-Object { $_.premiere -and $utiles[[string]$_.recette] -and $numPerso.ContainsKey($_.perso) -and $parRecette.ContainsKey([string]$_.recette) } |
             Group-Object { "$($_.jour)|$($_.recette)" } | ForEach-Object {
                 [pscustomobject]@{ Jour = [int]$_.Group[0].jour; Recette = $parRecette[[string]$_.Group[0].recette][0].Recette; Metier = [string]$parRecette[[string]$_.Group[0].recette][0].IdMetier; Persos = @($_.Group | ForEach-Object { $_.perso } | Sort-Object -Unique) }
-            } | Sort-Object { -$_.Jour }, Recette | Select-Object -First 5)
+            } | Sort-Object { -$_.Jour }, Recette | Select-Object -First 10)
 
     # Pour le site : les Pepites et les recettes de haut niveau, les plus recentes d'abord
     $debut = [int](Get-Date).AddDays(-$joursAffiches).ToString('yyyyMMdd')
@@ -924,7 +924,7 @@ foreach ($groupe in ($selection | Group-Object IdMetier | Sort-Object { $_.Group
 
 # Le site et les decouvertes. Avec DISCORD_LISTE = non, c'est le seul message du salon ;
 # sinon il vient apres la liste, donc c'est le premier qu'on voit en ouvrant le salon.
-$fichierTexte = Join-Path $PSScriptRoot 'message_discord.txt'      # {lien} et {decouvertes} y sont remplaces
+$fichierTexte = Join-Path $PSScriptRoot 'message_discord.txt'      # {lien}, {decouvertes} et {date} y sont remplaces
 if ($env:ADRESSE_SITE -and $messages.Count -and (Test-Path $fichierTexte)) {
     $francais = [Globalization.CultureInfo]::GetCultureInfo('fr-FR')
     $lignesTexte = foreach ($d in $decouvertes) {
@@ -937,7 +937,11 @@ if ($env:ADRESSE_SITE -and $messages.Count -and (Test-Path $fichierTexte)) {
     }
     if (-not $lignesTexte) { $lignesTexte = "Rien de nouveau pour l'instant." }
     $texte = [IO.File]::ReadAllText($fichierTexte, $utf8).Replace("`r", '').Trim()
-    $texte = $texte.Replace('{lien}', "<$env:ADRESSE_SITE>").Replace('{decouvertes}', (@($lignesTexte) -join "`n"))   # < > : pas de grand apercu sous le lien
+    $maintenant = Get-Date
+    $texte = $texte.Replace('{lien}', "<$env:ADRESSE_SITE>").Replace('{date}', "$($maintenant.ToString('d MMMM', $francais)) $([char]0xE0) $($maintenant.Hour) h $($maintenant.ToString('mm'))")   # < > : pas de grand apercu sous le lien
+    $lignesTexte = @($lignesTexte)
+    while ($lignesTexte.Count -gt 1 -and ($texte.Length + ($lignesTexte -join "`n").Length) -gt 1990) { $lignesTexte = @($lignesTexte | Select-Object -SkipLast 1) }   # Discord refuse plus de 2000 caracteres
+    $texte = $texte.Replace('{decouvertes}', ($lignesTexte -join "`n"))
     if ($env:DISCORD_LISTE -eq 'non') { $messages.Clear() }      # les anciens messages de liste sont supprimes plus bas
     $messages.Add([pscustomobject]@{ Cle = 'site'; Titre = ''; Texte = $texte; Couleur = 0xC5331E })
 }
