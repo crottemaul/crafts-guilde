@@ -940,8 +940,8 @@ if ($env:ADRESSE_SITE -and $messages.Count -and (Test-Path $fichierTexte)) {
     $maintenant = Get-Date
     $texte = $texte.Replace('{lien}', "<$env:ADRESSE_SITE>").Replace('{date}', "$($maintenant.ToString('d MMMM', $francais)) $([char]0xE0) $($maintenant.Hour) h $($maintenant.ToString('mm'))")   # < > : pas de grand apercu sous le lien
     $lignesTexte = @($lignesTexte)
-    while ($lignesTexte.Count -gt 1 -and ($texte.Length + ($lignesTexte -join "`n").Length) -gt 1990) { $lignesTexte = @($lignesTexte | Select-Object -SkipLast 1) }   # Discord refuse plus de 2000 caracteres
-    $texte = $texte.Replace('{decouvertes}', ($lignesTexte -join "`n"))
+    while ($lignesTexte.Count -gt 1 -and ($texte.Length + ($lignesTexte -join "`n> ").Length) -gt 1990) { $lignesTexte = @($lignesTexte | Select-Object -SkipLast 1) }   # Discord refuse plus de 2000 caracteres
+    $texte = $texte.Replace('> {decouvertes}', '> ' + ($lignesTexte -join "`n> ")).Replace('{decouvertes}', ($lignesTexte -join "`n"))   # > : barre verticale devant chaque ligne
     if ($env:DISCORD_LISTE -eq 'non') { $messages.Clear() }      # les anciens messages de liste sont supprimes plus bas
     $messages.Add([pscustomobject]@{ Cle = 'site'; Titre = ''; Texte = $texte; Couleur = 0xC5331E })
 }
