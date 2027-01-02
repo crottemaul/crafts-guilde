@@ -43,6 +43,7 @@ jobs:
           COMPTEUR: https://compteur.crottemaul.workers.dev   # Pépites choisies en mode admin
           ADRESSE_SITE: https://crottemaul.github.io/crafts-guilde/   # lien donné sur Discord
           DISCORD_LISTE: non      # oui = publier aussi la liste des Pépites, un message par métier
+          DISCORD_DECOUVERTES: pepites   # pepites = annoncer seulement les Pépites ; toutes = tous les crafts
         run: |
           $ProgressPreference = 'SilentlyContinue'
           $options = @{ Guilde = $env:GUILDE; Site = $true }

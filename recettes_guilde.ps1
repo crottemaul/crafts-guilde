@@ -696,11 +696,17 @@ function Update-Trouvailles {
     $textes = foreach ($t in $liste) { "{`"jour`":$($t.jour),`"perso`":$(Get-Json $t.perso),`"recette`":$($t.recette),`"premiere`":$($t.premiere)}" }
     [IO.File]::WriteAllText($fichierTrouvailles, "[`n$(@($textes) -join ",`n")`n]", $utf8)
 
-    # Pour Discord : les 10 dernieres Pepites que personne ne connaissait dans la guilde
-    $script:decouvertes = @($liste | Where-Object { $_.premiere -and $utiles[[string]$_.recette] -and $numPerso.ContainsKey($_.perso) -and $parRecette.ContainsKey([string]$_.recette) } |
+    # Pour Discord : les Pepites que personne ne connaissait dans la guilde, les plus recentes
+    # d'abord. Avec DISCORD_DECOUVERTES = toutes, les autres recettes comptent aussi.
+    $script:decouvertes = @($liste | Where-Object { $_.premiere -and ($utiles[[string]$_.recette] -or $env:DISCORD_DECOUVERTES -eq 'toutes') -and $numPerso.ContainsKey($_.perso) -and $parRecette.ContainsKey([string]$_.recette) } |
             Group-Object { "$($_.jour)|$($_.recette)" } | ForEach-Object {
-                [pscustomobject]@{ Jour = [int]$_.Group[0].jour; Recette = $parRecette[[string]$_.Group[0].recette][0].Recette; Metier = [string]$parRecette[[string]$_.Group[0].recette][0].IdMetier; Persos = @($_.Group | ForEach-Object { $_.perso } | Sort-Object -Unique) }
-            } | Sort-Object { -$_.Jour }, Recette | Select-Object -First 10)
+                $id = [string]$_.Group[0].recette; $l = $parRecette[$id][0]
+                [pscustomobject]@{
+                    Id = $id; Jour = [int]$_.Group[0].jour; Recette = $l.Recette; Metier = [string]$l.IdMetier; NomMetier = $l.Metier
+                    Persos = @($_.Group | ForEach-Object { $_.perso } | Sort-Object -Unique)
+                    Fiche = $fiches[$id]; Icone = $icones[$id]; IconeMetier = $icones["metier-$($l.IdMetier)"]
+                }
+            } | Sort-Object { -$_.Jour }, Recette)
 
     # Pour le site : les Pepites et les recettes de haut niveau, les plus recentes d'abord
     $debut = [int](Get-Date).AddDays(-$joursAffiches).ToString('yyyyMMdd')
@@ -924,30 +930,115 @@ foreach ($groupe in ($selection | Group-Object IdMetier | Sort-Object { $_.Group
 
 # Le site et les decouvertes. Avec DISCORD_LISTE = non, c'est le seul message du salon ;
 # sinon il vient apres la liste, donc c'est le premier qu'on voit en ouvrant le salon.
+# La derniere decouverte a sa propre carte, au-dessus de celle du site. Une nouvelle
+# decouverte fait reposter le message (Discord notifie) ; sinon il est modifie sans bruit.
 $fichierTexte = Join-Path $PSScriptRoot 'message_discord.txt'      # {lien}, {decouvertes} et {date} y sont remplaces
+$fichierAnnonce = Join-Path $dossier 'annonce.json'                # decouvertes deja annoncees, et celles en carte
+$annonce = $null
 if ($env:ADRESSE_SITE -and $messages.Count -and (Test-Path $fichierTexte)) {
     $francais = [Globalization.CultureInfo]::GetCultureInfo('fr-FR')
-    $lignesTexte = foreach ($d in $decouvertes) {
-        $jour = [datetime]::ParseExact("$($d.Jour)", 'yyyyMMdd', [Globalization.CultureInfo]::InvariantCulture)
-        $quand = $jour.ToString($(if ($jour.Year -eq (Get-Date).Year) { 'd MMMM' } else { 'd MMMM yyyy' }), $francais)
-        $emoji = if ($icones[$d.Metier]) { [char]::ConvertFromUtf32($icones[$d.Metier]) } else { [char]::ConvertFromUtf32(0x2728) }
-        $qui = @($d.Persos | ForEach-Object { "**$_**" })
-        if ($qui.Count -gt 1) { $qui = ($qui[0..($qui.Count - 2)] -join ', ') + " et $($qui[-1])" }
-        "$emoji **$($d.Recette)**, gr$([char]0xE2)ce $([char]0xE0) $qui ($quand)"
+    $page = $env:ADRESSE_SITE
+    $point = " $([char]0xB7) "
+    $maintenant = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+    $raretes = @{ UNCOMMON = 0x1EFF00; RARE = 0x0070DD; EPIC = 0xA335EE; LEGENDARY = 0xFF8000 }
+    $maxCartes = 4      # au-dela, les decouvertes restent dans la liste
+
+    function Get-LienCraft($nom) { return "$page#q=" + [Uri]::EscapeDataString($nom).Replace('(', '%28').Replace(')', '%29').Replace("'", '%27') }
+    function Get-Jour($jour) {
+        $d = [datetime]::ParseExact("$jour", 'yyyyMMdd', [Globalization.CultureInfo]::InvariantCulture)
+        return $d.ToString($(if ($d.Year -eq (Get-Date).Year -or ((Get-Date) - $d).Days -lt 180) { 'd MMM' } else { 'd MMM yyyy' }), $francais)
     }
-    if (-not $lignesTexte) { $lignesTexte = "Rien de nouveau pour l'instant." }
+    function Join-Noms($noms) {
+        $noms = @($noms)
+        if ($noms.Count -gt 1) { return ($noms[0..($noms.Count - 2)] -join ', ') + " et $($noms[-1])" }
+        return "$($noms[0])"
+    }
+    function Limit-Texte($texte, $max) { if ($texte.Length -gt $max) { return $texte.Substring(0, $max - 1).TrimEnd() + [char]0x2026 }; return $texte }
+    function Get-Carte($d, $quand) {
+        # L'encadre d'une decouverte : icone, couleur de rarete, caracteristiques et composants
+        $carte = @{ title = (Limit-Texte $d.Recette 250); url = (Get-LienCraft $d.Recette); color = [int]$couleurs[$d.Metier] }
+        $carte.author = @{ name = "Nouvelle d$([char]0xE9)couverte$point$($d.NomMetier)" }
+        if ($d.IconeMetier) { $carte.author.icon_url = "${page}icones/$($d.IconeMetier).jpg" }
+        if ($d.Icone) { $carte.thumbnail = @{ url = "${page}icones/$($d.Icone).jpg" } }
+        $texte = "D$([char]0xE9)bloqu$([char]0xE9) par $(Join-Noms @($d.Persos | ForEach-Object { "**$_**" }))$point$(if ($quand) { "<t:${quand}:R>" } else { Get-Jour $d.Jour })"
+        $fiche = $null
+        if ("$($d.Fiche)".Length -gt 1) { try { $fiche = $d.Fiche.Substring(1) | ConvertFrom-Json } catch { } }
+        if ($fiche) {
+            if ($raretes[$fiche.q]) { $carte.color = $raretes[$fiche.q] }
+            $stats = @(); $effets = @()
+            foreach ($l in @($fiche.l)) {
+                $t = (("$($l[1])" -replace '\s*\([^()]*recharge[^()]*\)', '') -replace '\s+', ' ').Trim()
+                if (-not $t -or $t -match '^(Li. |Unique|Durabilit|Niveau \d|\()') { continue }
+                if ($l[2]) { $t += " ($($l[2]))" }
+                if ($t.Length -le 45) { $stats += $t; continue }
+                # Un long effet : seulement ses premieres phrases
+                $court = ''
+                foreach ($mot in [regex]::Split(($t -replace '^Utiliser : ', ''), '(?<=\.)\s+')) { if ($court -and ($court + $mot).Length -gt 190) { break }; $court = "$court $mot".Trim() }
+                $effets += $court
+            }
+            if ($stats) { $texte += "`n" + (Limit-Texte ($stats -join $point) 300) }
+            if ($effets) { $texte += "`n" + (Limit-Texte ($effets -join "`n") 300) }
+            $compos = @($fiche.r | Where-Object { $_ } | ForEach-Object { "$($_[1]) $([char]0xD7) $($_[0])" })
+            if ($compos) { $carte.fields = @(@{ name = 'Compos'; value = (Limit-Texte ($compos -join $point) 400) }) }
+        }
+        $carte.description = $texte
+        return $carte
+    }
+
+    # Lesquelles sont nouvelles ? La toute premiere fois, rien n'est annonce.
+    $vues = @{}; $une = @(); $quand = 0; $nouvelles = @()
+    if (Test-Path $fichierAnnonce) {
+        $lu = [IO.File]::ReadAllText($fichierAnnonce, $utf8) | ConvertFrom-Json
+        foreach ($id in @($lu.vues)) { $vues["$id"] = $true }
+        $une = @($lu.une | ForEach-Object { "$_" }); $quand = [long]$lu.quand
+        # Une vieille trouvaille ajoutee apres coup aux Pepites ne notifie personne
+        $hier = [int](Get-Date).AddDays(-1).ToString('yyyyMMdd')
+        $nouvelles = @($decouvertes | Where-Object { -not $vues[$_.Id] -and $_.Jour -ge $hier })
+    }
+    if ($nouvelles) { $une = @($nouvelles | ForEach-Object { $_.Id }); $quand = $maintenant }
+    $enCarte = @($decouvertes | Where-Object { $une -contains $_.Id } | Select-Object -First $maxCartes)
+    if (-not $enCarte) { $enCarte = @($decouvertes | Select-Object -First 1); $une = @($enCarte | ForEach-Object { $_.Id }); $quand = 0 }
+    foreach ($d in $decouvertes) { $vues[$d.Id] = $true }
+    $annonce = "{`"vues`":[$(@($vues.Keys | Sort-Object { [int]$_ }) -join ',')],`"une`":[$($une -join ',')],`"quand`":$quand}"
+
+    # La phrase au-dessus des cartes : c'est elle que montre la notification
+    $fete = [char]::ConvertFromUtf32(0x1F389)
+    $phrase = ''
+    if ($une.Count -gt 3) { $phrase = "$fete **$($une.Count) nouvelles d$([char]0xE9)couvertes** dans la guilde !" }
+    elseif ($enCarte) {
+        $morceaux = foreach ($g in ($enCarte | Group-Object { $_.Persos -join '|' })) {
+            $noms = @($g.Group[0].Persos | ForEach-Object { "**$_**" })
+            "$fete $(Join-Noms $noms) d$([char]0xE9)bloque$(if ($noms.Count -gt 1) { 'nt' }) $(Join-Noms @($g.Group | ForEach-Object { "**$($_.Recette)**" })) !"
+        }
+        $phrase = @($morceaux) -join "`n"
+    }
+    $cartes = @($enCarte | ForEach-Object { Get-Carte $_ $quand })
+
+    # La carte du site : le texte de message_discord.txt
+    $lignesTexte = @(foreach ($d in @($decouvertes | Where-Object { @($enCarte | ForEach-Object { $_.Id }) -notcontains $_.Id } | Select-Object -First 10)) {
+        $emoji = if ($icones[$d.Metier]) { [char]::ConvertFromUtf32($icones[$d.Metier]) } else { [char]::ConvertFromUtf32(0x2728) }
+        "$emoji **[$($d.Recette)]($(Get-LienCraft $d.Recette))**$point$(Join-Noms $d.Persos)$point$(Get-Jour $d.Jour)"
+    })
+    if (-not $lignesTexte) { $lignesTexte = @("Rien d'autre pour l'instant.") }
     $texte = [IO.File]::ReadAllText($fichierTexte, $utf8).Replace("`r", '').Trim()
-    $maintenant = Get-Date
-    $texte = $texte.Replace('{lien}', "<$env:ADRESSE_SITE>").Replace('{date}', "$($maintenant.ToString('d MMMM', $francais)) $([char]0xE0) $($maintenant.Hour) h $($maintenant.ToString('mm'))")   # < > : pas de grand apercu sous le lien
-    $lignesTexte = @($lignesTexte)
-    while ($lignesTexte.Count -gt 1 -and ($texte.Length + ($lignesTexte -join "`n> ").Length) -gt 1990) { $lignesTexte = @($lignesTexte | Select-Object -SkipLast 1) }   # Discord refuse plus de 2000 caracteres
+    $texte = $texte.Replace('{lien}', $page).Replace('{date}', "<t:${maintenant}:R>")      # Discord affiche "il y a 5 minutes"
+    # Discord refuse plus de 4096 caracteres dans un encadre, et 6000 pour tous les encadres
+    $place = 5800 - $texte.Length
+    foreach ($c in $cartes) { $place -= $c.title.Length + $c.author.name.Length + $c.description.Length; foreach ($f in @($c.fields)) { if ($f) { $place -= $f.name.Length + $f.value.Length } } }
+    $place = [Math]::Min($place, 4000 - $texte.Length)
+    while ($lignesTexte.Count -gt 1 -and ($lignesTexte -join "`n> ").Length -gt $place) { $lignesTexte = @($lignesTexte | Select-Object -SkipLast 1) }
     $texte = $texte.Replace('> {decouvertes}', '> ' + ($lignesTexte -join "`n> ")).Replace('{decouvertes}', ($lignesTexte -join "`n"))   # > : barre verticale devant chaque ligne
+    $cartes += @{ description = $texte; color = 0xC5331E }
+
     if ($env:DISCORD_LISTE -eq 'non') { $messages.Clear() }      # les anciens messages de liste sont supprimes plus bas
-    $messages.Add([pscustomobject]@{ Cle = 'site'; Titre = ''; Texte = $texte; Couleur = 0xC5331E })
+    $messages.Add([pscustomobject]@{
+        Cle = 'site'; Titre = ''; Texte = $phrase; Couleur = 0; Encadres = $cartes; Annoncer = [bool]$nouvelles
+        Bouton = @{ type = 1; components = @(@{ type = 2; style = 5; label = 'Ouvrir le site des crafts'; url = $page; emoji = @{ name = [char]::ConvertFromUtf32(0x1F50E) } }) }
+    })
 }
 
 if ($Apercu) {
-    foreach ($m in $messages) { Write-Host "`n=== $($m.Titre) ===" -ForegroundColor Cyan; Write-Host ($m.Texte.Replace('**', '') -replace '(?m)^### (.+)$', "`n[ `$1 ]") }
+    foreach ($m in $messages) { Write-Host "`n=== $($m.Titre) ===" -ForegroundColor Cyan; Write-Host ((@($m.Texte) + @($m.Encadres | Where-Object { $_ } | ForEach-Object { "`n$($_.title)`n$($_.description)" }) -join "`n").Replace('**', '') -replace '(?m)^### (.+)$', "`n[ `$1 ]") }
     Write-Host "`nApercu seulement : rien n'a ete envoye." -ForegroundColor Green
     exit 0
 }
@@ -1022,7 +1113,11 @@ if ($premierNouveau -ge 0 -and $premierNouveau -lt $dernierAncien) {
 $crees = 0; $modifies = 0
 foreach ($m in $messages) {
     $contenu = @{ allowed_mentions = @{ parse = @() } }   # un pseudo ne peut jamais notifier quelqu'un
-    if (-not $m.Titre) { $contenu.content = $m.Texte; $contenu.embeds = @() }      # message libre, sans date
+    $options = ''
+    if ($m.Encadres) {
+        # Sans with_components, Discord ignore le bouton d'un webhook
+        $contenu.content = $m.Texte; $contenu.embeds = @($m.Encadres); $contenu.components = @($m.Bouton); $options = 'with_components=true'
+    }
     elseif ($Encadre) {
         $contenu.content = ''
         $contenu.embeds = @(@{ title = $m.Titre; description = $m.Texte; color = $m.Couleur; footer = @{ text = $date } })
@@ -1033,10 +1128,12 @@ foreach ($m in $messages) {
         $contenu.embeds = @()
     }
     $ok = $null
-    if ($anciens[$m.Cle]) { $ok = Send-Discord 'PATCH' "$webhook/messages/$($anciens[$m.Cle])" $contenu }
+    # Une decouverte : nouveau message en bas du salon, puis l'ancien est supprime a la fin
+    if ($m.Annoncer -and $anciens[$m.Cle]) { $anciens['ancien'] = $anciens[$m.Cle]; $anciens.Remove($m.Cle); Write-Host 'Nouvelle decouverte : le message est reposte.' }
+    if ($anciens[$m.Cle]) { $ok = Send-Discord 'PATCH' "$webhook/messages/$($anciens[$m.Cle])$(if ($options) { "?$options" })" $contenu }
     if ($ok) { $modifies++ }
     else {
-        $ok = Send-Discord 'POST' "${webhook}?wait=true" $contenu
+        $ok = Send-Discord 'POST' "${webhook}?wait=true$(if ($options) { "&$options" })" $contenu
         if (-not $ok) {
             Write-Host 'Ce webhook n''existe plus. Relance avec -Oublier pour en donner un autre.' -ForegroundColor Red
             exit 1
@@ -1046,6 +1143,10 @@ foreach ($m in $messages) {
     }
     # Enregistre apres chaque envoi : une coupure ne creera pas de doublons
     Save-Table $anciens $fichierMessages
+    if ($m.Encadres) {
+        [IO.File]::WriteAllText($fichierAnnonce, $annonce, $utf8)
+        Write-Host "Bouton du site : $(if (@($ok.components).Count -and $ok.components) { 'affiche' } else { 'ignore par Discord' })."
+    }
     Start-Sleep -Milliseconds 500
 }
 # Supprime nos messages devenus inutiles (metier vide, liste raccourcie)

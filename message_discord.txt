@@ -1,10 +1,9 @@
-﻿## 🔎 Cherche un craft dans la guilde ici :
-{lien}
+﻿## [🔎 Cherche un craft dans la guilde ici]({lien})
 Un enchantement, un sac, des consos pour le raid ?
 Tape ce qu'il te faut, et tu sauras tout de suite à qui demander.
 
-## 🎉 Les dernières découvertes
+## 🎉 Les découvertes précédentes
 > {decouvertes}
 
 Tu débloques un craft que personne n'avait ? Il s'affichera ici. Merci à tous nos artisans ! ❤️
--# Mis à jour le {date}
+-# Mis à jour {date}
