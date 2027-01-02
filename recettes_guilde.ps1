@@ -960,7 +960,8 @@ if ($env:ADRESSE_SITE -and $messages.Count -and (Test-Path $fichierTexte)) {
         $carte.author = @{ name = "Nouvelle d$([char]0xE9)couverte$point$($d.NomMetier)" }
         if ($d.IconeMetier) { $carte.author.icon_url = "${page}icones/$($d.IconeMetier).jpg" }
         if ($d.Icone) { $carte.thumbnail = @{ url = "${page}icones/$($d.Icone).jpg" } }
-        $texte = "D$([char]0xE9)bloqu$([char]0xE9) par $(Join-Noms @($d.Persos | ForEach-Object { "**$_**" }))$point$(if ($quand) { "<t:${quand}:R>" } else { Get-Jour $d.Jour })"
+        # Le nom est deja dans le titre du message, sauf s'il y a trop de decouvertes
+        $texte = "-# D$([char]0xE9)bloqu$([char]0xE9)$(if ($une.Count -gt 3) { " par $(Join-Noms $d.Persos)" }) $(if ($quand) { "<t:${quand}:R>" } else { "le $(Get-Jour $d.Jour)" })"
         $fiche = $null
         if ("$($d.Fiche)".Length -gt 1) { try { $fiche = $d.Fiche.Substring(1) | ConvertFrom-Json } catch { } }
         if ($fiche) {
@@ -1002,14 +1003,12 @@ if ($env:ADRESSE_SITE -and $messages.Count -and (Test-Path $fichierTexte)) {
     $annonce = "{`"vues`":[$(@($vues.Keys | Sort-Object { [int]$_ }) -join ',')],`"une`":[$($une -join ',')],`"quand`":$quand}"
 
     # La phrase au-dessus des cartes : c'est elle que montre la notification
-    $fete = [char]::ConvertFromUtf32(0x1F389)
     $phrase = ''
-    if ($une.Count -gt 3) { $phrase = "# $fete $($une.Count) nouvelles d$([char]0xE9)couvertes`ndans la guilde !" }
+    if ($une.Count -gt 3) { $phrase = "## $($une.Count) nouvelles d$([char]0xE9)couvertes dans la guilde" }
     elseif ($enCarte) {
         $morceaux = foreach ($g in ($enCarte | Group-Object { $_.Persos -join '|' })) {
             $noms = @($g.Group[0].Persos)
-            # "#" = grand titre : Discord n'agrandit que des lignes entieres, le pseudo a donc la sienne
-            "# $fete $(Join-Noms $noms)`nd$([char]0xE9)bloque$(if ($noms.Count -gt 1) { 'nt' }) $(Join-Noms @($g.Group | ForEach-Object { "**$($_.Recette)**" })) !"
+            "## $(Join-Noms $noms) d$([char]0xE9)bloque$(if ($noms.Count -gt 1) { 'nt' }) $(Join-Noms @($g.Group | ForEach-Object { $_.Recette }))"
         }
         $phrase = @($morceaux) -join "`n"
     }
