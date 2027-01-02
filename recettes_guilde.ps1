@@ -1004,14 +1004,16 @@ if ($env:ADRESSE_SITE -and $messages.Count -and (Test-Path $fichierTexte)) {
     # La phrase au-dessus des cartes : c'est elle que montre la notification
     $fete = [char]::ConvertFromUtf32(0x1F389)
     $phrase = ''
-    if ($une.Count -gt 3) { $phrase = "$fete **$($une.Count) nouvelles d$([char]0xE9)couvertes** dans la guilde !" }
+    if ($une.Count -gt 3) { $phrase = "# $fete $($une.Count) nouvelles d$([char]0xE9)couvertes`ndans la guilde !" }
     elseif ($enCarte) {
         $morceaux = foreach ($g in ($enCarte | Group-Object { $_.Persos -join '|' })) {
-            $noms = @($g.Group[0].Persos | ForEach-Object { "**$_**" })
-            "$fete $(Join-Noms $noms) d$([char]0xE9)bloque$(if ($noms.Count -gt 1) { 'nt' }) $(Join-Noms @($g.Group | ForEach-Object { "**$($_.Recette)**" })) !"
+            $noms = @($g.Group[0].Persos)
+            # "#" = grand titre : Discord n'agrandit que des lignes entieres, le pseudo a donc la sienne
+            "# $fete $(Join-Noms $noms)`nd$([char]0xE9)bloque$(if ($noms.Count -gt 1) { 'nt' }) $(Join-Noms @($g.Group | ForEach-Object { "**$($_.Recette)**" })) !"
         }
         $phrase = @($morceaux) -join "`n"
     }
+    if ($phrase) { $phrase += "`n" + [char]0x200B }      # ligne vide avant les cartes (Discord efface les vraies lignes vides de la fin)
     $cartes = @($enCarte | ForEach-Object { Get-Carte $_ $quand })
 
     # La carte du site : le texte de message_discord.txt
